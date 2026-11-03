@@ -1,0 +1,34 @@
+# Morris one-at-a-time screening of the 9 sfm parameters on the Hermes
+# bottleneck observables; samples = 20 * (n_vars + 1).
+# Run:  HERMES_WIDTHS=2.4,3.6,5.0 dakota -i dakota.in -o dakota.out
+
+environment
+  tabular_data
+    tabular_data_file = 'morris_samples.dat'
+
+method
+  psuade_moat
+    samples = 200
+    partitions = 3
+    seed = 12
+
+variables
+  continuous_design = 9
+    descriptors  'body_force' 'friction' 'mass' 'desired_speed' 'reaction_time' 'agent_scale' 'obstacle_scale' 'force_distance' 'radius'
+    lower_bounds  30000  60000  60  0.8  0.1  500  500  0.02  0.12
+    upper_bounds  240000  480000  100  1.8  1  5000  5000  0.2  0.25
+
+interface
+  fork
+    analysis_drivers = 'env HERMES_MODEL=sfm python3 driver.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag
+    link_files = '../../driver.py' '../../observables.py' '../../scenario.py' '../../models.py' '../../exp_observables.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  response_functions = 9
+    descriptors 'flow_2.4' 'density_2.4' 'speed_2.4' 'flow_3.6' 'density_3.6' 'speed_3.6' 'flow_5.0' 'density_5.0' 'speed_5.0'
+  no_gradients
+  no_hessians

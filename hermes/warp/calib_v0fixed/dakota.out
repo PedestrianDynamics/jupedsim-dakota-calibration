@@ -1,0 +1,1248 @@
+Dakota version 6.24 released May 15 2026.
+Repository revision 1ab1c9924 (2026-05-11) built May 11 2026 11:08:44.
+Running MPI Dakota executable in serial mode.
+Start time: Thu Sep 24 09:37:54 2026
+
+------------------
+Begin Dakota input
+------------------
+# warp calibration with desired_speed FIXED at the measured free speed 1.55 m/s
+# (b = 3.0 and 4.4 held out). Residuals = sim - experiment for flow, density,
+# speed per width; 2 seeds averaged; weights = 1/sigma^2 as for the CFSM.
+# Run:  HERMES_RESIDUALS=1 JPS_N_SEEDS=2 HERMES_WIDTHS=2.4,3.6,5.0 dakota -i dakota.in -o dakota.out
+
+environment
+  tabular_data
+    tabular_data_file = 'calib_history.dat'
+
+method
+  efficient_global
+    seed = 5
+    max_iterations = 60
+    convergence_tolerance = 1.e-4
+
+variables
+  continuous_design = 7
+    descriptors  'time_horizon' 'step_size' 'sigma' 'time_uncertainty' 'velocity_uncertainty_x' 'velocity_uncertainty_y' 'radius'
+    initial_point 2  0.5  0.3  0.5  0.2  0.2  0.2
+    lower_bounds  0.5  0.1  0.1  0.1  0.05  0.05  0.12
+    upper_bounds  4  1  0.6  1  0.5  0.5  0.25
+  continuous_state = 1
+    descriptors    'desired_speed'
+    initial_state   1.55
+
+interface
+  fork
+    analysis_drivers = 'env HERMES_MODEL=warp python3 driver.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag
+    link_files = '../../driver.py' '../../observables.py' '../../scenario.py' '../../models.py' '../../exp_observables.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  calibration_terms = 9
+    descriptors 'flow_2.4' 'density_2.4' 'speed_2.4' 'flow_3.6' 'density_3.6' 'speed_3.6' 'flow_5.0' 'density_5.0' 'speed_5.0'
+    weights = 7.6 3.2 977   3.4 4.3 517   1.45 6.0 252
+  no_gradients
+  no_hessians
+
+----------------
+End Dakota input
+----------------
+
+Using Dakota parser: standard
+Writing new restart file 'dakota.rst'.
+
+>>>>> Executing environment.
+
+>>>>> Running efficient_global iterator.
+
+>>>>> Building global_kriging approximations.
+
+NonD lhs Samples = 36 Seed (user-specified) = 5
+
+---------------------
+Begin Evaluation    1
+---------------------
+Parameters for evaluation 1:
+                      5.2158266944e-01 time_horizon
+                      9.3907968763e-01 step_size
+                      5.9043027667e-01 sigma
+                      2.3188360232e-01 time_uncertainty
+                      1.7445060758e-01 velocity_uncertainty_x
+                      1.9963434821e-01 velocity_uncertainty_y
+                      1.5640988926e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 1:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.5107200000e+01 flow_2.4
+                      2.7236000000e-01 density_2.4
+                      5.7683000000e-01 speed_2.4
+                      1.8919690000e+01 flow_3.6
+                      5.4980000000e-02 density_3.6
+                      6.4931000000e-01 speed_3.6
+                      1.9217390000e+01 flow_5.0
+                      1.2904000000e-01 density_5.0
+                      5.4569000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    2
+---------------------
+Parameters for evaluation 2:
+                      1.3837326005e+00 time_horizon
+                      6.9989972286e-01 step_size
+                      2.8333007506e-01 sigma
+                      9.9612638077e-01 time_uncertainty
+                      3.6855075370e-01 velocity_uncertainty_x
+                      3.9984620356e-01 velocity_uncertainty_y
+                      2.4307769659e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 2:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      4.9292100000e+00 flow_2.4
+                     -2.2993000000e+00 density_2.4
+                      5.0357000000e-01 speed_2.4
+                      6.0185600000e+00 flow_3.6
+                     -2.0085500000e+00 density_3.6
+                      5.7864000000e-01 speed_3.6
+                      4.8217300000e+00 flow_5.0
+                     -1.6004300000e+00 density_5.0
+                      4.7776000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    3
+---------------------
+Parameters for evaluation 3:
+                      2.4522942900e+00 time_horizon
+                      3.5633970502e-01 step_size
+                      2.5003467899e-01 sigma
+                      5.2316706552e-01 time_uncertainty
+                      1.5798597102e-01 velocity_uncertainty_x
+                      2.2525489224e-01 velocity_uncertainty_y
+                      1.5008147009e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 3:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.8642240000e+01 flow_2.4
+                      1.0208900000e+00 density_2.4
+                      5.0308000000e-01 speed_2.4
+                      2.2095560000e+01 flow_3.6
+                      3.1454000000e-01 density_3.6
+                      5.5459000000e-01 speed_3.6
+                      2.2419880000e+01 flow_5.0
+                     -3.5100000000e-03 density_5.0
+                      4.5730000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    4
+---------------------
+Parameters for evaluation 4:
+                      3.3302264634e+00 time_horizon
+                      3.9566385631e-01 step_size
+                      3.2225297521e-01 sigma
+                      1.5628112786e-01 time_uncertainty
+                      3.2932535188e-01 velocity_uncertainty_x
+                      1.3562475039e-01 velocity_uncertainty_y
+                      1.6246625860e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 4:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.5724440000e+01 flow_2.4
+                      4.0021000000e-01 density_2.4
+                      4.9338000000e-01 speed_2.4
+                      1.8768860000e+01 flow_3.6
+                     -9.5510000000e-02 density_3.6
+                      5.3892000000e-01 speed_3.6
+                      1.9103330000e+01 flow_5.0
+                     -2.0156000000e-01 density_5.0
+                      4.3981000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    5
+---------------------
+Parameters for evaluation 5:
+                      3.0431690146e+00 time_horizon
+                      7.3693504307e-01 step_size
+                      3.0726041126e-01 sigma
+                      6.9210581884e-01 time_uncertainty
+                      7.0546025841e-02 velocity_uncertainty_x
+                      1.4740301650e-01 velocity_uncertainty_y
+                      2.0218563569e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 5:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      9.0076600000e+00 flow_2.4
+                     -1.2163000000e+00 density_2.4
+                      4.9287000000e-01 speed_2.4
+                      1.0809280000e+01 flow_3.6
+                     -1.2629800000e+00 density_3.6
+                      5.4010000000e-01 speed_3.6
+                      9.9286600000e+00 flow_5.0
+                     -1.1194200000e+00 density_5.0
+                      4.2508000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    6
+---------------------
+Parameters for evaluation 6:
+                      2.2491075906e+00 time_horizon
+                      6.5471036623e-01 step_size
+                      1.8230060398e-01 sigma
+                      9.4589535416e-01 time_uncertainty
+                      3.2493039049e-01 velocity_uncertainty_x
+                      2.8014229524e-01 velocity_uncertainty_y
+                      1.7294193807e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 6:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.3543740000e+01 flow_2.4
+                     -1.2795000000e-01 density_2.4
+                      4.9094000000e-01 speed_2.4
+                      1.6084800000e+01 flow_3.6
+                     -5.7066000000e-01 density_3.6
+                      5.4615000000e-01 speed_3.6
+                      1.5852020000e+01 flow_5.0
+                     -6.1133000000e-01 density_5.0
+                      4.5001000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    7
+---------------------
+Parameters for evaluation 7:
+                      3.9881294654e+00 time_horizon
+                      1.6449594522e-01 step_size
+                      5.4484877165e-01 sigma
+                      9.5471669327e-01 time_uncertainty
+                      3.1054443704e-01 velocity_uncertainty_x
+                      4.9467591849e-01 velocity_uncertainty_y
+                      1.6523536897e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 7:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.5287390000e+01 flow_2.4
+                      3.0809000000e-01 density_2.4
+                      4.9493000000e-01 speed_2.4
+                      1.8457130000e+01 flow_3.6
+                     -1.0863000000e-01 density_3.6
+                      5.3627000000e-01 speed_3.6
+                      1.8703480000e+01 flow_5.0
+                     -2.0235000000e-01 density_5.0
+                      4.3431000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    8
+---------------------
+Parameters for evaluation 8:
+                      1.1726427268e+00 time_horizon
+                      2.1499822995e-01 step_size
+                      2.3500777185e-01 sigma
+                      2.6579415128e-01 time_uncertainty
+                      4.9152121062e-01 velocity_uncertainty_x
+                      1.6807712654e-01 velocity_uncertainty_y
+                      1.7031557344e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 8:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.4059410000e+01 flow_2.4
+                      2.3370000000e-02 density_2.4
+                      5.0101000000e-01 speed_2.4
+                      1.7116780000e+01 flow_3.6
+                     -2.6572000000e-01 density_3.6
+                      5.5156000000e-01 speed_3.6
+                      1.7226920000e+01 flow_5.0
+                     -2.8748000000e-01 density_5.0
+                      4.5153000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    9
+---------------------
+Parameters for evaluation 9:
+                      3.7199120488e+00 time_horizon
+                      9.0057332728e-01 step_size
+                      1.6444159958e-01 sigma
+                      5.9340786605e-01 time_uncertainty
+                      4.5464390776e-01 velocity_uncertainty_x
+                      6.3968847966e-02 velocity_uncertainty_y
+                      1.4836514657e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 9:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.8728290000e+01 flow_2.4
+                      1.0292700000e+00 density_2.4
+                      5.0380000000e-01 speed_2.4
+                      2.1733770000e+01 flow_3.6
+                      1.9029000000e-01 density_3.6
+                      5.5904000000e-01 speed_3.6
+                      2.1540810000e+01 flow_5.0
+                     -3.4198000000e-01 density_5.0
+                      4.7509000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   10
+---------------------
+Parameters for evaluation 10:
+                      1.7411299308e+00 time_horizon
+                      5.8903342799e-01 step_size
+                      3.9256259579e-01 sigma
+                      4.1588390507e-01 time_uncertainty
+                      1.9033231480e-01 velocity_uncertainty_x
+                      2.9057916104e-01 velocity_uncertainty_y
+                      1.3591664292e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 10:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      2.2472110000e+01 flow_2.4
+                      1.7955800000e+00 density_2.4
+                      5.1856000000e-01 speed_2.4
+                      2.6190380000e+01 flow_3.6
+                      7.8690000000e-01 density_3.6
+                      5.7758000000e-01 speed_3.6
+                      2.6864160000e+01 flow_5.0
+                      3.0746000000e-01 density_5.0
+                      5.0390000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   11
+---------------------
+Parameters for evaluation 11:
+                      8.7249020667e-01 time_horizon
+                      7.9212289016e-01 step_size
+                      3.4410296816e-01 sigma
+                      9.0127857008e-01 time_uncertainty
+                      1.4148584906e-01 velocity_uncertainty_x
+                      4.7949978996e-01 velocity_uncertainty_y
+                      1.9500253465e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 11:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.0245330000e+01 flow_2.4
+                     -9.4955000000e-01 density_2.4
+                      5.2065000000e-01 speed_2.4
+                      1.2567780000e+01 flow_3.6
+                     -9.2989000000e-01 density_3.6
+                      5.8762000000e-01 speed_3.6
+                      1.2526280000e+01 flow_5.0
+                     -6.9389000000e-01 density_5.0
+                      4.8344000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   12
+---------------------
+Parameters for evaluation 12:
+                      7.7909897395e-01 time_horizon
+                      2.5664547804e-01 step_size
+                      5.7131499327e-01 sigma
+                      8.7892577779e-01 time_uncertainty
+                      3.5126034092e-01 velocity_uncertainty_x
+                      6.0746336167e-02 velocity_uncertainty_y
+                      2.2687708419e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 12:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      6.4632900000e+00 flow_2.4
+                     -1.8947200000e+00 density_2.4
+                      5.0205000000e-01 speed_2.4
+                      7.8570900000e+00 flow_3.6
+                     -1.6947100000e+00 density_3.6
+                      5.6521000000e-01 speed_3.6
+                      6.9476700000e+00 flow_5.0
+                     -1.3466700000e+00 density_5.0
+                      4.5091000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   13
+---------------------
+Parameters for evaluation 13:
+                      2.2682506748e+00 time_horizon
+                      8.6948786456e-01 step_size
+                      5.3224372874e-01 sigma
+                      7.3560514274e-01 time_uncertainty
+                      3.9677662632e-01 velocity_uncertainty_x
+                      3.5067452622e-01 velocity_uncertainty_y
+                      1.3383133380e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 13:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      2.2788350000e+01 flow_2.4
+                      1.8475000000e+00 density_2.4
+                      5.1737000000e-01 speed_2.4
+                      2.6065060000e+01 flow_3.6
+                      5.5969000000e-01 density_3.6
+                      5.8085000000e-01 speed_3.6
+                      2.6791690000e+01 flow_5.0
+                      1.0600000000e-02 density_5.0
+                      5.1656000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   14
+---------------------
+Parameters for evaluation 14:
+                      2.0844111593e+00 time_horizon
+                      5.4895033748e-01 step_size
+                      4.9959519571e-01 sigma
+                      7.5088772585e-01 time_uncertainty
+                      2.6179425107e-01 velocity_uncertainty_x
+                      3.2194908159e-01 velocity_uncertainty_y
+                      1.2643469262e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 14:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      2.5413670000e+01 flow_2.4
+                      2.3239700000e+00 density_2.4
+                      5.3048000000e-01 speed_2.4
+                      2.8759640000e+01 flow_3.6
+                      8.4957000000e-01 density_3.6
+                      5.9758000000e-01 speed_3.6
+                      2.9920380000e+01 flow_5.0
+                      2.5250000000e-01 density_5.0
+                      5.2739000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   15
+---------------------
+Parameters for evaluation 15:
+                      2.7106816952e+00 time_horizon
+                      4.0818909854e-01 step_size
+                      4.5196565392e-01 sigma
+                      1.3685791421e-01 time_uncertainty
+                      5.4568472083e-02 velocity_uncertainty_x
+                      4.0565523555e-01 velocity_uncertainty_y
+                      1.9801917636e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 15:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      9.5878000000e+00 flow_2.4
+                     -1.0466900000e+00 density_2.4
+                      4.8864000000e-01 speed_2.4
+                      1.1790490000e+01 flow_3.6
+                     -1.0672500000e+00 density_3.6
+                      5.3930000000e-01 speed_3.6
+                      1.1292180000e+01 flow_5.0
+                     -8.6435000000e-01 density_5.0
+                      4.3128000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   16
+---------------------
+Parameters for evaluation 16:
+                      2.8157820774e+00 time_horizon
+                      7.5511388864e-01 step_size
+                      3.9140928804e-01 sigma
+                      7.8915878438e-01 time_uncertainty
+                      2.4915743413e-01 velocity_uncertainty_x
+                      9.1996060876e-02 velocity_uncertainty_y
+                      2.0660743211e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 16:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      8.5587300000e+00 flow_2.4
+                     -1.3583500000e+00 density_2.4
+                      4.8801000000e-01 speed_2.4
+                      1.0131530000e+01 flow_3.6
+                     -1.3759700000e+00 density_3.6
+                      5.4455000000e-01 speed_3.6
+                      9.2824400000e+00 flow_5.0
+                     -1.1935800000e+00 density_5.0
+                      4.3613000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   17
+---------------------
+Parameters for evaluation 17:
+                      2.9541358729e+00 time_horizon
+                      2.7536451877e-01 step_size
+                      4.4463517328e-01 sigma
+                      1.0278634529e-01 time_uncertainty
+                      1.2940118672e-01 velocity_uncertainty_x
+                      4.3378677592e-01 velocity_uncertainty_y
+                      2.1844263064e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 17:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      7.1685500000e+00 flow_2.4
+                     -1.6824100000e+00 density_2.4
+                      4.9612000000e-01 speed_2.4
+                      8.6169600000e+00 flow_3.6
+                     -1.5404300000e+00 density_3.6
+                      5.4334000000e-01 speed_3.6
+                      7.8969900000e+00 flow_5.0
+                     -1.2263300000e+00 density_5.0
+                      4.3571000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   18
+---------------------
+Parameters for evaluation 18:
+                      9.0898658442e-01 time_horizon
+                      3.0711714709e-01 step_size
+                      3.1800923518e-01 sigma
+                      3.2041650493e-01 time_uncertainty
+                      2.6356381286e-01 velocity_uncertainty_x
+                      3.3501751912e-01 velocity_uncertainty_y
+                      2.4077542923e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 18:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      4.9815500000e+00 flow_2.4
+                     -2.2818900000e+00 density_2.4
+                      5.2531000000e-01 speed_2.4
+                      6.1647100000e+00 flow_3.6
+                     -1.9641200000e+00 density_3.6
+                      5.9265000000e-01 speed_3.6
+                      5.0100000000e+00 flow_5.0
+                     -1.5443600000e+00 density_5.0
+                      4.8136000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   19
+---------------------
+Parameters for evaluation 19:
+                      1.9115128603e+00 time_horizon
+                      1.3809188219e-01 step_size
+                      1.5300232891e-01 sigma
+                      4.8255004908e-01 time_uncertainty
+                      4.0637943493e-01 velocity_uncertainty_x
+                      4.5415060185e-01 velocity_uncertainty_y
+                      2.3315061010e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 19:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      5.8012800000e+00 flow_2.4
+                     -2.0583700000e+00 density_2.4
+                      5.0112000000e-01 speed_2.4
+                      6.9646600000e+00 flow_3.6
+                     -1.8514000000e+00 density_3.6
+                      5.5785000000e-01 speed_3.6
+                      5.8894200000e+00 flow_5.0
+                     -1.4691100000e+00 density_5.0
+                      4.4225000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   20
+---------------------
+Parameters for evaluation 20:
+                      3.6513839608e+00 time_horizon
+                      9.6444157156e-01 step_size
+                      2.7875670960e-01 sigma
+                      2.2412288244e-01 time_uncertainty
+                      4.3701378861e-01 velocity_uncertainty_x
+                      4.1987420946e-01 velocity_uncertainty_y
+                      2.4871778652e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 20:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      4.3929200000e+00 flow_2.4
+                     -2.4443000000e+00 density_2.4
+                      5.0240000000e-01 speed_2.4
+                      5.2387700000e+00 flow_3.6
+                     -2.1443700000e+00 density_3.6
+                      5.5935000000e-01 speed_3.6
+                      3.7932000000e+00 flow_5.0
+                     -1.7315100000e+00 density_5.0
+                      4.5214000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   21
+---------------------
+Parameters for evaluation 21:
+                      2.6048085022e+00 time_horizon
+                      8.1749609030e-01 step_size
+                      1.9702256116e-01 sigma
+                      4.3459756528e-01 time_uncertainty
+                      1.1470903056e-01 velocity_uncertainty_x
+                      3.1231420992e-01 velocity_uncertainty_y
+                      1.5301500398e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 21:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.7757380000e+01 flow_2.4
+                      8.0926000000e-01 density_2.4
+                      5.0495000000e-01 speed_2.4
+                      2.0577720000e+01 flow_3.6
+                      1.1320000000e-01 density_3.6
+                      5.5279000000e-01 speed_3.6
+                      2.1204630000e+01 flow_5.0
+                     -1.3408000000e-01 density_5.0
+                      4.6293000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   22
+---------------------
+Parameters for evaluation 22:
+                      3.3077716561e+00 time_horizon
+                      4.5360410737e-01 step_size
+                      3.5652067185e-01 sigma
+                      6.2062026787e-01 time_uncertainty
+                      4.7515461763e-01 velocity_uncertainty_x
+                      3.7738097216e-01 velocity_uncertainty_y
+                      1.3892608853e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 22:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      2.1743160000e+01 flow_2.4
+                      1.6410600000e+00 density_2.4
+                      5.1203000000e-01 speed_2.4
+                      2.5353730000e+01 flow_3.6
+                      6.4116000000e-01 density_3.6
+                      5.7163000000e-01 speed_3.6
+                      2.5590370000e+01 flow_5.0
+                      7.3940000000e-02 density_5.0
+                      4.8265000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   23
+---------------------
+Parameters for evaluation 23:
+                      2.0056453610e+00 time_horizon
+                      3.2733407588e-01 step_size
+                      3.7194057498e-01 sigma
+                      7.0902621041e-01 time_uncertainty
+                      7.8053635874e-02 velocity_uncertainty_x
+                      2.6316765904e-01 velocity_uncertainty_y
+                      1.2332753259e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 23:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      2.6793390000e+01 flow_2.4
+                      2.5694300000e+00 density_2.4
+                      5.3899000000e-01 speed_2.4
+                      3.0356240000e+01 flow_3.6
+                      1.0720600000e+00 density_3.6
+                      6.0583000000e-01 speed_3.6
+                      3.1244290000e+01 flow_5.0
+                      4.1218000000e-01 density_5.0
+                      5.3124000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   24
+---------------------
+Parameters for evaluation 24:
+                      3.4433139619e+00 time_horizon
+                      8.4608438158e-01 step_size
+                      4.2190619621e-01 sigma
+                      4.7029755987e-01 time_uncertainty
+                      1.0993859342e-01 velocity_uncertainty_x
+                      2.4357623699e-01 velocity_uncertainty_y
+                      1.8848529114e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 24:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.0808330000e+01 flow_2.4
+                     -7.4852000000e-01 density_2.4
+                      4.9273000000e-01 speed_2.4
+                      1.3369060000e+01 flow_3.6
+                     -8.7950000000e-01 density_3.6
+                      5.3802000000e-01 speed_3.6
+                      1.2722860000e+01 flow_5.0
+                     -8.0624000000e-01 density_5.0
+                      4.2787000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   25
+---------------------
+Parameters for evaluation 25:
+                      1.7983189764e+00 time_horizon
+                      7.0060766400e-01 step_size
+                      1.3493711954e-01 sigma
+                      8.6990356813e-01 time_uncertainty
+                      8.9178009328e-02 velocity_uncertainty_x
+                      1.5643422457e-01 velocity_uncertainty_y
+                      2.3690508019e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 25:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      5.3266700000e+00 flow_2.4
+                     -2.1784000000e+00 density_2.4
+                      5.0464000000e-01 speed_2.4
+                      6.3360400000e+00 flow_3.6
+                     -1.9781300000e+00 density_3.6
+                      5.7281000000e-01 speed_3.6
+                      5.3259000000e+00 flow_5.0
+                     -1.5626900000e+00 density_5.0
+                      4.7612000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   26
+---------------------
+Parameters for evaluation 26:
+                      3.5337372673e+00 time_horizon
+                      1.1571969768e-01 step_size
+                      5.2340182054e-01 sigma
+                      8.1365895884e-01 time_uncertainty
+                      2.2363360324e-01 velocity_uncertainty_x
+                      7.6388884377e-02 velocity_uncertainty_y
+                      2.3185181756e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 26:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      5.8954300000e+00 flow_2.4
+                     -2.0133800000e+00 density_2.4
+                      4.9397000000e-01 speed_2.4
+                      7.2150600000e+00 flow_3.6
+                     -1.7972300000e+00 density_3.6
+                      5.4926000000e-01 speed_3.6
+                      6.1508300000e+00 flow_5.0
+                     -1.4321100000e+00 density_5.0
+                      4.3249000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   27
+---------------------
+Parameters for evaluation 27:
+                      1.5316973199e+00 time_horizon
+                      4.4583731862e-01 step_size
+                      1.0002280792e-01 sigma
+                      2.8064970956e-01 time_uncertainty
+                      3.4190903926e-01 velocity_uncertainty_x
+                      1.0597923806e-01 velocity_uncertainty_y
+                      1.3066588794e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 27:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      2.3187930000e+01 flow_2.4
+                      1.9785400000e+00 density_2.4
+                      5.2510000000e-01 speed_2.4
+                      2.6937440000e+01 flow_3.6
+                      9.2568000000e-01 density_3.6
+                      5.9117000000e-01 speed_3.6
+                      2.7403760000e+01 flow_5.0
+                      4.1928000000e-01 density_5.0
+                      5.0412000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   28
+---------------------
+Parameters for evaluation 28:
+                      6.0258695618e-01 time_horizon
+                      5.0414032137e-01 step_size
+                      2.1470968881e-01 sigma
+                      8.3037448055e-01 time_uncertainty
+                      1.8116768817e-01 velocity_uncertainty_x
+                      2.1888391901e-01 velocity_uncertainty_y
+                      2.1354394525e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 28:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      7.7367300000e+00 flow_2.4
+                     -1.5569300000e+00 density_2.4
+                      5.2149000000e-01 speed_2.4
+                      9.4819500000e+00 flow_3.6
+                     -1.4093700000e+00 density_3.6
+                      5.9517000000e-01 speed_3.6
+                      8.9585400000e+00 flow_5.0
+                     -1.0845900000e+00 density_5.0
+                      4.8280000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   29
+---------------------
+Parameters for evaluation 29:
+                      1.0214744204e+00 time_horizon
+                      8.9040312080e-01 step_size
+                      5.0549270772e-01 sigma
+                      3.4857633834e-01 time_uncertainty
+                      4.3793946881e-01 velocity_uncertainty_x
+                      3.7185031931e-01 velocity_uncertainty_y
+                      1.8905281499e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 29:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.0626070000e+01 flow_2.4
+                     -8.4785000000e-01 density_2.4
+                      5.1792000000e-01 speed_2.4
+                      1.2848030000e+01 flow_3.6
+                     -8.9891000000e-01 density_3.6
+                      5.8989000000e-01 speed_3.6
+                      1.2874970000e+01 flow_5.0
+                     -6.6748000000e-01 density_5.0
+                      4.9982000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   30
+---------------------
+Parameters for evaluation 30:
+                      2.8762383968e+00 time_horizon
+                      1.8730339991e-01 step_size
+                      5.7342396786e-01 sigma
+                      5.7281566913e-01 time_uncertainty
+                      2.9764230502e-01 velocity_uncertainty_x
+                      1.2121997939e-01 velocity_uncertainty_y
+                      2.1642227411e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 30:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      7.5548700000e+00 flow_2.4
+                     -1.5957500000e+00 density_2.4
+                      4.9486000000e-01 speed_2.4
+                      9.0929400000e+00 flow_3.6
+                     -1.4848400000e+00 density_3.6
+                      5.4497000000e-01 speed_3.6
+                      8.3621100000e+00 flow_5.0
+                     -1.1950400000e+00 density_5.0
+                      4.3089000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   31
+---------------------
+Parameters for evaluation 31:
+                      2.4258051640e+00 time_horizon
+                      2.4329677746e-01 step_size
+                      1.2348515550e-01 sigma
+                      6.5235506831e-01 time_uncertainty
+                      2.0729374677e-01 velocity_uncertainty_x
+                      4.4382969775e-01 velocity_uncertainty_y
+                      1.8185129663e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 31:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.2126560000e+01 flow_2.4
+                     -4.4206000000e-01 density_2.4
+                      4.9462000000e-01 speed_2.4
+                      1.4770960000e+01 flow_3.6
+                     -6.6146000000e-01 density_3.6
+                      5.3687000000e-01 speed_3.6
+                      1.4345370000e+01 flow_5.0
+                     -6.0387000000e-01 density_5.0
+                      4.3421000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   32
+---------------------
+Parameters for evaluation 32:
+                      3.8343411046e+00 time_horizon
+                      6.2726371736e-01 step_size
+                      1.9730187585e-01 sigma
+                      3.6415204999e-01 time_uncertainty
+                      2.3674124188e-01 velocity_uncertainty_x
+                      1.8058259784e-01 velocity_uncertainty_y
+                      2.2388202998e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 32:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      6.5646700000e+00 flow_2.4
+                     -1.8472200000e+00 density_2.4
+                      4.9686000000e-01 speed_2.4
+                      7.8878300000e+00 flow_3.6
+                     -1.6804000000e+00 density_3.6
+                      5.4867000000e-01 speed_3.6
+                      6.8462300000e+00 flow_5.0
+                     -1.3700100000e+00 density_5.0
+                      4.3567000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   33
+---------------------
+Parameters for evaluation 33:
+                      3.1993140030e+00 time_horizon
+                      9.8420405498e-01 step_size
+                      4.6870078467e-01 sigma
+                      6.4818255143e-01 time_uncertainty
+                      3.7979261328e-01 velocity_uncertainty_x
+                      3.4534370931e-01 velocity_uncertainty_y
+                      1.7675214357e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 33:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.2789360000e+01 flow_2.4
+                     -2.7007000000e-01 density_2.4
+                      4.8776000000e-01 speed_2.4
+                      1.5325990000e+01 flow_3.6
+                     -6.4168000000e-01 density_3.6
+                      5.3923000000e-01 speed_3.6
+                      1.4846660000e+01 flow_5.0
+                     -7.0755000000e-01 density_5.0
+                      4.3307000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   34
+---------------------
+Parameters for evaluation 34:
+                      1.2757793748e+00 time_horizon
+                      4.9731027548e-01 step_size
+                      2.6204248793e-01 sigma
+                      3.8443186590e-01 time_uncertainty
+                      4.1715967882e-01 velocity_uncertainty_x
+                      4.6521603610e-01 velocity_uncertainty_y
+                      1.4491150694e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 34:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.9430450000e+01 flow_2.4
+                      1.2173800000e+00 density_2.4
+                      5.1623000000e-01 speed_2.4
+                      2.3447410000e+01 flow_3.6
+                      5.4084000000e-01 density_3.6
+                      5.8030000000e-01 speed_3.6
+                      2.4275440000e+01 flow_5.0
+                      2.7514000000e-01 density_5.0
+                      4.9021000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   35
+---------------------
+Parameters for evaluation 35:
+                      1.6080160590e+00 time_horizon
+                      6.2400566805e-01 step_size
+                      4.1109645564e-01 sigma
+                      5.2987827457e-01 time_uncertainty
+                      4.6440828896e-01 velocity_uncertainty_x
+                      2.1000595523e-01 velocity_uncertainty_y
+                      1.8100244329e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 35:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.2081990000e+01 flow_2.4
+                     -4.7726000000e-01 density_2.4
+                      4.9678000000e-01 speed_2.4
+                      1.4591680000e+01 flow_3.6
+                     -7.2140000000e-01 density_3.6
+                      5.5893000000e-01 speed_3.6
+                      1.4497810000e+01 flow_5.0
+                     -6.2322000000e-01 density_5.0
+                      4.5573000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   36
+---------------------
+Parameters for evaluation 36:
+                      1.3252621990e+00 time_horizon
+                      5.7409826323e-01 step_size
+                      4.8345420255e-01 sigma
+                      1.7655528886e-01 time_uncertainty
+                      2.7639615530e-01 velocity_uncertainty_x
+                      2.5715773313e-01 velocity_uncertainty_y
+                      2.0923073265e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 36:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      7.9225700000e+00 flow_2.4
+                     -1.4667000000e+00 density_2.4
+                      5.0671000000e-01 speed_2.4
+                      9.5256100000e+00 flow_3.6
+                     -1.3700100000e+00 density_3.6
+                      5.6463000000e-01 speed_3.6
+                      9.1140400000e+00 flow_5.0
+                     -1.0972000000e+00 density_5.0
+                      4.6205000000e-01 speed_5.0
+
+
+
+>>>>> Appending 36 points to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+Constructing global approximations with no anchor, 36 DACE samples, and 0 reused points.
+
+<<<<< global_kriging approximation builds completed.
+
+>>>>> Initiating global iteration 1 (acquisition batch 1)
+Beginning Approximate Fn Evaluations...
+NCSU DIRECT succeeded with code 1
+(maximum function evaluations exceeded)
+
+Results of EGO iteration:
+Final point =
+                      2.2500000000e+00 time_horizon
+                      5.5000000000e-01 step_size
+                      3.5000000000e-01 sigma
+                      5.5000000000e-01 time_uncertainty
+                      2.7500000000e-01 velocity_uncertainty_x
+                      2.7500000000e-01 velocity_uncertainty_y
+                      1.8500000000e-01 radius
+                      1.5500000000e+00 desired_speed
+Expected Improvement    =
+                      0.0000000000e+00
+
+---------------------
+Begin Evaluation   37
+---------------------
+Parameters for evaluation 37:
+                      2.2500000000e+00 time_horizon
+                      5.5000000000e-01 step_size
+                      3.5000000000e-01 sigma
+                      5.5000000000e-01 time_uncertainty
+                      2.7500000000e-01 velocity_uncertainty_x
+                      2.7500000000e-01 velocity_uncertainty_y
+                      1.8500000000e-01 radius
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=warp python3 driver.py params.in results.out
+
+Active response data for evaluation 37:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.1604400000e+01 flow_2.4
+                     -5.9149000000e-01 density_2.4
+                      4.9276000000e-01 speed_2.4
+                      1.3819170000e+01 flow_3.6
+                     -8.1392000000e-01 density_3.6
+                      5.4076000000e-01 speed_3.6
+                      1.3549990000e+01 flow_5.0
+                     -7.2461000000e-01 density_5.0
+                      4.3755000000e-01 speed_5.0
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 2 (acquisition batch 1)
+NCSU DIRECT succeeded with code 1
+(maximum function evaluations exceeded)
+
+Results of EGO iteration:
+Final point =
+                      2.2500000000e+00 time_horizon
+                      5.5000000000e-01 step_size
+                      3.5000000000e-01 sigma
+                      5.5000000000e-01 time_uncertainty
+                      2.7500000000e-01 velocity_uncertainty_x
+                      2.7500000000e-01 velocity_uncertainty_y
+                      1.8500000000e-01 radius
+                      1.5500000000e+00 desired_speed
+Expected Improvement    =
+                      0.0000000000e+00
+
+---------------------
+Begin Evaluation   38
+---------------------
+Parameters for evaluation 38:
+                      2.2500000000e+00 time_horizon
+                      5.5000000000e-01 step_size
+                      3.5000000000e-01 sigma
+                      5.5000000000e-01 time_uncertainty
+                      2.7500000000e-01 velocity_uncertainty_x
+                      2.7500000000e-01 velocity_uncertainty_y
+                      1.8500000000e-01 radius
+                      1.5500000000e+00 desired_speed
+
+Duplication detected: analysis_drivers not invoked.
+
+Active response data retrieved from database:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      1.1604400000e+01 flow_2.4
+                     -5.9149000000e-01 density_2.4
+                      4.9276000000e-01 speed_2.4
+                      1.3819170000e+01 flow_3.6
+                     -8.1392000000e-01 density_3.6
+                      5.4076000000e-01 speed_3.6
+                      1.3549990000e+01 flow_5.0
+                     -7.2461000000e-01 density_5.0
+                      4.3755000000e-01 speed_5.0
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+Stopping criteria met:     distConvergenceCntr (1) >= distConvergenceLimit (1)
+Stopping criteria met:     eifConvergenceCntr (2) >= eifConvergenceLimit (2)
+Stopping criteria not met: globalIterCount (2) < maxIterations (60)
+<<<<< Function evaluation summary: 38 total (37 new, 1 duplicate)
+<<<<< Best parameters          =
+                      3.6513839608e+00 time_horizon
+                      9.6444157156e-01 step_size
+                      2.7875670960e-01 sigma
+                      2.2412288244e-01 time_uncertainty
+                      4.3701378861e-01 velocity_uncertainty_x
+                      4.1987420946e-01 velocity_uncertainty_y
+                      2.4871778652e-01 radius
+                      1.5500000000e+00 desired_speed
+<<<<< Best residual terms =
+                      4.3929200000e+00
+                     -2.4443000000e+00
+                      5.0240000000e-01
+                      5.2387700000e+00
+                     -2.1443700000e+00
+                      5.5935000000e-01
+                      3.7932000000e+00
+                     -1.7315100000e+00
+                      4.5214000000e-01
+<<<<< Best residual norm =  8.6874383053e+00; 0.5 * norm^2 =  3.7735792154e+01
+<<<<< Best evaluation ID: 20
+
+
+<<<<< Iterator efficient_global completed.
+<<<<< Environment execution completed.
+DAKOTA execution time in seconds:
+  Total CPU        =    6.90476 [parent =    6.90482, child =   -6.4e-05]
+  Total wall clock =    1193.92

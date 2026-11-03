@@ -1,0 +1,40 @@
+# cfsm_v3 calibration with desired_speed FIXED at the measured free speed 1.55 m/s
+# (b = 3.0 and 4.4 held out). Residuals = sim - experiment for flow, density,
+# speed per width; 2 seeds averaged; weights = 1/sigma^2 as for the CFSM.
+# Run:  HERMES_RESIDUALS=1 JPS_N_SEEDS=2 HERMES_WIDTHS=2.4,3.6,5.0 dakota -i dakota.in -o dakota.out
+
+environment
+  tabular_data
+    tabular_data_file = 'calib_history.dat'
+
+method
+  efficient_global
+    seed = 5
+    max_iterations = 60
+    convergence_tolerance = 1.e-4
+
+variables
+  continuous_design = 10
+    descriptors  'time_gap' 'radius' 'strength_neighbor_repulsion' 'range_neighbor_repulsion' 'strength_geometry_repulsion' 'range_geometry_repulsion' 'range_x_scale' 'range_y_scale' 'theta_max_upper_bound' 'agent_buffer'
+    initial_point 1  0.2  8  0.1  5  0.02  20  8  1.57  0
+    lower_bounds  0.1  0.12  0.2  0.02  1  0.01  5  2  0.3  0
+    upper_bounds  1.2  0.25  15  0.5  10  0.2  40  16  1.57  0.2
+  continuous_state = 1
+    descriptors    'desired_speed'
+    initial_state   1.55
+
+interface
+  fork
+    analysis_drivers = 'env HERMES_MODEL=cfsm_v3 python3 driver.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag
+    link_files = '../../driver.py' '../../observables.py' '../../scenario.py' '../../models.py' '../../exp_observables.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  calibration_terms = 9
+    descriptors 'flow_2.4' 'density_2.4' 'speed_2.4' 'flow_3.6' 'density_3.6' 'speed_3.6' 'flow_5.0' 'density_5.0' 'speed_5.0'
+    weights = 7.6 3.2 977   3.4 4.3 517   1.45 6.0 252
+  no_gradients
+  no_hessians

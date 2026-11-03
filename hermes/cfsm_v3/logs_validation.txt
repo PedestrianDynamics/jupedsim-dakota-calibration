@@ -1,0 +1,8 @@
+cfsm_v3 {'time_gap': 0.66358024691, 'radius': 0.12080246914, 'strength_neighbor_repulsion': 9.7925925926, 'range_neighbor_repulsion': 0.29555555556, 'strength_geometry_repulsion': 4.9444444444, 'range_geometry_repulsion': 0.011172839506, 'range_x_scale': 17.314814815, 'range_y_scale': 15.913580247, 'theta_max_upper_bound': 1.4837654321, 'agent_buffer': 0.040740740741, 'desired_speed': 1.55}
+   b      |  J_exp  J_cal | rho_exp rho_cal | v_exp v_cal
+ 2.4  cal |   6.07   5.96 |    5.57    6.60 |  0.32  0.25
+ 3.0  VAL |   7.17   7.18 |    5.07    5.88 |  0.37  0.31
+ 3.6  cal |   8.96   8.40 |    4.83    5.19 |  0.44  0.38
+ 4.4  VAL |  10.87  10.04 |    4.02    4.89 |  0.55  0.42
+ 5.0  cal |  13.82  11.28 |    4.09    4.52 |  0.63  0.47
+27 of 30 runs completed

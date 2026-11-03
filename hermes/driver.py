@@ -3,6 +3,7 @@
 
 Usage:  python3 driver.py params.in results.out
 Env:    HERMES_WIDTHS   comma list of gap widths [m]      (default 2.4,3.6,5.0)
+        HERMES_MODEL    one of models.MODELS; unset = CFSM V2 with the short names below
         JPS_N_SEEDS     replicates averaged per width     (default 1)
         HERMES_RESIDUALS=1  write sim - experiment instead of raw values
         HERMES_NORMALIZE=1  divide residuals by sigma = 6 % / 10 % / 10 % of the experiment value
@@ -19,9 +20,10 @@ from concurrent.futures import ProcessPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import observables as obs  # noqa: E402
-import scenario  # noqa: E402
-import space_state  # noqa: E402  (found through scenario's path insert)
+import models
+import observables as obs
+import scenario
+import space_state
 
 PARAMS = ["desired_speed", "radius", "time_gap", "strength_neighbor",
           "range_neighbor", "strength_geometry", "range_geometry"]
@@ -38,11 +40,14 @@ def read_params(path):
     return out
 
 
-def one(width, seed, out_file, kwargs):
+def one(width, seed, out_file, kwargs, model=None):
     audit = dict(width=float(width), seed=int(seed), status="failed", n_crossed=0,
                  elapsed_time=None, error_type=None, error=None)
     try:
-        elapsed = scenario.run(width, seed, out_file, **kwargs)
+        if model:
+            elapsed = scenario.run_model(width, seed, out_file, model, kwargs)
+        else:
+            elapsed = scenario.run(width, seed, out_file, **kwargs)
         r = obs.compute(obs.load_simulation(out_file), width)
         audit.update(status="completed" if r["n_total"] >= scenario.N_AGENTS else "incomplete",
                      n_crossed=int(r["n_total"]), elapsed_time=float(elapsed))
@@ -59,21 +64,23 @@ def one(width, seed, out_file, kwargs):
 def main():
     params_file, results_file = sys.argv[1], sys.argv[2]
     p = read_params(params_file)
-    kwargs = {k: float(p[k]) for k in PARAMS if k in p}
-    if space_state.from_params(p):  # space-awareness rule, only when all four parameters are present
+    model = os.environ.get("HERMES_MODEL")
+    names = models.param_names(model) if model else PARAMS
+    kwargs = {k: float(p[k]) for k in names if k in p}
+    if not model and space_state.from_params(p):  # space-awareness rule, only when all four parameters are present
         kwargs["state_rule"] = space_state.from_params(p)
     widths = [float(w) for w in os.environ.get("HERMES_WIDTHS", "2.4,3.6,5.0").split(",")]
     n_seeds = int(os.environ.get("JPS_N_SEEDS", "1"))
     out_dir = pathlib.Path(params_file).resolve().parent
-    jobs = [(w, s, str(out_dir / f"b{w}_s{s}.sqlite"), kwargs) for w in widths for s in range(1, n_seeds + 1)]
+    jobs = [(w, s, str(out_dir / f"b{w}_s{s}.sqlite"), kwargs, model) for w in widths for s in range(1, n_seeds + 1)]
     with ProcessPoolExecutor(int(os.environ.get("JPS_WORKERS", "9"))) as ex:
         results = list(ex.map(one, *zip(*jobs)))
     status_file = out_dir / os.environ.get("HERMES_STATUS_FILE", "evaluation_status.json")
     with open(status_file, "w") as fh:
-        json.dump({"parameters": kwargs, "widths": widths,
-                   "simulation_seeds": [s for _, s, _, _ in jobs],
+        json.dump({"model": model or "cfsm_v2", "parameters": kwargs, "widths": widths,
+                   "simulation_seeds": [s for _, s, _, _, _ in jobs],
                    "records": [r["_audit"] for r in results]}, fh, indent=1)
-    for _, _, f, _ in jobs:
+    for _, _, f, _, _ in jobs:
         pathlib.Path(f).unlink(missing_ok=True)
 
     exp = json.load(open(HERE / "exp_observables.json")) if os.environ.get("HERMES_RESIDUALS") else None

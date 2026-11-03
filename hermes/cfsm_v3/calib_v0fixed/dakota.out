@@ -1,0 +1,2387 @@
+Dakota version 6.24 released May 15 2026.
+Repository revision 1ab1c9924 (2026-05-11) built May 11 2026 11:08:44.
+Running MPI Dakota executable in serial mode.
+Start time: Thu Sep 24 01:11:05 2026
+
+------------------
+Begin Dakota input
+------------------
+# cfsm_v3 calibration with desired_speed FIXED at the measured free speed 1.55 m/s
+# (b = 3.0 and 4.4 held out). Residuals = sim - experiment for flow, density,
+# speed per width; 2 seeds averaged; weights = 1/sigma^2 as for the CFSM.
+# Run:  HERMES_RESIDUALS=1 JPS_N_SEEDS=2 HERMES_WIDTHS=2.4,3.6,5.0 dakota -i dakota.in -o dakota.out
+
+environment
+  tabular_data
+    tabular_data_file = 'calib_history.dat'
+
+method
+  efficient_global
+    seed = 5
+    max_iterations = 60
+    convergence_tolerance = 1.e-4
+
+variables
+  continuous_design = 10
+    descriptors  'time_gap' 'radius' 'strength_neighbor_repulsion' 'range_neighbor_repulsion' 'strength_geometry_repulsion' 'range_geometry_repulsion' 'range_x_scale' 'range_y_scale' 'theta_max_upper_bound' 'agent_buffer'
+    initial_point 1  0.2  8  0.1  5  0.02  20  8  1.57  0
+    lower_bounds  0.1  0.12  0.2  0.02  1  0.01  5  2  0.3  0
+    upper_bounds  1.2  0.25  15  0.5  10  0.2  40  16  1.57  0.2
+  continuous_state = 1
+    descriptors    'desired_speed'
+    initial_state   1.55
+
+interface
+  fork
+    analysis_drivers = 'env HERMES_MODEL=cfsm_v3 python3 driver.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag
+    link_files = '../../driver.py' '../../observables.py' '../../scenario.py' '../../models.py' '../../exp_observables.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  calibration_terms = 9
+    descriptors 'flow_2.4' 'density_2.4' 'speed_2.4' 'flow_3.6' 'density_3.6' 'speed_3.6' 'flow_5.0' 'density_5.0' 'speed_5.0'
+    weights = 7.6 3.2 977   3.4 4.3 517   1.45 6.0 252
+  no_gradients
+  no_hessians
+
+----------------
+End Dakota input
+----------------
+
+Using Dakota parser: standard
+Writing new restart file 'dakota.rst'.
+
+>>>>> Executing environment.
+
+>>>>> Running efficient_global iterator.
+
+>>>>> Building global_kriging approximations.
+
+NonD lhs Samples = 66 Seed (user-specified) = 5
+
+---------------------
+Begin Evaluation    1
+---------------------
+Parameters for evaluation 1:
+                      1.0369988619e-01 time_gap
+                      1.7747033328e-01 radius
+                      3.9661711304e+00 strength_neighbor_repulsion
+                      2.1149275095e-01 range_neighbor_repulsion
+                      4.2528379572e+00 strength_geometry_repulsion
+                      2.0773109163e-02 range_geometry_repulsion
+                      9.3302646056e+00 range_x_scale
+                      1.2134752174e+01 range_y_scale
+                      8.8137222893e-01 theta_max_upper_bound
+                      1.7793757540e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 1:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      4.6253000000e-01 flow_2.4
+                     -3.5084100000e+00 density_2.4
+                      5.6776000000e-01 speed_2.4
+                     -2.3873000000e-01 flow_3.6
+                     -3.3838400000e+00 density_3.6
+                      5.6243000000e-01 speed_3.6
+                     -3.2929400000e+00 flow_5.0
+                     -2.5622200000e+00 density_5.0
+                     -4.5440000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    2
+---------------------
+Parameters for evaluation 2:
+                      1.0515091449e+00 time_gap
+                      2.2761509555e-01 radius
+                      4.5321097771e+00 strength_neighbor_repulsion
+                      3.0196314672e-01 range_neighbor_repulsion
+                      2.1025096089e+00 strength_geometry_repulsion
+                      1.7520458177e-01 range_geometry_repulsion
+                      6.0983986297e+00 range_x_scale
+                      1.3456604793e+01 range_y_scale
+                      7.1281988874e-01 theta_max_upper_bound
+                      1.9714401427e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 2:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -5.3676500000e+00 flow_2.4
+                     -4.8426000000e+00 density_2.4
+                     -1.7130000000e-01 speed_2.4
+                     -6.7710800000e+00 flow_3.6
+                     -3.8353900000e+00 density_3.6
+                      8.5920000000e-02 speed_3.6
+                     -1.1006300000e+01 flow_5.0
+                     -3.1666300000e+00 density_5.0
+                     -2.1256000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    3
+---------------------
+Parameters for evaluation 3:
+                      7.4299729681e-01 time_gap
+                      2.0875890155e-01 radius
+                      3.2594923424e+00 strength_neighbor_repulsion
+                      3.4510220241e-01 range_neighbor_repulsion
+                      1.1108868904e+00 strength_geometry_repulsion
+                      1.3501371089e-01 range_geometry_repulsion
+                      3.5127546160e+01 range_x_scale
+                      5.4993658312e+00 range_y_scale
+                      9.6138915587e-01 theta_max_upper_bound
+                      1.3135719396e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 3:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.8251100000e+00 flow_2.4
+                     -3.9547000000e+00 density_2.4
+                      1.2503000000e-01 speed_2.4
+                     -6.0098800000e+00 flow_3.6
+                     -3.7040600000e+00 density_3.6
+                      1.9610000000e-02 speed_3.6
+                     -1.0407860000e+01 flow_5.0
+                     -3.0550400000e+00 density_5.0
+                     -2.8329000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    4
+---------------------
+Parameters for evaluation 4:
+                      1.1758633535e-01 time_gap
+                      2.4160183187e-01 radius
+                      1.2710987448e+01 strength_neighbor_repulsion
+                      2.5224395210e-01 range_neighbor_repulsion
+                      7.2640059210e+00 strength_geometry_repulsion
+                      1.5354062047e-01 range_geometry_repulsion
+                      2.3119504326e+01 range_x_scale
+                      1.3685163356e+01 range_y_scale
+                      1.5090099375e+00 theta_max_upper_bound
+                      1.5843994262e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 4:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.1045900000e+00 flow_2.4
+                     -3.4029700000e+00 density_2.4
+                      1.0967000000e-01 speed_2.4
+                     -4.2886200000e+00 flow_3.6
+                     -3.1096500000e+00 density_3.6
+                      3.2712000000e-01 speed_3.6
+                     -7.3149800000e+00 flow_5.0
+                     -2.6822200000e+00 density_5.0
+                      3.4673000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    5
+---------------------
+Parameters for evaluation 5:
+                      9.9930022499e-01 time_gap
+                      1.8932442037e-01 radius
+                      1.1437036956e+01 strength_neighbor_repulsion
+                      4.8095246212e-01 range_neighbor_repulsion
+                      6.5337616166e+00 strength_geometry_repulsion
+                      1.2320391988e-01 range_geometry_repulsion
+                      1.8622471657e+01 range_x_scale
+                      1.4898177644e+01 range_y_scale
+                      1.4326780862e+00 theta_max_upper_bound
+                      9.6221858131e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 5:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.7862400000e+00 flow_2.4
+                     -2.9751700000e+00 density_2.4
+                     -4.7460000000e-02 speed_2.4
+                     -5.6287500000e+00 flow_3.6
+                     -2.6612500000e+00 density_3.6
+                     -5.2640000000e-02 speed_3.6
+                     -9.3583900000e+00 flow_5.0
+                     -2.2384800000e+00 density_5.0
+                     -1.4101000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    6
+---------------------
+Parameters for evaluation 6:
+                      5.6273954337e-01 time_gap
+                      2.3286757962e-01 radius
+                      5.4083857685e+00 strength_neighbor_repulsion
+                      1.8296498714e-01 range_neighbor_repulsion
+                      6.7917492932e+00 strength_geometry_repulsion
+                      3.0629320877e-02 range_geometry_repulsion
+                      5.8224833297e+00 range_x_scale
+                      1.1892000464e+01 range_y_scale
+                      1.5513359939e+00 theta_max_upper_bound
+                      1.4328090435e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 6:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.3262300000e+00 flow_2.4
+                     -3.7171700000e+00 density_2.4
+                      9.4590000000e-02 speed_2.4
+                     -5.0001500000e+00 flow_3.6
+                     -3.2186500000e+00 density_3.6
+                      1.2017000000e-01 speed_3.6
+                     -8.5147900000e+00 flow_5.0
+                     -2.5762500000e+00 density_5.0
+                      1.0690000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    7
+---------------------
+Parameters for evaluation 7:
+                      3.7161334160e-01 time_gap
+                      2.2353925242e-01 radius
+                      5.1936734097e-01 strength_neighbor_repulsion
+                      1.2423307744e-01 range_neighbor_repulsion
+                      6.0436138334e+00 strength_geometry_repulsion
+                      1.1789444378e-01 range_geometry_repulsion
+                      2.0705826459e+01 range_x_scale
+                      9.2551886031e+00 range_y_scale
+                      1.0627345589e+00 theta_max_upper_bound
+                      1.5366873562e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 7:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.5431200000e+00 flow_2.4
+                     -3.9523100000e+00 density_2.4
+                      1.0609000000e-01 speed_2.4
+                     -5.9450400000e+00 flow_3.6
+                     -4.0753700000e+00 density_3.6
+                      2.6699000000e-01 speed_3.6
+                     -1.0280360000e+01 flow_5.0
+                     -3.4187600000e+00 density_5.0
+                     -9.2030000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    8
+---------------------
+Parameters for evaluation 8:
+                      3.5811063331e-01 time_gap
+                      1.9186425819e-01 radius
+                      6.6903695950e+00 strength_neighbor_repulsion
+                      1.7876520374e-01 range_neighbor_repulsion
+                      4.1247365003e+00 strength_geometry_repulsion
+                      3.7430317491e-02 range_geometry_repulsion
+                      3.5573896972e+01 range_x_scale
+                      7.7492799302e+00 range_y_scale
+                      1.2540452716e+00 theta_max_upper_bound
+                      2.7155660826e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 8:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.1755400000e+00 flow_2.4
+                     -3.7228900000e+00 density_2.4
+                      3.0365000000e-01 speed_2.4
+                     -3.8790700000e+00 flow_3.6
+                     -3.5808800000e+00 density_3.6
+                      3.1244000000e-01 speed_3.6
+                     -7.8100000000e+00 flow_5.0
+                     -3.0493200000e+00 density_5.0
+                     -6.3420000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation    9
+---------------------
+Parameters for evaluation 9:
+                      9.0545939902e-01 time_gap
+                      1.6273585517e-01 radius
+                      4.3153182587e+00 strength_neighbor_repulsion
+                      2.8998049453e-01 range_neighbor_repulsion
+                      6.7180081203e+00 strength_geometry_repulsion
+                      4.1980958373e-02 range_geometry_repulsion
+                      1.3798375470e+01 range_x_scale
+                      8.8146157871e+00 range_y_scale
+                      1.1165818206e+00 theta_max_upper_bound
+                      1.4022677093e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 9:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.7793500000e+00 flow_2.4
+                     -2.5513600000e+00 density_2.4
+                     -1.4380000000e-02 speed_2.4
+                     -4.3393700000e+00 flow_3.6
+                     -2.2951500000e+00 density_3.6
+                     -3.5540000000e-02 speed_3.6
+                     -7.8285500000e+00 flow_5.0
+                     -1.8648600000e+00 density_5.0
+                     -1.4683000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   10
+---------------------
+Parameters for evaluation 10:
+                      3.4197363319e-01 time_gap
+                      2.3606770819e-01 radius
+                      1.4787734974e+01 strength_neighbor_repulsion
+                      9.2637791165e-02 range_neighbor_repulsion
+                      5.3279979079e+00 strength_geometry_repulsion
+                      1.0827168513e-01 range_geometry_repulsion
+                      2.1914588297e+01 range_x_scale
+                      1.5144670170e+01 range_y_scale
+                      8.9785139209e-01 theta_max_upper_bound
+                      8.7874290190e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 10:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.1958300000e+00 flow_2.4
+                     -4.0516700000e+00 density_2.4
+                      2.7777000000e-01 speed_2.4
+                     -5.2013300000e+00 flow_3.6
+                     -3.7947200000e+00 density_3.6
+                      3.9227000000e-01 speed_3.6
+                     -9.4549200000e+00 flow_5.0
+                     -3.0669800000e+00 density_5.0
+                     -2.1074000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   11
+---------------------
+Parameters for evaluation 11:
+                      7.2539458813e-01 time_gap
+                      1.8173331092e-01 radius
+                      2.0054077802e+00 strength_neighbor_repulsion
+                      6.4028815256e-02 range_neighbor_repulsion
+                      8.7857246287e+00 strength_geometry_repulsion
+                      1.0004259458e-01 range_geometry_repulsion
+                      2.9314918111e+01 range_x_scale
+                      6.1914572935e+00 range_y_scale
+                      1.2626509264e+00 theta_max_upper_bound
+                      5.7874051721e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 11:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.5973700000e+00 flow_2.4
+                     -3.7692100000e+00 density_2.4
+                      1.1491000000e-01 speed_2.4
+                     -5.6247000000e+00 flow_3.6
+                     -3.6367500000e+00 density_3.6
+                      2.5665000000e-01 speed_3.6
+                     -1.0041200000e+01 flow_5.0
+                     -3.0443800000e+00 density_5.0
+                     -3.6070000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   12
+---------------------
+Parameters for evaluation 12:
+                      9.6942688092e-01 time_gap
+                      1.3514880387e-01 radius
+                      2.8561639002e+00 strength_neighbor_repulsion
+                      1.3067114827e-01 range_neighbor_repulsion
+                      1.4474443991e+00 strength_geometry_repulsion
+                      6.8493073070e-02 range_geometry_repulsion
+                      1.4215408907e+01 range_x_scale
+                      1.5191957404e+01 range_y_scale
+                      1.5197781162e+00 theta_max_upper_bound
+                      1.5293838329e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 12:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.1186600000e+00 flow_2.4
+                     -1.7872400000e+00 density_2.4
+                     -4.0570000000e-02 speed_2.4
+                     -3.5114200000e+00 flow_3.6
+                     -1.6791900000e+00 density_3.6
+                     -5.7240000000e-02 speed_3.6
+                     -6.7276500000e+00 flow_5.0
+                     -1.3838000000e+00 density_5.0
+                     -1.5509000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   13
+---------------------
+Parameters for evaluation 13:
+                      6.0456810775e-01 time_gap
+                      1.5096473855e-01 radius
+                      5.7126635785e+00 strength_neighbor_repulsion
+                      3.7617708711e-01 range_neighbor_repulsion
+                      4.6770449968e+00 strength_geometry_repulsion
+                      1.6299551553e-01 range_geometry_repulsion
+                      6.8395738670e+00 range_x_scale
+                      1.5828858800e+01 range_y_scale
+                      3.1806003367e-01 theta_max_upper_bound
+                      1.5613984033e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 13:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.7949500000e+00 flow_2.4
+                     -3.3460100000e+00 density_2.4
+                     -4.0190000000e-02 speed_2.4
+                     -6.2094500000e+00 flow_3.6
+                     -3.6800300000e+00 density_3.6
+                     -3.8030000000e-02 speed_3.6
+                     -1.0358510000e+01 flow_5.0
+                     -3.2430900000e+00 density_5.0
+                     -4.2365000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   14
+---------------------
+Parameters for evaluation 14:
+                      1.0698069108e+00 time_gap
+                      1.9865921723e-01 radius
+                      9.1118715994e+00 strength_neighbor_repulsion
+                      4.6509225087e-01 range_neighbor_repulsion
+                      1.8511965007e+00 strength_geometry_repulsion
+                      1.2134916228e-01 range_geometry_repulsion
+                      3.7360018668e+01 range_x_scale
+                      1.2983579575e+01 range_y_scale
+                      7.3007163742e-01 theta_max_upper_bound
+                      1.6647952150e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 14:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.0325400000e+00 flow_2.4
+                     -3.8064000000e+00 density_2.4
+                      3.8140000000e-02 speed_2.4
+                     -6.1295900000e+00 flow_3.6
+                     -3.5525500000e+00 density_3.6
+                     -1.2600000000e-03 speed_3.6
+                     -1.0339820000e+01 flow_5.0
+                     -2.9408200000e+00 density_5.0
+                     -2.4189000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   15
+---------------------
+Parameters for evaluation 15:
+                      1.6385546400e-01 time_gap
+                      1.4557774504e-01 radius
+                      9.2841401661e+00 strength_neighbor_repulsion
+                      3.3061853848e-01 range_neighbor_repulsion
+                      2.9357288124e+00 strength_geometry_repulsion
+                      8.6409048162e-02 range_geometry_repulsion
+                      3.4685064920e+01 range_x_scale
+                      5.0502560211e+00 range_y_scale
+                      1.0186141408e+00 theta_max_upper_bound
+                      1.2758957638e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 15:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -7.4322000000e-01 flow_2.4
+                     -3.4852900000e+00 density_2.4
+                      3.9633000000e-01 speed_2.4
+                     -2.7291900000e+00 flow_3.6
+                     -3.7210700000e+00 density_3.6
+                      2.1382000000e-01 speed_3.6
+                     -6.5057500000e+00 flow_5.0
+                     -3.1773600000e+00 density_5.0
+                     -2.8207000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   16
+---------------------
+Parameters for evaluation 16:
+                      7.1047979845e-01 time_gap
+                      2.4374583929e-01 radius
+                      8.1275803406e+00 strength_neighbor_repulsion
+                      3.7879283713e-01 range_neighbor_repulsion
+                      6.9599391944e+00 strength_geometry_repulsion
+                      7.8413693136e-02 range_geometry_repulsion
+                      1.6751345951e+01 range_x_scale
+                      5.8138457494e+00 range_y_scale
+                      1.1937296428e+00 theta_max_upper_bound
+                      1.0915006048e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 16:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.9577700000e+00 flow_2.4
+                     -3.8918400000e+00 density_2.4
+                      6.6250000000e-02 speed_2.4
+                     -5.9244200000e+00 flow_3.6
+                     -3.5698800000e+00 density_3.6
+                      1.6292000000e-01 speed_3.6
+                     -9.9198100000e+00 flow_5.0
+                     -2.9286300000e+00 density_5.0
+                     -2.7020000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   17
+---------------------
+Parameters for evaluation 17:
+                      5.0735515373e-01 time_gap
+                      1.7330887722e-01 radius
+                      1.1967869968e+01 strength_neighbor_repulsion
+                      1.4781144348e-01 range_neighbor_repulsion
+                      3.5650389360e+00 strength_geometry_repulsion
+                      1.0299027816e-01 range_geometry_repulsion
+                      1.7236977427e+01 range_x_scale
+                      1.0470499137e+01 range_y_scale
+                      1.2101771096e+00 theta_max_upper_bound
+                      1.9057545146e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 17:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.5310800000e+00 flow_2.4
+                     -2.7928900000e+00 density_2.4
+                      6.1020000000e-02 speed_2.4
+                     -3.6387100000e+00 flow_3.6
+                     -2.4817300000e+00 density_3.6
+                      1.0061000000e-01 speed_3.6
+                     -6.5001700000e+00 flow_5.0
+                     -2.0200000000e+00 density_5.0
+                      6.1770000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   18
+---------------------
+Parameters for evaluation 18:
+                      5.8133228390e-01 time_gap
+                      2.3190223199e-01 radius
+                      1.0325142638e+01 strength_neighbor_repulsion
+                      2.2423809864e-01 range_neighbor_repulsion
+                      9.5264334771e+00 strength_geometry_repulsion
+                      5.7285925657e-02 range_geometry_repulsion
+                      1.1048943773e+01 range_x_scale
+                      1.1607606143e+01 range_y_scale
+                      7.7677212966e-01 theta_max_upper_bound
+                      1.3707395189e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 18:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.4841300000e+00 flow_2.4
+                     -4.0598300000e+00 density_2.4
+                      2.0137000000e-01 speed_2.4
+                     -5.5261000000e+00 flow_3.6
+                     -3.7230700000e+00 density_3.6
+                      1.6763000000e-01 speed_3.6
+                     -9.6906300000e+00 flow_5.0
+                     -2.9892000000e+00 density_5.0
+                     -1.8614000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   19
+---------------------
+Parameters for evaluation 19:
+                      2.1531018174e-01 time_gap
+                      2.2513705610e-01 radius
+                      5.1234775663e+00 strength_neighbor_repulsion
+                      1.3898169598e-01 range_neighbor_repulsion
+                      7.3057080527e+00 strength_geometry_repulsion
+                      5.5440252816e-02 range_geometry_repulsion
+                      2.3985019909e+01 range_x_scale
+                      1.5364676496e+01 range_y_scale
+                      6.5546104812e-01 theta_max_upper_bound
+                      1.7299466884e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 19:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.6313800000e+00 flow_2.4
+                     -4.3257600000e+00 density_2.4
+                      4.2206000000e-01 speed_2.4
+                     -4.9698500000e+00 flow_3.6
+                     -3.9692800000e+00 density_3.6
+                      2.6655000000e-01 speed_3.6
+                     -9.5741300000e+00 flow_5.0
+                     -3.0284600000e+00 density_5.0
+                     -3.1792000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   20
+---------------------
+Parameters for evaluation 20:
+                      3.2256896738e-01 time_gap
+                      1.5479875283e-01 radius
+                      6.4636727576e+00 strength_neighbor_repulsion
+                      2.0108051748e-01 range_neighbor_repulsion
+                      5.7262841745e+00 strength_geometry_repulsion
+                      2.9011469498e-02 range_geometry_repulsion
+                      2.1250415267e+01 range_x_scale
+                      1.0024070409e+01 range_y_scale
+                      1.0712677204e+00 theta_max_upper_bound
+                      1.8705741640e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 20:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -5.1678000000e-01 flow_2.4
+                     -2.7162100000e+00 density_2.4
+                      2.3674000000e-01 speed_2.4
+                     -1.4910900000e+00 flow_3.6
+                     -2.6926600000e+00 density_3.6
+                      2.2834000000e-01 speed_3.6
+                     -4.7828000000e+00 flow_5.0
+                     -2.4599000000e+00 density_5.0
+                      4.0130000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   21
+---------------------
+Parameters for evaluation 21:
+                      2.8994561011e-01 time_gap
+                      1.9490582580e-01 radius
+                      8.8071886989e+00 strength_neighbor_repulsion
+                      1.0429044914e-01 range_neighbor_repulsion
+                      1.7845592497e+00 strength_geometry_repulsion
+                      1.4665009274e-01 range_geometry_repulsion
+                      2.2834370905e+01 range_x_scale
+                      7.0727461911e+00 range_y_scale
+                      5.4222747740e-01 theta_max_upper_bound
+                      5.2144060363e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 21:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.8340300000e+00 flow_2.4
+                     -3.9998500000e+00 density_2.4
+                      1.9785000000e-01 speed_2.4
+                     -5.3395700000e+00 flow_3.6
+                     -4.0365400000e+00 density_3.6
+                      2.5446000000e-01 speed_3.6
+                     -9.7884500000e+00 flow_5.0
+                     -3.1237400000e+00 density_5.0
+                     -3.2567000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   22
+---------------------
+Parameters for evaluation 22:
+                      2.4147351983e-01 time_gap
+                      2.1250665134e-01 radius
+                      1.2873001847e+01 strength_neighbor_repulsion
+                      4.1447011230e-01 range_neighbor_repulsion
+                      4.8960420748e+00 strength_geometry_repulsion
+                      2.5625112263e-02 range_geometry_repulsion
+                      2.5675543511e+01 range_x_scale
+                      4.0295975556e+00 range_y_scale
+                      3.8259773001e-01 theta_max_upper_bound
+                      7.1512210046e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 22:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.9525000000e+00 flow_2.4
+                     -4.3163100000e+00 density_2.4
+                      2.3178000000e-01 speed_2.4
+                     -5.5770300000e+00 flow_3.6
+                     -4.1367800000e+00 density_3.6
+                      1.1830000000e-02 speed_3.6
+                     -1.0096740000e+01 flow_5.0
+                     -2.9712200000e+00 density_5.0
+                     -3.5351000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   23
+---------------------
+Parameters for evaluation 23:
+                      6.7160133222e-01 time_gap
+                      1.6643642094e-01 radius
+                      1.2499692492e+01 strength_neighbor_repulsion
+                      2.8883750944e-01 range_neighbor_repulsion
+                      9.9130626283e+00 strength_geometry_repulsion
+                      1.5603166639e-01 range_geometry_repulsion
+                      1.9753063815e+01 range_x_scale
+                      2.2691878073e+00 range_y_scale
+                      9.3816621713e-01 theta_max_upper_bound
+                      1.8223296675e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 23:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.2076500000e+00 flow_2.4
+                     -2.7037400000e+00 density_2.4
+                     -1.2628000000e-01 speed_2.4
+                     -6.0082500000e+00 flow_3.6
+                     -3.3768600000e+00 density_3.6
+                      1.4113000000e-01 speed_3.6
+                     -1.0363580000e+01 flow_5.0
+                     -3.0610500000e+00 density_5.0
+                     -3.7900000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   24
+---------------------
+Parameters for evaluation 24:
+                      1.1973895877e+00 time_gap
+                      2.4624615690e-01 radius
+                      1.0517925262e+01 strength_neighbor_repulsion
+                      3.6012604638e-01 range_neighbor_repulsion
+                      3.6942934917e+00 strength_geometry_repulsion
+                      8.4156358065e-02 range_geometry_repulsion
+                      1.2608963934e+01 range_x_scale
+                      1.1124514661e+01 range_y_scale
+                      5.3015489130e-01 theta_max_upper_bound
+                      3.0323054871e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 24:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.4918900000e+00 flow_2.4
+                     -4.3774800000e+00 density_2.4
+                      3.9720000000e-02 speed_2.4
+                     -6.8048800000e+00 flow_3.6
+                     -4.2135600000e+00 density_3.6
+                      1.6252000000e-01 speed_3.6
+                     -1.1248440000e+01 flow_5.0
+                     -3.4416100000e+00 density_5.0
+                     -6.8900000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   25
+---------------------
+Parameters for evaluation 25:
+                      4.6082431466e-01 time_gap
+                      1.7593731553e-01 radius
+                      4.0517498815e+00 strength_neighbor_repulsion
+                      4.7315829288e-02 range_neighbor_repulsion
+                      4.4323338656e+00 strength_geometry_repulsion
+                      7.4385049594e-02 range_geometry_repulsion
+                      2.8101435152e+01 range_x_scale
+                      3.3963750211e+00 range_y_scale
+                      8.0371873478e-01 theta_max_upper_bound
+                      1.7262644446e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 25:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.1563200000e+00 flow_2.4
+                     -4.2022100000e+00 density_2.4
+                      8.6800000000e-03 speed_2.4
+                     -6.7286900000e+00 flow_3.6
+                     -4.1871000000e+00 density_3.6
+                     -1.7000000000e-01 speed_3.6
+                     -1.1260210000e+01 flow_5.0
+                     -3.2304900000e+00 density_5.0
+                     -4.6650000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   26
+---------------------
+Parameters for evaluation 26:
+                      2.5149701724e-01 time_gap
+                      1.3182141640e-01 radius
+                      1.3306209028e+01 strength_neighbor_repulsion
+                      3.9878585048e-01 range_neighbor_repulsion
+                      7.5496995539e+00 strength_geometry_repulsion
+                      8.0466800745e-02 range_geometry_repulsion
+                      2.9887302494e+01 range_x_scale
+                      1.4124212345e+01 range_y_scale
+                      1.3784943596e+00 theta_max_upper_bound
+                      1.6691620481e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 26:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      3.9097000000e-01 flow_2.4
+                     -1.5225000000e+00 density_2.4
+                      1.6804000000e-01 speed_2.4
+                      1.4945000000e-01 flow_3.6
+                     -2.1132300000e+00 density_3.6
+                      3.8875000000e-01 speed_3.6
+                     -1.7151700000e+00 flow_5.0
+                     -2.0047800000e+00 density_5.0
+                      2.9092000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   27
+---------------------
+Parameters for evaluation 27:
+                      9.3055821241e-01 time_gap
+                      1.9311820153e-01 radius
+                      1.3834046227e+01 strength_neighbor_repulsion
+                      2.2991880866e-02 range_neighbor_repulsion
+                      2.8196324829e+00 strength_geometry_repulsion
+                      1.8496519060e-01 range_geometry_repulsion
+                      3.3712131102e+01 range_x_scale
+                      1.2757506467e+01 range_y_scale
+                      3.2739921188e-01 theta_max_upper_bound
+                      1.6216668222e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 27:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -5.2031800000e+00 flow_2.4
+                     -3.4499200000e+00 density_2.4
+                     -2.1303000000e-01 speed_2.4
+                     -7.7915700000e+00 flow_3.6
+                     -3.8884200000e+00 density_3.6
+                     -2.4144000000e-01 speed_3.6
+                     -1.2427150000e+01 flow_5.0
+                     -3.6143300000e+00 density_5.0
+                     -4.2051000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   28
+---------------------
+Parameters for evaluation 28:
+                      6.9796505121e-01 time_gap
+                      2.1578984222e-01 radius
+                      9.4775312079e+00 strength_neighbor_repulsion
+                      7.6349276689e-02 range_neighbor_repulsion
+                      5.1321615603e+00 strength_geometry_repulsion
+                      1.8117938784e-01 range_geometry_repulsion
+                      1.3415851257e+01 range_x_scale
+                      4.2484833989e+00 range_y_scale
+                      3.7492885941e-01 theta_max_upper_bound
+                      1.2280439237e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 28:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -5.1089600000e+00 flow_2.4
+                     -3.3366500000e+00 density_2.4
+                     -2.0345000000e-01 speed_2.4
+                     -7.6627800000e+00 flow_3.6
+                     -3.5563300000e+00 density_3.6
+                     -2.6194000000e-01 speed_3.6
+                     -1.2317410000e+01 flow_5.0
+                     -3.6295100000e+00 density_5.0
+                     -3.9621000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   29
+---------------------
+Parameters for evaluation 29:
+                      1.7011198590e-01 time_gap
+                      1.3677290059e-01 radius
+                      2.4056068131e+00 strength_neighbor_repulsion
+                      1.7239004005e-01 range_neighbor_repulsion
+                      5.5039505671e+00 strength_geometry_repulsion
+                      1.8591451520e-01 range_geometry_repulsion
+                      5.1302588644e+00 range_x_scale
+                      6.7304082142e+00 range_y_scale
+                      4.7680701741e-01 theta_max_upper_bound
+                      2.2033854714e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 29:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -5.2150000000e-01 flow_2.4
+                     -6.3611000000e-01 density_2.4
+                     -3.4470000000e-02 speed_2.4
+                     -2.0950600000e+00 flow_3.6
+                     -3.1896100000e+00 density_3.6
+                      1.4631000000e-01 speed_3.6
+                     -5.5969200000e+00 flow_5.0
+                     -3.5098800000e+00 density_5.0
+                     -3.0715000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   30
+---------------------
+Parameters for evaluation 30:
+                      1.0999331486e+00 time_gap
+                      1.2153540751e-01 radius
+                      9.8337019048e+00 strength_neighbor_repulsion
+                      1.5761069500e-01 range_neighbor_repulsion
+                      8.3058165053e+00 strength_geometry_repulsion
+                      2.2122981675e-02 range_geometry_repulsion
+                      2.0112452736e+01 range_x_scale
+                      1.4612538035e+01 range_y_scale
+                      6.9072797928e-01 theta_max_upper_bound
+                      7.8152383760e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 30:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -1.9859400000e+00 flow_2.4
+                     -2.0781100000e+00 density_2.4
+                      2.9500000000e-03 speed_2.4
+                     -3.8444100000e+00 flow_3.6
+                     -2.2836600000e+00 density_3.6
+                     -9.1600000000e-02 speed_3.6
+                     -7.5958100000e+00 flow_5.0
+                     -2.0670700000e+00 density_5.0
+                     -3.1325000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   31
+---------------------
+Parameters for evaluation 31:
+                      8.5155605058e-01 time_gap
+                      1.8619895964e-01 radius
+                      1.3647985883e+01 strength_neighbor_repulsion
+                      4.4446254397e-01 range_neighbor_repulsion
+                      8.0758664945e+00 strength_geometry_repulsion
+                      6.1412399763e-02 range_geometry_repulsion
+                      1.5332220109e+01 range_x_scale
+                      9.4608716063e+00 range_y_scale
+                      4.1114496030e-01 theta_max_upper_bound
+                      8.1003587883e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 31:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.6919300000e+00 flow_2.4
+                     -4.2353300000e+00 density_2.4
+                      1.3369000000e-01 speed_2.4
+                     -6.1478200000e+00 flow_3.6
+                     -4.0355500000e+00 density_3.6
+                     -7.3700000000e-03 speed_3.6
+                     -1.0638800000e+01 flow_5.0
+                     -3.1304600000e+00 density_5.0
+                     -4.3193000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   32
+---------------------
+Parameters for evaluation 32:
+                      3.1276513100e-01 time_gap
+                      2.0294680296e-01 radius
+                      1.4107602915e+01 strength_neighbor_repulsion
+                      1.1822818778e-01 range_neighbor_repulsion
+                      2.5139075217e+00 strength_geometry_repulsion
+                      6.3038354904e-02 range_geometry_repulsion
+                      1.2146388551e+01 range_x_scale
+                      5.8899506226e+00 range_y_scale
+                      8.2013716195e-01 theta_max_upper_bound
+                      8.8279319476e-03 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 32:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.6903400000e+00 flow_2.4
+                     -3.6453700000e+00 density_2.4
+                     -5.0570000000e-02 speed_2.4
+                     -5.9671400000e+00 flow_3.6
+                     -3.8714900000e+00 density_3.6
+                     -6.1950000000e-02 speed_3.6
+                     -8.6620300000e+00 flow_5.0
+                     -2.8715500000e+00 density_5.0
+                     -8.1800000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   33
+---------------------
+Parameters for evaluation 33:
+                      1.4784553839e-01 time_gap
+                      1.2398456518e-01 radius
+                      1.1717020244e+01 strength_neighbor_repulsion
+                      2.5753341373e-01 range_neighbor_repulsion
+                      1.2284603809e+00 strength_geometry_repulsion
+                      7.3048379701e-02 range_geometry_repulsion
+                      8.0988859990e+00 range_x_scale
+                      3.0732534090e+00 range_y_scale
+                      1.5340725813e+00 theta_max_upper_bound
+                      5.5684945511e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 33:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                      4.0989300000e+00 flow_2.4
+                     -1.8588800000e+00 density_2.4
+                      4.3701000000e-01 speed_2.4
+                      3.9842600000e+00 flow_3.6
+                     -2.6565900000e+00 density_3.6
+                      4.7573000000e-01 speed_3.6
+                      2.7868200000e+00 flow_5.0
+                     -2.3306900000e+00 density_5.0
+                     -4.5810000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   34
+---------------------
+Parameters for evaluation 34:
+                      7.9553118498e-01 time_gap
+                      2.0137011196e-01 radius
+                      1.3694195831e+00 strength_neighbor_repulsion
+                      2.7547673728e-01 range_neighbor_repulsion
+                      9.8583469742e+00 strength_geometry_repulsion
+                      1.1107400748e-01 range_geometry_repulsion
+                      3.5859542050e+01 range_x_scale
+                      1.0531235517e+01 range_y_scale
+                      4.6493025492e-01 theta_max_upper_bound
+                      1.0244936308e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 34:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.2226200000e+00 flow_2.4
+                     -4.1199400000e+00 density_2.4
+                      5.8380000000e-02 speed_2.4
+                     -6.4511400000e+00 flow_3.6
+                     -3.9423100000e+00 density_3.6
+                      1.6902000000e-01 speed_3.6
+                     -1.0986980000e+01 flow_5.0
+                     -3.3024400000e+00 density_5.0
+                     -2.8462000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   35
+---------------------
+Parameters for evaluation 35:
+                      6.2006924583e-01 time_gap
+                      1.7314531721e-01 radius
+                      2.8096237218e-01 strength_neighbor_repulsion
+                      2.4201249135e-01 range_neighbor_repulsion
+                      9.6192426083e+00 strength_geometry_repulsion
+                      1.7799104906e-01 range_geometry_repulsion
+                      8.8705893774e+00 range_x_scale
+                      8.6279128441e+00 range_y_scale
+                      6.7194534551e-01 theta_max_upper_bound
+                      6.1684307809e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 35:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.0347600000e+00 flow_2.4
+                     -1.8410100000e+00 density_2.4
+                     -1.6382000000e-01 speed_2.4
+                     -6.4299000000e+00 flow_3.6
+                     -2.2957700000e+00 density_3.6
+                     -2.5660000000e-01 speed_3.6
+                     -1.0955070000e+01 flow_5.0
+                     -3.4865900000e+00 density_5.0
+                     -3.3097000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   36
+---------------------
+Parameters for evaluation 36:
+                      1.1367425924e+00 time_gap
+                      1.3057365282e-01 radius
+                      3.3941743163e+00 strength_neighbor_repulsion
+                      5.4919283849e-02 range_neighbor_repulsion
+                      3.1572728988e+00 strength_geometry_repulsion
+                      9.3770218406e-02 range_geometry_repulsion
+                      1.6210810816e+01 range_x_scale
+                      7.5333832867e+00 range_y_scale
+                      9.2862909194e-01 theta_max_upper_bound
+                      3.7675547219e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 36:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.5114200000e+00 flow_2.4
+                     -3.0720100000e+00 density_2.4
+                     -4.3360000000e-02 speed_2.4
+                     -5.7114900000e+00 flow_3.6
+                     -3.4422800000e+00 density_3.6
+                     -1.4404000000e-01 speed_3.6
+                     -9.8856400000e+00 flow_5.0
+                     -2.6983700000e+00 density_5.0
+                     -4.8416000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   37
+---------------------
+Parameters for evaluation 37:
+                      4.3013802811e-01 time_gap
+                      1.9895830817e-01 radius
+                      5.2439779211e+00 strength_neighbor_repulsion
+                      4.1014491271e-01 range_neighbor_repulsion
+                      3.4442698758e+00 strength_geometry_repulsion
+                      1.9187508574e-01 range_geometry_repulsion
+                      7.3056139509e+00 range_x_scale
+                      7.2603486028e+00 range_y_scale
+                      7.8214417070e-01 theta_max_upper_bound
+                      1.5106900610e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 37:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.5356100000e+00 flow_2.4
+                     -3.3618400000e+00 density_2.4
+                      5.4620000000e-02 speed_2.4
+                     -4.8871700000e+00 flow_3.6
+                     -3.3273400000e+00 density_3.6
+                      3.1260000000e-01 speed_3.6
+                     -8.7770400000e+00 flow_5.0
+                     -2.8465200000e+00 density_5.0
+                     -1.0268000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   38
+---------------------
+Parameters for evaluation 38:
+                      5.8518167944e-01 time_gap
+                      2.3997941636e-01 radius
+                      6.0057907006e+00 strength_neighbor_repulsion
+                      4.1710085774e-02 range_neighbor_repulsion
+                      9.2681234830e+00 strength_geometry_repulsion
+                      1.6714871231e-01 range_geometry_repulsion
+                      3.9582156190e+01 range_x_scale
+                      7.5002865692e+00 range_y_scale
+                      1.3257856926e+00 theta_max_upper_bound
+                      1.1370879155e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 38:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.9061500000e+00 flow_2.4
+                     -3.5798300000e+00 density_2.4
+                     -1.4763000000e-01 speed_2.4
+                     -6.9955000000e+00 flow_3.6
+                     -3.7641100000e+00 density_3.6
+                     -9.2000000000e-03 speed_3.6
+                     -1.1474040000e+01 flow_5.0
+                     -3.4495000000e+00 density_5.0
+                     -1.5314000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   39
+---------------------
+Parameters for evaluation 39:
+                      4.3467902115e-01 time_gap
+                      1.2901660867e-01 radius
+                      3.5937388340e+00 strength_neighbor_repulsion
+                      2.1740084717e-01 range_neighbor_repulsion
+                      8.6990016728e+00 strength_geometry_repulsion
+                      9.1369602236e-02 range_geometry_repulsion
+                      3.8759580084e+01 range_x_scale
+                      8.4565812811e+00 range_y_scale
+                      1.2322436954e+00 theta_max_upper_bound
+                      1.9386562784e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 39:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -1.7211000000e+00 flow_2.4
+                     -2.6607700000e+00 density_2.4
+                      1.6849000000e-01 speed_2.4
+                     -3.1396800000e+00 flow_3.6
+                     -2.9440100000e+00 density_3.6
+                      2.5350000000e-01 speed_3.6
+                     -6.6524300000e+00 flow_5.0
+                     -2.8098100000e+00 density_5.0
+                     -1.3377000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   40
+---------------------
+Parameters for evaluation 40:
+                      2.3299074996e-01 time_gap
+                      2.4937803421e-01 radius
+                      1.3081868452e+01 strength_neighbor_repulsion
+                      3.1642981174e-01 range_neighbor_repulsion
+                      7.0889460162e+00 strength_geometry_repulsion
+                      1.3003731574e-01 range_geometry_repulsion
+                      3.1912446410e+01 range_x_scale
+                      9.8148727021e+00 range_y_scale
+                      5.8647927628e-01 theta_max_upper_bound
+                      9.1025278561e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 40:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.8750300000e+00 flow_2.4
+                     -4.1987700000e+00 density_2.4
+                      1.3365000000e-01 speed_2.4
+                     -5.8332300000e+00 flow_3.6
+                     -3.9748600000e+00 density_3.6
+                      4.1960000000e-01 speed_3.6
+                     -1.0324540000e+01 flow_5.0
+                     -3.3219000000e+00 density_5.0
+                     -1.6979000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   41
+---------------------
+Parameters for evaluation 41:
+                      1.1246233620e+00 time_gap
+                      1.8410665674e-01 radius
+                      1.4679920546e+01 strength_neighbor_repulsion
+                      7.9567111077e-02 range_neighbor_repulsion
+                      2.6595795561e+00 strength_geometry_repulsion
+                      1.1455095513e-01 range_geometry_repulsion
+                      8.1886315534e+00 range_x_scale
+                      4.4722849021e+00 range_y_scale
+                      1.4441772238e+00 theta_max_upper_bound
+                      1.1069286537e-03 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 41:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.5394000000e+00 flow_2.4
+                     -3.7920700000e+00 density_2.4
+                     -1.0415000000e-01 speed_2.4
+                     -6.9799400000e+00 flow_3.6
+                     -3.9341300000e+00 density_3.6
+                     -2.3520000000e-02 speed_3.6
+                     -1.1138090000e+01 flow_5.0
+                     -3.1050200000e+00 density_5.0
+                     -4.0720000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   42
+---------------------
+Parameters for evaluation 42:
+                      6.5198492266e-01 time_gap
+                      1.5309582720e-01 radius
+                      7.9018366155e+00 strength_neighbor_repulsion
+                      1.1238503326e-01 range_neighbor_repulsion
+                      2.0502127581e+00 strength_geometry_repulsion
+                      1.9022537318e-01 range_geometry_repulsion
+                      3.8094663084e+01 range_x_scale
+                      1.3453842578e+01 range_y_scale
+                      1.4745986212e+00 theta_max_upper_bound
+                      1.1820568426e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 42:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.7046500000e+00 flow_2.4
+                     -1.9527700000e+00 density_2.4
+                     -3.8310000000e-02 speed_2.4
+                     -3.9418700000e+00 flow_3.6
+                     -2.3915000000e+00 density_3.6
+                      1.0212000000e-01 speed_3.6
+                     -6.9974600000e+00 flow_5.0
+                     -2.1204500000e+00 density_5.0
+                     -1.4270000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   43
+---------------------
+Parameters for evaluation 43:
+                      8.1690967918e-01 time_gap
+                      1.7038429972e-01 radius
+                      6.9523189071e+00 strength_neighbor_repulsion
+                      3.4917117220e-01 range_neighbor_repulsion
+                      5.7963129765e+00 strength_geometry_repulsion
+                      1.4400390876e-01 range_geometry_repulsion
+                      2.7368967309e+01 range_x_scale
+                      1.0884255190e+01 range_y_scale
+                      6.0312476249e-01 theta_max_upper_bound
+                      4.4191250405e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 43:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.7393700000e+00 flow_2.4
+                     -3.2517100000e+00 density_2.4
+                     -8.8000000000e-03 speed_2.4
+                     -5.5473600000e+00 flow_3.6
+                     -3.4152800000e+00 density_3.6
+                      2.4208000000e-01 speed_3.6
+                     -9.7447900000e+00 flow_5.0
+                     -3.0000100000e+00 density_5.0
+                     -3.0495000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   44
+---------------------
+Parameters for evaluation 44:
+                      1.1004051093e+00 time_gap
+                      1.6819747710e-01 radius
+                      2.4847315518e+00 strength_neighbor_repulsion
+                      4.4068465450e-01 range_neighbor_repulsion
+                      4.7615523610e+00 strength_geometry_repulsion
+                      5.0932039061e-02 range_geometry_repulsion
+                      2.8396847208e+01 range_x_scale
+                      8.1556800888e+00 range_y_scale
+                      1.3059742674e+00 theta_max_upper_bound
+                      1.8120514234e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 44:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.3481500000e+00 flow_2.4
+                     -3.2251900000e+00 density_2.4
+                      9.8600000000e-03 speed_2.4
+                     -5.2868600000e+00 flow_3.6
+                     -3.0737200000e+00 density_3.6
+                      1.8470000000e-02 speed_3.6
+                     -9.1176300000e+00 flow_5.0
+                     -2.5955500000e+00 density_5.0
+                     -7.4000000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   45
+---------------------
+Parameters for evaluation 45:
+                      7.5820226660e-01 time_gap
+                      1.5781771974e-01 radius
+                      1.3993311517e+01 strength_neighbor_repulsion
+                      3.3930528833e-01 range_neighbor_repulsion
+                      7.5096162782e+00 strength_geometry_repulsion
+                      4.7405541829e-02 range_geometry_repulsion
+                      2.6620629205e+01 range_x_scale
+                      1.5710287877e+01 range_y_scale
+                      1.1622764288e+00 theta_max_upper_bound
+                      1.1210221081e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 45:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -1.9642100000e+00 flow_2.4
+                     -1.3123700000e+00 density_2.4
+                     -3.8800000000e-02 speed_2.4
+                     -3.1154300000e+00 flow_3.6
+                     -1.5684600000e+00 density_3.6
+                     -2.0520000000e-02 speed_3.6
+                     -6.0822200000e+00 flow_5.0
+                     -1.2703300000e+00 density_5.0
+                     -8.2140000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   46
+---------------------
+Parameters for evaluation 46:
+                      2.7686239769e-01 time_gap
+                      1.5716913336e-01 radius
+                      8.6055165512e+00 strength_neighbor_repulsion
+                      4.5366042747e-01 range_neighbor_repulsion
+                      3.2929057281e+00 strength_geometry_repulsion
+                      1.7187456770e-02 range_geometry_repulsion
+                      3.2979069756e+01 range_x_scale
+                      4.7494021934e+00 range_y_scale
+                      4.2364496814e-01 theta_max_upper_bound
+                      3.4062846532e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 46:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -1.7550600000e+00 flow_2.4
+                     -3.8462300000e+00 density_2.4
+                      1.8355000000e-01 speed_2.4
+                     -4.2258800000e+00 flow_3.6
+                     -4.1021100000e+00 density_3.6
+                     -1.0010000000e-02 speed_3.6
+                     -8.3136100000e+00 flow_5.0
+                     -3.3543600000e+00 density_5.0
+                     -3.8781000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   47
+---------------------
+Parameters for evaluation 47:
+                      4.7897400490e-01 time_gap
+                      2.2908950514e-01 radius
+                      1.2194864187e+00 strength_neighbor_repulsion
+                      3.2533524789e-01 range_neighbor_repulsion
+                      1.3087597784e+00 strength_geometry_repulsion
+                      6.6718510438e-02 range_geometry_repulsion
+                      3.6900243621e+01 range_x_scale
+                      1.3086539050e+01 range_y_scale
+                      9.9670088497e-01 theta_max_upper_bound
+                      5.0584771233e-03 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 47:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.8597900000e+00 flow_2.4
+                     -3.7622600000e+00 density_2.4
+                      2.2997000000e-01 speed_2.4
+                     -4.7441900000e+00 flow_3.6
+                     -3.7132600000e+00 density_3.6
+                      3.2438000000e-01 speed_3.6
+                     -8.7087800000e+00 flow_5.0
+                     -3.0379800000e+00 density_5.0
+                      2.2900000000e-03 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   48
+---------------------
+Parameters for evaluation 48:
+                      8.0443031869e-01 time_gap
+                      2.2009342160e-01 radius
+                      6.2409337937e+00 strength_neighbor_repulsion
+                      4.2888351099e-01 range_neighbor_repulsion
+                      4.2808847689e+00 strength_geometry_repulsion
+                      1.4198197585e-01 range_geometry_repulsion
+                      3.6404770439e+01 range_x_scale
+                      1.2497148474e+01 range_y_scale
+                      1.1676965808e+00 theta_max_upper_bound
+                      6.5228117196e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 48:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.0146300000e+00 flow_2.4
+                     -3.3397000000e+00 density_2.4
+                     -2.5250000000e-02 speed_2.4
+                     -5.9237700000e+00 flow_3.6
+                     -3.0644800000e+00 density_3.6
+                      1.5520000000e-02 speed_3.6
+                     -9.6961100000e+00 flow_5.0
+                     -2.6798400000e+00 density_5.0
+                     -8.8220000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   49
+---------------------
+Parameters for evaluation 49:
+                      8.3807809806e-01 time_gap
+                      1.2701839963e-01 radius
+                      1.1156419122e+01 strength_neighbor_repulsion
+                      4.2248490209e-01 range_neighbor_repulsion
+                      3.9835111250e+00 strength_geometry_repulsion
+                      1.7295380030e-01 range_geometry_repulsion
+                      2.4813216060e+01 range_x_scale
+                      1.2370378783e+01 range_y_scale
+                      8.6601190543e-01 theta_max_upper_bound
+                      8.2461417617e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 49:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.7700900000e+00 flow_2.4
+                     -1.3002500000e+00 density_2.4
+                     -4.6010000000e-02 speed_2.4
+                     -4.1501500000e+00 flow_3.6
+                     -1.8400600000e+00 density_3.6
+                      9.3280000000e-02 speed_3.6
+                     -7.5660600000e+00 flow_5.0
+                     -1.6667000000e+00 density_5.0
+                     -3.1117000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   50
+---------------------
+Parameters for evaluation 50:
+                      4.0312868710e-01 time_gap
+                      1.4561735694e-01 radius
+                      7.8229936717e+00 strength_neighbor_repulsion
+                      2.7376715851e-01 range_neighbor_repulsion
+                      9.4168511279e+00 strength_geometry_repulsion
+                      1.6146976626e-01 range_geometry_repulsion
+                      3.3332539884e+01 range_x_scale
+                      3.8603581816e+00 range_y_scale
+                      6.4561834641e-01 theta_max_upper_bound
+                      7.2806173454e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 50:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.5809100000e+00 flow_2.4
+                     -1.4902700000e+00 density_2.4
+                     -1.6106000000e-01 speed_2.4
+                     -5.0116100000e+00 flow_3.6
+                     -2.9056200000e+00 density_3.6
+                     -7.2080000000e-02 speed_3.6
+                     -9.3648400000e+00 flow_5.0
+                     -3.2917200000e+00 density_5.0
+                     -2.8998000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   51
+---------------------
+Parameters for evaluation 51:
+                      1.0260222853e+00 time_gap
+                      1.8069371548e-01 radius
+                      7.5649183857e+00 strength_neighbor_repulsion
+                      3.8635428738e-01 range_neighbor_repulsion
+                      6.1964758446e+00 strength_geometry_repulsion
+                      1.0543893734e-01 range_geometry_repulsion
+                      1.1511143300e+01 range_x_scale
+                      6.3999774299e+00 range_y_scale
+                      1.0375756756e+00 theta_max_upper_bound
+                      1.3423029525e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 51:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.6710500000e+00 flow_2.4
+                     -2.9551100000e+00 density_2.4
+                     -3.9820000000e-02 speed_2.4
+                     -5.4749500000e+00 flow_3.6
+                     -2.7249300000e+00 density_3.6
+                     -3.3130000000e-02 speed_3.6
+                     -9.2983200000e+00 flow_5.0
+                     -2.3093400000e+00 density_5.0
+                     -1.2644000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   52
+---------------------
+Parameters for evaluation 52:
+                      1.0160655088e+00 time_gap
+                      2.1696028015e-01 radius
+                      1.0149975557e+01 strength_neighbor_repulsion
+                      1.8902596851e-01 range_neighbor_repulsion
+                      8.6130951774e+00 strength_geometry_repulsion
+                      1.3828142079e-01 range_geometry_repulsion
+                      1.5937369793e+01 range_x_scale
+                      4.8628187173e+00 range_y_scale
+                      1.4067202271e+00 theta_max_upper_bound
+                      4.9541901741e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 52:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.3984200000e+00 flow_2.4
+                     -3.3821000000e+00 density_2.4
+                     -6.4720000000e-02 speed_2.4
+                     -6.3293700000e+00 flow_3.6
+                     -3.2699700000e+00 density_3.6
+                      5.3910000000e-02 speed_3.6
+                     -1.0353600000e+01 flow_5.0
+                     -2.9596300000e+00 density_5.0
+                     -1.4609000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   53
+---------------------
+Parameters for evaluation 53:
+                      9.3573607158e-01 time_gap
+                      2.1311810200e-01 radius
+                      6.7221144610e+00 strength_neighbor_repulsion
+                      3.9414911622e-01 range_neighbor_repulsion
+                      5.4762326136e+00 strength_geometry_repulsion
+                      1.9513263403e-01 range_geometry_repulsion
+                      1.0335042804e+01 range_x_scale
+                      9.0065249423e+00 range_y_scale
+                      1.2972060657e+00 theta_max_upper_bound
+                      1.1536004974e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 53:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.3067600000e+00 flow_2.4
+                     -3.3078400000e+00 density_2.4
+                     -6.6630000000e-02 speed_2.4
+                     -6.2616900000e+00 flow_3.6
+                     -2.8332000000e+00 density_3.6
+                     -7.6410000000e-02 speed_3.6
+                     -9.9794300000e+00 flow_5.0
+                     -2.4041600000e+00 density_5.0
+                     -1.4435000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   54
+---------------------
+Parameters for evaluation 54:
+                      5.3597183108e-01 time_gap
+                      1.4348990384e-01 radius
+                      6.5644748036e-01 strength_neighbor_repulsion
+                      4.6225683078e-01 range_neighbor_repulsion
+                      2.4737878328e+00 strength_geometry_repulsion
+                      9.6750441042e-02 range_geometry_repulsion
+                      3.1361804381e+01 range_x_scale
+                      1.0139606883e+01 range_y_scale
+                      4.3917486451e-01 theta_max_upper_bound
+                      6.7366766288e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 54:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.3784800000e+00 flow_2.4
+                     -3.7377600000e+00 density_2.4
+                      1.9832000000e-01 speed_2.4
+                     -4.8092500000e+00 flow_3.6
+                     -3.9304500000e+00 density_3.6
+                     -3.8110000000e-02 speed_3.6
+                     -9.0656500000e+00 flow_5.0
+                     -3.2769500000e+00 density_5.0
+                     -4.1885000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   55
+---------------------
+Parameters for evaluation 55:
+                      1.8939561492e-01 time_gap
+                      1.6333769467e-01 radius
+                      8.2953370250e+00 strength_neighbor_repulsion
+                      2.6520711433e-01 range_neighbor_repulsion
+                      6.4518494776e+00 strength_geometry_repulsion
+                      1.9877610444e-01 range_geometry_repulsion
+                      1.9175313550e+01 range_x_scale
+                      5.3029844417e+00 range_y_scale
+                      8.4144208943e-01 theta_max_upper_bound
+                      1.0467971193e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 55:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.1547000000e+00 flow_2.4
+                     -2.0069500000e+00 density_2.4
+                     -8.7470000000e-02 speed_2.4
+                     -3.8562200000e+00 flow_3.6
+                     -3.0933100000e+00 density_3.6
+                      3.7538000000e-01 speed_3.6
+                     -8.1602700000e+00 flow_5.0
+                     -3.0844900000e+00 density_5.0
+                     -2.1825000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   56
+---------------------
+Parameters for evaluation 56:
+                      5.2070900679e-01 time_gap
+                      1.3933487574e-01 radius
+                      9.8503080466e+00 strength_neighbor_repulsion
+                      4.7134615397e-01 range_neighbor_repulsion
+                      9.0624778232e+00 strength_geometry_repulsion
+                      4.9449805311e-02 range_geometry_repulsion
+                      3.2504360533e+01 range_x_scale
+                      1.1455382505e+01 range_y_scale
+                      7.4958263945e-01 theta_max_upper_bound
+                      4.6095435637e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 56:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -1.2742800000e+00 flow_2.4
+                     -3.0514600000e+00 density_2.4
+                      2.5639000000e-01 speed_2.4
+                     -3.1233700000e+00 flow_3.6
+                     -3.4594500000e+00 density_3.6
+                      9.3380000000e-02 speed_3.6
+                     -6.7837400000e+00 flow_5.0
+                     -2.9378000000e+00 density_5.0
+                     -2.7983000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   57
+---------------------
+Parameters for evaluation 57:
+                      4.9699121327e-01 time_gap
+                      2.4591741314e-01 radius
+                      9.9972727810e-01 strength_neighbor_repulsion
+                      2.0803609938e-01 range_neighbor_repulsion
+                      6.0637121286e+00 strength_geometry_repulsion
+                      3.5185293991e-02 range_geometry_repulsion
+                      1.4956446358e+01 range_x_scale
+                      1.3995340734e+01 range_y_scale
+                      1.3405373717e+00 theta_max_upper_bound
+                      4.1119138477e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 57:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.9266100000e+00 flow_2.4
+                     -3.6200600000e+00 density_2.4
+                      1.5527000000e-01 speed_2.4
+                     -4.4598200000e+00 flow_3.6
+                     -3.3420600000e+00 density_3.6
+                      2.3896000000e-01 speed_3.6
+                     -7.9869500000e+00 flow_5.0
+                     -2.7118500000e+00 density_5.0
+                      1.1060000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   58
+---------------------
+Parameters for evaluation 58:
+                      8.9710923754e-01 time_gap
+                      1.4808610132e-01 radius
+                      1.4436276736e+01 strength_neighbor_repulsion
+                      3.6615804368e-01 range_neighbor_repulsion
+                      5.0023673036e+00 strength_geometry_repulsion
+                      1.3377989150e-01 range_geometry_repulsion
+                      2.4431079804e+01 range_x_scale
+                      2.1793522643e+00 range_y_scale
+                      1.1308481495e+00 theta_max_upper_bound
+                      1.2584545376e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 58:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.6888700000e+00 flow_2.4
+                     -3.1931500000e+00 density_2.4
+                      4.2960000000e-02 speed_2.4
+                     -5.6988400000e+00 flow_3.6
+                     -3.2867100000e+00 density_3.6
+                      9.6890000000e-02 speed_3.6
+                     -9.9135800000e+00 flow_5.0
+                     -2.9577000000e+00 density_5.0
+                     -3.6946000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   59
+---------------------
+Parameters for evaluation 59:
+                      3.9984701554e-01 time_gap
+                      2.0716154341e-01 radius
+                      1.8049100069e+00 strength_neighbor_repulsion
+                      4.9653463437e-01 range_neighbor_repulsion
+                      2.2403670252e+00 strength_geometry_repulsion
+                      1.5003100624e-01 range_geometry_repulsion
+                      1.8201237770e+01 range_x_scale
+                      2.4584220349e+00 range_y_scale
+                      5.6222987950e-01 theta_max_upper_bound
+                      8.9861195079e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 59:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.7635700000e+00 flow_2.4
+                     -4.2450400000e+00 density_2.4
+                      1.5247000000e-01 speed_2.4
+                     -6.0032400000e+00 flow_3.6
+                     -3.9922000000e+00 density_3.6
+                      2.1452000000e-01 speed_3.6
+                     -1.0605200000e+01 flow_5.0
+                     -3.1820000000e+00 density_5.0
+                     -3.1826000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   60
+---------------------
+Parameters for evaluation 60:
+                      1.1614152601e+00 time_gap
+                      1.4095717230e-01 radius
+                      4.8281119649e+00 strength_neighbor_repulsion
+                      2.3643554180e-01 range_neighbor_repulsion
+                      8.1406422973e+00 strength_geometry_repulsion
+                      1.5699375478e-01 range_geometry_repulsion
+                      3.0151820680e+01 range_x_scale
+                      1.1088573630e+01 range_y_scale
+                      1.3719456052e+00 theta_max_upper_bound
+                      2.0986823681e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 60:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.4731900000e+00 flow_2.4
+                     -1.0190100000e+00 density_2.4
+                     -1.1899000000e-01 speed_2.4
+                     -5.0114800000e+00 flow_3.6
+                     -1.4908200000e+00 density_3.6
+                     -8.3420000000e-02 speed_3.6
+                     -8.7284800000e+00 flow_5.0
+                     -1.7983000000e+00 density_5.0
+                     -2.3385000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   61
+---------------------
+Parameters for evaluation 61:
+                      6.4023725042e-01 time_gap
+                      1.2318327618e-01 radius
+                      1.0811532021e+01 strength_neighbor_repulsion
+                      6.0927249054e-02 range_neighbor_repulsion
+                      7.7342519604e+00 strength_geometry_repulsion
+                      1.7020033668e-01 range_geometry_repulsion
+                      3.0937172880e+01 range_x_scale
+                      1.4453111623e+01 range_y_scale
+                      6.2050588357e-01 theta_max_upper_bound
+                      3.0151801094e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 61:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.1289700000e+00 flow_2.4
+                      7.5589000000e-01 density_2.4
+                     -1.9978000000e-01 speed_2.4
+                     -4.4139700000e+00 flow_3.6
+                     -2.5175800000e+00 density_3.6
+                     -5.6870000000e-02 speed_3.6
+                     -8.1704200000e+00 flow_5.0
+                     -2.9156500000e+00 density_5.0
+                     -4.1387000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   62
+---------------------
+Parameters for evaluation 62:
+                      1.1783307269e+00 time_gap
+                      1.6121147651e-01 radius
+                      7.3334619567e+00 strength_neighbor_repulsion
+                      2.9064239148e-02 range_neighbor_repulsion
+                      3.8076418916e+00 strength_geometry_repulsion
+                      1.5598547956e-02 range_geometry_repulsion
+                      2.2239873155e+01 range_x_scale
+                      2.8049766096e+00 range_y_scale
+                      5.1147531129e-01 theta_max_upper_bound
+                      1.9527654634e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 62:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.9783500000e+00 flow_2.4
+                     -4.4373900000e+00 density_2.4
+                     -1.2450000000e-01 speed_2.4
+                     -7.7315900000e+00 flow_3.6
+                     -4.0142400000e+00 density_3.6
+                     -3.5057000000e-01 speed_3.6
+                     -1.2419220000e+01 flow_5.0
+                     -2.8965200000e+00 density_5.0
+                     -5.7683000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   63
+---------------------
+Parameters for evaluation 63:
+                      1.0493371120e+00 time_gap
+                      2.3659647012e-01 radius
+                      2.9728647113e+00 strength_neighbor_repulsion
+                      9.6017591593e-02 range_neighbor_repulsion
+                      1.5541001340e+00 strength_geometry_repulsion
+                      8.7948670668e-02 range_geometry_repulsion
+                      3.8939596992e+01 range_x_scale
+                      3.0052956113e+00 range_y_scale
+                      9.7649385663e-01 theta_max_upper_bound
+                      9.9573024886e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 63:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.6782900000e+00 flow_2.4
+                     -4.5670500000e+00 density_2.4
+                      4.7120000000e-02 speed_2.4
+                     -7.3423300000e+00 flow_3.6
+                     -4.1808300000e+00 density_3.6
+                     -1.4308000000e-01 speed_3.6
+                     -1.1919550000e+01 flow_5.0
+                     -3.3226200000e+00 density_5.0
+                     -4.1547000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   64
+---------------------
+Parameters for evaluation 64:
+                      8.7089313668e-01 time_gap
+                      2.0563122960e-01 radius
+                      1.2241279630e+01 strength_neighbor_repulsion
+                      4.8872540769e-01 range_neighbor_repulsion
+                      8.4853181731e+00 strength_geometry_repulsion
+                      1.2688264877e-01 range_geometry_repulsion
+                      2.5696514567e+01 range_x_scale
+                      6.6659875227e+00 range_y_scale
+                      1.4682906567e+00 theta_max_upper_bound
+                      1.4839577487e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 64:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.1328000000e+00 flow_2.4
+                     -3.4091200000e+00 density_2.4
+                     -3.6110000000e-02 speed_2.4
+                     -6.0791500000e+00 flow_3.6
+                     -3.0356500000e+00 density_3.6
+                     -2.8100000000e-02 speed_3.6
+                     -9.9684400000e+00 flow_5.0
+                     -2.6927300000e+00 density_5.0
+                     -8.7590000000e-02 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   65
+---------------------
+Parameters for evaluation 65:
+                      7.7666548664e-01 time_gap
+                      1.8848804594e-01 radius
+                      1.7239835202e+00 strength_neighbor_repulsion
+                      3.0803862092e-01 range_neighbor_repulsion
+                      8.9661801053e+00 strength_geometry_repulsion
+                      4.0963850435e-02 range_geometry_repulsion
+                      1.0108495021e+01 range_x_scale
+                      3.5569414447e+00 range_y_scale
+                      1.0967324622e+00 theta_max_upper_bound
+                      1.3434508767e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 65:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -2.9235700000e+00 flow_2.4
+                     -3.3544500000e+00 density_2.4
+                      1.4759000000e-01 speed_2.4
+                     -4.6922500000e+00 flow_3.6
+                     -3.4046400000e+00 density_3.6
+                      1.6159000000e-01 speed_3.6
+                     -8.8420300000e+00 flow_5.0
+                     -2.7763500000e+00 density_5.0
+                     -2.3199000000e-01 speed_5.0
+
+
+
+---------------------
+Begin Evaluation   66
+---------------------
+Parameters for evaluation 66:
+                      9.6487351699e-01 time_gap
+                      2.2231207514e-01 radius
+                      1.1214229030e+01 strength_neighbor_repulsion
+                      1.6386847186e-01 range_neighbor_repulsion
+                      7.8923953200e+00 strength_geometry_repulsion
+                      1.2271392738e-02 range_geometry_repulsion
+                      2.7235250827e+01 range_x_scale
+                      7.9893831969e+00 range_y_scale
+                      3.4345298042e-01 theta_max_upper_bound
+                      1.0658803410e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 66:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -4.4498200000e+00 flow_2.4
+                     -4.6182800000e+00 density_2.4
+                      4.7030000000e-02 speed_2.4
+                     -7.1554400000e+00 flow_3.6
+                     -4.2762000000e+00 density_3.6
+                     -1.1934000000e-01 speed_3.6
+                     -1.1821060000e+01 flow_5.0
+                     -3.1828700000e+00 density_5.0
+                     -4.5427000000e-01 speed_5.0
+
+
+
+>>>>> Appending 66 points to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+Constructing global approximations with no anchor, 66 DACE samples, and 0 reused points.
+
+<<<<< global_kriging approximation builds completed.
+
+>>>>> Initiating global iteration 1 (acquisition batch 1)
+Beginning Approximate Fn Evaluations...
+NCSU DIRECT succeeded with code 4
+(volume of best hyperrectangle is less than the prescribed percentage of the original)
+
+Results of EGO iteration:
+Final point =
+                      6.6358024691e-01 time_gap
+                      1.2080246914e-01 radius
+                      9.7925925926e+00 strength_neighbor_repulsion
+                      2.9555555556e-01 range_neighbor_repulsion
+                      4.9444444444e+00 strength_geometry_repulsion
+                      1.1172839506e-02 range_geometry_repulsion
+                      1.7314814815e+01 range_x_scale
+                      1.5913580247e+01 range_y_scale
+                      1.4837654321e+00 theta_max_upper_bound
+                      4.0740740741e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+Expected Improvement    =
+                      1.2654178292e+02
+
+---------------------
+Begin Evaluation   67
+---------------------
+Parameters for evaluation 67:
+                      6.6358024691e-01 time_gap
+                      1.2080246914e-01 radius
+                      9.7925925926e+00 strength_neighbor_repulsion
+                      2.9555555556e-01 range_neighbor_repulsion
+                      4.9444444444e+00 strength_geometry_repulsion
+                      1.1172839506e-02 range_geometry_repulsion
+                      1.7314814815e+01 range_x_scale
+                      1.5913580247e+01 range_y_scale
+                      1.4837654321e+00 theta_max_upper_bound
+                      4.0740740741e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 67:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -1.3700000000e-01 flow_2.4
+                      9.3830000000e-01 density_2.4
+                     -6.3740000000e-02 speed_2.4
+                     -5.9378000000e-01 flow_3.6
+                      6.9204000000e-01 density_3.6
+                     -9.9620000000e-02 speed_3.6
+                     -2.4929700000e+00 flow_5.0
+                      4.0764000000e-01 density_5.0
+                     -1.7259000000e-01 speed_5.0
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 2 (acquisition batch 1)
+NCSU DIRECT succeeded with code 2
+(maximum iterations reached)
+
+Results of EGO iteration:
+Final point =
+                      6.5000000000e-01 time_gap
+                      1.8500000000e-01 radius
+                      7.6000000000e+00 strength_neighbor_repulsion
+                      2.6000000000e-01 range_neighbor_repulsion
+                      5.5000000000e+00 strength_geometry_repulsion
+                      1.0500000000e-01 range_geometry_repulsion
+                      2.2500000000e+01 range_x_scale
+                      9.0000000000e+00 range_y_scale
+                      9.3500000000e-01 theta_max_upper_bound
+                      1.0000000000e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+Expected Improvement    =
+                      0.0000000000e+00
+
+---------------------
+Begin Evaluation   68
+---------------------
+Parameters for evaluation 68:
+                      6.5000000000e-01 time_gap
+                      1.8500000000e-01 radius
+                      7.6000000000e+00 strength_neighbor_repulsion
+                      2.6000000000e-01 range_neighbor_repulsion
+                      5.5000000000e+00 strength_geometry_repulsion
+                      1.0500000000e-01 range_geometry_repulsion
+                      2.2500000000e+01 range_x_scale
+                      9.0000000000e+00 range_y_scale
+                      9.3500000000e-01 theta_max_upper_bound
+                      1.0000000000e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+blocking fork: env HERMES_MODEL=cfsm_v3 python3 driver.py params.in results.out
+
+Active response data for evaluation 68:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.1930700000e+00 flow_2.4
+                     -3.3239600000e+00 density_2.4
+                      1.1090000000e-01 speed_2.4
+                     -4.8519400000e+00 flow_3.6
+                     -3.2445900000e+00 density_3.6
+                      1.7040000000e-01 speed_3.6
+                     -8.7799900000e+00 flow_5.0
+                     -2.7685300000e+00 density_5.0
+                     -1.4572000000e-01 speed_5.0
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 3 (acquisition batch 1)
+NCSU DIRECT succeeded with code 2
+(maximum iterations reached)
+
+Results of EGO iteration:
+Final point =
+                      6.5000000000e-01 time_gap
+                      1.8500000000e-01 radius
+                      7.6000000000e+00 strength_neighbor_repulsion
+                      2.6000000000e-01 range_neighbor_repulsion
+                      5.5000000000e+00 strength_geometry_repulsion
+                      1.0500000000e-01 range_geometry_repulsion
+                      2.2500000000e+01 range_x_scale
+                      9.0000000000e+00 range_y_scale
+                      9.3500000000e-01 theta_max_upper_bound
+                      1.0000000000e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+Expected Improvement    =
+                      0.0000000000e+00
+
+---------------------
+Begin Evaluation   69
+---------------------
+Parameters for evaluation 69:
+                      6.5000000000e-01 time_gap
+                      1.8500000000e-01 radius
+                      7.6000000000e+00 strength_neighbor_repulsion
+                      2.6000000000e-01 range_neighbor_repulsion
+                      5.5000000000e+00 strength_geometry_repulsion
+                      1.0500000000e-01 range_geometry_repulsion
+                      2.2500000000e+01 range_x_scale
+                      9.0000000000e+00 range_y_scale
+                      9.3500000000e-01 theta_max_upper_bound
+                      1.0000000000e-01 agent_buffer
+                      1.5500000000e+00 desired_speed
+
+Duplication detected: analysis_drivers not invoked.
+
+Active response data retrieved from database:
+Active set vector = { 1 1 1 1 1 1 1 1 1 }
+                     -3.1930700000e+00 flow_2.4
+                     -3.3239600000e+00 density_2.4
+                      1.1090000000e-01 speed_2.4
+                     -4.8519400000e+00 flow_3.6
+                     -3.2445900000e+00 density_3.6
+                      1.7040000000e-01 speed_3.6
+                     -8.7799900000e+00 flow_5.0
+                     -2.7685300000e+00 density_5.0
+                     -1.4572000000e-01 speed_5.0
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+Stopping criteria met:     distConvergenceCntr (1) >= distConvergenceLimit (1)
+Stopping criteria met:     eifConvergenceCntr (2) >= eifConvergenceLimit (2)
+Stopping criteria not met: globalIterCount (3) < maxIterations (60)
+<<<<< Function evaluation summary: 69 total (68 new, 1 duplicate)
+<<<<< Best parameters          =
+                      6.6358024691e-01 time_gap
+                      1.2080246914e-01 radius
+                      9.7925925926e+00 strength_neighbor_repulsion
+                      2.9555555556e-01 range_neighbor_repulsion
+                      4.9444444444e+00 strength_geometry_repulsion
+                      1.1172839506e-02 range_geometry_repulsion
+                      1.7314814815e+01 range_x_scale
+                      1.5913580247e+01 range_y_scale
+                      1.4837654321e+00 theta_max_upper_bound
+                      4.0740740741e-02 agent_buffer
+                      1.5500000000e+00 desired_speed
+<<<<< Best residual terms =
+                     -1.3700000000e-01
+                      9.3830000000e-01
+                     -6.3740000000e-02
+                     -5.9378000000e-01
+                      6.9204000000e-01
+                     -9.9620000000e-02
+                     -2.4929700000e+00
+                      4.0764000000e-01
+                     -1.7259000000e-01
+<<<<< Best residual norm =  2.8557860513e+00; 0.5 * norm^2 =  4.0777569853e+00
+<<<<< Best evaluation ID: 67
+
+
+<<<<< Iterator efficient_global completed.
+<<<<< Environment execution completed.
+DAKOTA execution time in seconds:
+  Total CPU        =    7.60269 [parent =    7.60275, child =   -6.1e-05]
+  Total wall clock =      22852

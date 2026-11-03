@@ -1,0 +1,35 @@
+# Sobol indices, 80 base samples, seed 3, all 8 warp parameters:
+# cost 80*(8+2) = 800 evaluations. Prune to the Morris group first.
+# Run:  HERMES_WIDTHS=2.4,3.6,5.0 dakota -i dakota.in -o dakota.out
+
+environment
+  tabular_data
+    tabular_data_file = 'sobol_samples.dat'
+
+method
+  sampling
+    sample_type lhs
+    samples = 80
+    seed = 3
+    variance_based_decomp
+
+variables
+  uniform_uncertain = 8
+    descriptors  'time_horizon' 'step_size' 'sigma' 'time_uncertainty' 'velocity_uncertainty_x' 'velocity_uncertainty_y' 'desired_speed' 'radius'
+    lower_bounds  0.5  0.1  0.1  0.1  0.05  0.05  0.8  0.12
+    upper_bounds  4  1  0.6  1  0.5  0.5  1.8  0.25
+
+interface
+  fork
+    analysis_drivers = 'env HERMES_MODEL=warp python3 driver.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag
+    link_files = '../../driver.py' '../../observables.py' '../../scenario.py' '../../models.py' '../../exp_observables.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  response_functions = 9
+    descriptors 'flow_2.4' 'density_2.4' 'speed_2.4' 'flow_3.6' 'density_3.6' 'speed_3.6' 'flow_5.0' 'density_5.0' 'speed_5.0'
+  no_gradients
+  no_hessians

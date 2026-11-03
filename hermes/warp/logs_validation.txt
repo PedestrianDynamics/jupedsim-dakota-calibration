@@ -1,0 +1,8 @@
+warp {'time_horizon': 3.6513839608, 'step_size': 0.96444157156, 'sigma': 0.2787567096, 'time_uncertainty': 0.22412288244, 'velocity_uncertainty_x': 0.43701378861, 'velocity_uncertainty_y': 0.41987420946, 'radius': 0.24871778652, 'desired_speed': 1.55}
+   b      |  J_exp  J_cal | rho_exp rho_cal | v_exp v_cal
+ 2.4  cal |   6.07  10.41 |    5.57    3.12 |  0.32  0.82
+ 3.0  VAL |   7.17  12.36 |    5.07    2.89 |  0.37  0.94
+ 3.6  cal |   8.96  14.17 |    4.83    2.68 |  0.44  1.01
+ 4.4  VAL |  10.87  16.17 |    4.02    2.47 |  0.55  1.06
+ 5.0  cal |  13.82  17.45 |    4.09    2.33 |  0.63  1.08
+30 of 30 runs completed

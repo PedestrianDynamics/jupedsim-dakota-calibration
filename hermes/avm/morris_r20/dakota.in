@@ -1,0 +1,34 @@
+# Morris one-at-a-time screening of the 9 avm parameters on the Hermes
+# bottleneck observables; samples = 20 * (n_vars + 1).
+# Run:  HERMES_WIDTHS=2.4,3.6,5.0 dakota -i dakota.in -o dakota.out
+
+environment
+  tabular_data
+    tabular_data_file = 'morris_samples.dat'
+
+method
+  psuade_moat
+    samples = 200
+    partitions = 3
+    seed = 12
+
+variables
+  continuous_design = 9
+    descriptors  'pushout_strength' 'time_gap' 'desired_speed' 'radius' 'strength_neighbor_repulsion' 'range_neighbor_repulsion' 'wall_buffer_distance' 'anticipation_time' 'reaction_time'
+    lower_bounds  0  0.1  0.8  0.12  0.2  0.02  0.02  0.1  0.1
+    upper_bounds  1  1.2  1.8  0.25  15  0.5  0.3  2  1
+
+interface
+  fork
+    analysis_drivers = 'env HERMES_MODEL=avm python3 driver.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag
+    link_files = '../../driver.py' '../../observables.py' '../../scenario.py' '../../models.py' '../../exp_observables.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  response_functions = 9
+    descriptors 'flow_2.4' 'density_2.4' 'speed_2.4' 'flow_3.6' 'density_3.6' 'speed_3.6' 'flow_5.0' 'density_5.0' 'speed_5.0'
+  no_gradients
+  no_hessians
