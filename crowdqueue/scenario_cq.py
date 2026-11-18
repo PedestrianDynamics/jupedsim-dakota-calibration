@@ -11,6 +11,7 @@ import shapely
 import shapely.ops
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import jps2
 import space_state
 
 DT = 0.01
@@ -42,7 +43,7 @@ def repair_positions(pts, min_dist, region, rng, iters=2000):
 
 def run(run_name, seed, out_file, desired_speed=1.2, radius=0.2, time_gap=1.0,
         strength_neighbor=8.0, range_neighbor=0.1, strength_geometry=5.0, range_geometry=0.02,
-        state_rule=None):
+        neighbor_repulsion_anisotropy=0.0, state_rule=None):
     r = obs.runs()[run_name]
     # distance-based blend of per-agent parameters towards the gate entry line (space_state.py)
     on_step = space_state.make(state_rule, (-0.25, 0.25, -0.15), locals())
@@ -56,14 +57,10 @@ def run(run_name, seed, out_file, desired_speed=1.2, radius=0.2, time_gap=1.0,
     geo = max(parts, key=lambda g: g.area)  # the corridor with the gate and the area behind it
     # the writer buffers 100 frames and only writes them on close(); without the
     # close the last seconds of every run are lost
-    writer = jps.SqliteTrajectoryWriter(output_file=pathlib.Path(out_file), every_nth_frame=4)
-    sim = jps.Simulation(
-        model=jps.CollisionFreeSpeedModelV2(),  # per-agent parameters; identical to V1 when they are uniform
-        geometry=geo, dt=DT, trajectory_writer=writer,
-    )
+    sim, region_id, writer = jps2.build_simulation(geo, DT, out_file, every_nth_frame=4)
     # exit only at the outlet of the gate passage, so every agent must pass the gate;
     # a full-width exit lets the router send agents around the outside of the barrier walls
-    exit_id = sim.add_exit_stage(shapely.box(-0.6, -2.0, 0.6, -1.4))
+    exit_id = sim.add_exit_stage([(shapely.box(-0.6, -2.0, 0.6, -1.4), region_id)])
     journey_id = sim.add_journey(jps.JourneyDescription([exit_id]))
     rng = np.random.default_rng(seed)
     region = geo.buffer(-(radius + 0.03))
@@ -73,11 +70,10 @@ def run(run_name, seed, out_file, desired_speed=1.2, radius=0.2, time_gap=1.0,
     pts = repair_positions(first, 2 * radius + 0.02, region, rng)
 
     def add(x, y):
-        sim.add_agent(jps.CollisionFreeSpeedModelV2AgentParameters(
-            journey_id=journey_id, stage_id=exit_id, position=(x, y),
-            desired_speed=desired_speed, radius=radius, time_gap=time_gap,
-            strength_neighbor_repulsion=strength_neighbor, range_neighbor_repulsion=range_neighbor,
-            strength_geometry_repulsion=strength_geometry, range_geometry_repulsion=range_geometry))
+        sim.add_agent(
+            journey_id=journey_id, stage_id=exit_id, position=(x, y), region_id=region_id,
+            state=jps2.cfsm_state(desired_speed, radius, time_gap, strength_neighbor, range_neighbor,
+                                  strength_geometry, range_geometry, neighbor_repulsion_anisotropy))
 
     for x, y in pts:
         add(x, y)

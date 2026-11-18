@@ -1,0 +1,1983 @@
+Dakota version 6.24 released May 15 2026.
+Repository revision 1ab1c9924 (2026-05-11) built May 11 2026 11:08:44.
+Running MPI Dakota executable in serial mode.
+Start time: Tue Nov 17 23:23:06 2026
+
+------------------
+Begin Dakota input
+------------------
+# Joint calibration on JuPedSim 2.0 (build in ../../jps-stage, commit in JUPEDSIM_COMMIT):
+# Hermes (b = 2.4, 3.6, 5.0 m) + CrowdQueue baseline runs, 30 sigma-normalised residuals
+# plus a stall term; desired_speed 1.55 m/s, neighbor_repulsion_anisotropy fixed at 1.
+
+environment
+  tabular_data
+    tabular_data_file = 'joint_history.dat'
+
+method
+  efficient_global
+    seed = 11
+    max_iterations = 40
+    convergence_tolerance = 1.e-4
+
+variables
+  continuous_design = 6
+    descriptors    'radius' 'time_gap' 'strength_neighbor' 'range_neighbor' 'strength_geometry' 'range_geometry'
+    initial_point   0.13  0.80   2.0   0.25   5.0   0.02
+    lower_bounds    0.10  0.10   1.0   0.02   0.5   0.01
+    upper_bounds    0.20  1.20  10.0   0.40  10.0   0.20
+  continuous_state = 2
+    descriptors    'desired_speed' 'neighbor_repulsion_anisotropy'
+    initial_state   1.55 1.0
+
+interface
+  fork
+    analysis_drivers = '/Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag directory_save
+    link_files = '../../joint/driver_joint.py' '../../hermes/driver.py' '../../hermes/observables.py' '../../hermes/scenario.py' '../../hermes/exp_observables.json' '../../crowdqueue/driver_cq.py' '../../crowdqueue/observables_cq.py' '../../crowdqueue/scenario_cq.py' '../../crowdqueue/exp_observables_cq.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  calibration_terms = 31
+  no_gradients
+  no_hessians
+
+----------------
+End Dakota input
+----------------
+
+Using Dakota parser: standard
+Writing new restart file 'dakota.rst'.
+
+>>>>> Executing environment.
+
+>>>>> Running efficient_global iterator.
+
+>>>>> Building global_kriging approximations.
+
+NonD lhs Samples = 28 Seed (user-specified) = 11
+
+---------------------
+Begin Evaluation    1
+---------------------
+Parameters for evaluation 1:
+                      1.3007215573e-01 radius
+                      2.0341312202e-01 time_gap
+                      2.8068406938e+00 strength_neighbor
+                      1.5133791788e-01 range_neighbor
+                      3.4635479783e+00 strength_geometry
+                      4.3588154594e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 1:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                      1.6369280000e+01 least_sq_term_1
+                     -2.1218500000e+00 least_sq_term_2
+                      1.9837600000e+01 least_sq_term_3
+                      1.6291670000e+01 least_sq_term_4
+                     -2.1087800000e+00 least_sq_term_5
+                      1.6598330000e+01 least_sq_term_6
+                      1.2242130000e+01 least_sq_term_7
+                     -1.9167100000e+00 least_sq_term_8
+                      1.0463030000e+01 least_sq_term_9
+                      1.5144970000e+01 least_sq_term_10
+                     -3.7208200000e+00 least_sq_term_11
+                      2.4020640000e+01 least_sq_term_12
+                      1.2205350000e+01 least_sq_term_13
+                     -6.9916700000e+00 least_sq_term_14
+                      4.2623600000e+01 least_sq_term_15
+                      1.6374900000e+01 least_sq_term_16
+                     -3.8801700000e+00 least_sq_term_17
+                      2.1878930000e+01 least_sq_term_18
+                      1.8196040000e+01 least_sq_term_19
+                      2.3397000000e-01 least_sq_term_20
+                      2.5269830000e+01 least_sq_term_21
+                      5.8953000000e+00 least_sq_term_22
+                     -1.6303000000e-01 least_sq_term_23
+                      2.3074410000e+01 least_sq_term_24
+                      1.8841230000e+01 least_sq_term_25
+                      1.3757700000e+00 least_sq_term_26
+                      3.3382410000e+01 least_sq_term_27
+                      2.6196030000e+01 least_sq_term_28
+                      1.4878300000e+00 least_sq_term_29
+                      3.2919930000e+01 least_sq_term_30
+                      5.0000000000e+00 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    2
+---------------------
+Parameters for evaluation 2:
+                      1.6050645233e-01 radius
+                      4.1383703649e-01 time_gap
+                      2.4148245836e+00 strength_neighbor
+                      2.0280226791e-01 range_neighbor
+                      9.0595221759e+00 strength_geometry
+                      1.8336811246e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 2:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -7.1867400000e+00 least_sq_term_1
+                     -5.0125500000e+00 least_sq_term_2
+                      5.7341900000e+00 least_sq_term_3
+                     -3.5441300000e+00 least_sq_term_4
+                     -3.9703200000e+00 least_sq_term_5
+                      6.7229000000e+00 least_sq_term_6
+                     -3.6870500000e+00 least_sq_term_7
+                     -3.2952500000e+00 least_sq_term_8
+                      4.3473600000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      9.2684300000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      7.5870900000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.0962100000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      3.4035150000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.8603010000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      3.8849340000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      5.9530660000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    3
+---------------------
+Parameters for evaluation 3:
+                      1.4290278861e-01 radius
+                      1.1796934594e+00 time_gap
+                      9.4743407435e+00 strength_neighbor
+                      1.9361414735e-01 range_neighbor
+                      6.9648950832e+00 strength_geometry
+                      1.7787824244e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 3:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.2126710000e+01 least_sq_term_1
+                     -6.9588300000e+00 least_sq_term_2
+                      4.7190800000e+00 least_sq_term_3
+                     -1.0702680000e+01 least_sq_term_4
+                     -6.3115700000e+00 least_sq_term_5
+                      3.1759600000e+00 least_sq_term_6
+                     -1.0910850000e+01 least_sq_term_7
+                     -6.0125800000e+00 least_sq_term_8
+                      6.0907000000e-01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                     -1.4710300000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -1.6279000000e-01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                     -4.6783000000e-01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      1.2663200000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      5.2406900000e+00 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      2.6560610000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      2.3896120000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    4
+---------------------
+Parameters for evaluation 4:
+                      1.0381538160e-01 radius
+                      6.8214653180e-01 time_gap
+                      3.8021658071e+00 strength_neighbor
+                      1.3929422951e-01 range_neighbor
+                      8.2394350883e+00 strength_geometry
+                      1.2630409597e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 4:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -3.6126400000e+00 least_sq_term_1
+                     -1.0773700000e+00 least_sq_term_2
+                      1.3676800000e+00 least_sq_term_3
+                     -1.0749500000e+00 least_sq_term_4
+                     -2.2069000000e-01 least_sq_term_5
+                      1.4563500000e+00 least_sq_term_6
+                     -1.5038600000e+00 least_sq_term_7
+                     -1.1081500000e+00 least_sq_term_8
+                      1.1925700000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      1.3425500000e+01 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      1.3132880000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      6.9926300000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.9748390000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      2.2047130000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.4631500000e+00 least_sq_term_26
+                      4.2493830000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      5.6501640000e+01 least_sq_term_30
+                      7.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    5
+---------------------
+Parameters for evaluation 5:
+                      1.1855041293e-01 radius
+                      3.3453850325e-01 time_gap
+                      5.8050686279e+00 strength_neighbor
+                      5.1477133217e-02 range_neighbor
+                      9.6462756620e+00 strength_geometry
+                      1.8716114901e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 5:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                      1.0095810000e+01 least_sq_term_1
+                      3.9802400000e+00 least_sq_term_2
+                      1.6287700000e+00 least_sq_term_3
+                      1.1246700000e+01 least_sq_term_4
+                      1.7453000000e-01 least_sq_term_5
+                      4.7861500000e+00 least_sq_term_6
+                      4.6648700000e+00 least_sq_term_7
+                     -5.1484300000e+00 least_sq_term_8
+                      3.4336000000e+00 least_sq_term_9
+                      1.3341050000e+01 least_sq_term_10
+                     -5.0787000000e-01 least_sq_term_11
+                      9.9107400000e+00 least_sq_term_12
+                      1.1939470000e+01 least_sq_term_13
+                     -2.9830400000e+00 least_sq_term_14
+                      1.2361070000e+01 least_sq_term_15
+                      1.5325620000e+01 least_sq_term_16
+                     -2.2310200000e+00 least_sq_term_17
+                      1.1942650000e+01 least_sq_term_18
+                      1.1702780000e+01 least_sq_term_19
+                      5.0680000000e-01 least_sq_term_20
+                      5.2643000000e+00 least_sq_term_21
+                      1.4263140000e+01 least_sq_term_22
+                      1.8699300000e+00 least_sq_term_23
+                      4.0378000000e+00 least_sq_term_24
+                      1.3136470000e+01 least_sq_term_25
+                      1.3705700000e+00 least_sq_term_26
+                      7.2550100000e+00 least_sq_term_27
+                      1.9267040000e+01 least_sq_term_28
+                      7.4120000000e-01 least_sq_term_29
+                      6.6168800000e+00 least_sq_term_30
+                      0.0000000000e+00 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    6
+---------------------
+Parameters for evaluation 6:
+                      1.4962978839e-01 radius
+                      1.1125826312e+00 time_gap
+                      1.9787194078e+00 strength_neighbor
+                      3.4540399694e-01 range_neighbor
+                      8.3172083782e+00 strength_geometry
+                      4.5793108077e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 6:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -8.9611400000e+00 least_sq_term_1
+                     -6.7175900000e+00 least_sq_term_2
+                      8.0616100000e+00 least_sq_term_3
+                     -8.3067500000e+00 least_sq_term_4
+                     -6.3877200000e+00 least_sq_term_5
+                      5.6770400000e+00 least_sq_term_6
+                     -9.1356600000e+00 least_sq_term_7
+                     -6.1965900000e+00 least_sq_term_8
+                      2.7231800000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      1.0741900000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      2.7257900000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      3.0576400000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.5932160000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.0850340000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      3.0660710000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      3.1355000000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    7
+---------------------
+Parameters for evaluation 7:
+                      1.7754914976e-01 radius
+                      7.4211024805e-01 time_gap
+                      3.3922233000e+00 strength_neighbor
+                      2.4550310665e-01 range_neighbor
+                      7.8458005584e+00 strength_geometry
+                      1.3729762136e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 7:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.0480160000e+01 least_sq_term_1
+                     -6.6023200000e+00 least_sq_term_2
+                      5.4626300000e+00 least_sq_term_3
+                     -8.5716300000e+00 least_sq_term_4
+                     -6.1812900000e+00 least_sq_term_5
+                      6.0004300000e+00 least_sq_term_6
+                     -8.5487000000e+00 least_sq_term_7
+                     -5.7363800000e+00 least_sq_term_8
+                      3.2836400000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                     -1.2785500000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -2.4827400000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                     -2.7783900000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      1.3978330000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      4.1106500000e+00 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      2.5913480000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      2.6911600000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    8
+---------------------
+Parameters for evaluation 8:
+                      1.7895977168e-01 radius
+                      4.9906084078e-01 time_gap
+                      1.5732065306e+00 strength_neighbor
+                      3.5565977235e-01 range_neighbor
+                      4.4023871341e+00 strength_geometry
+                      8.0338476145e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 8:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -6.3078700000e+00 least_sq_term_1
+                     -6.8385900000e+00 least_sq_term_2
+                      1.5926250000e+01 least_sq_term_3
+                     -8.1301500000e+00 least_sq_term_4
+                     -6.3910600000e+00 least_sq_term_5
+                      9.6236200000e+00 least_sq_term_6
+                     -6.4843200000e+00 least_sq_term_7
+                     -6.1219600000e+00 least_sq_term_8
+                      8.8979800000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      3.3942800000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -1.2060400000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.9279400000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      3.3987830000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.0869780000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      3.9582240000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      4.0342300000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation    9
+---------------------
+Parameters for evaluation 9:
+                      1.9209067399e-01 radius
+                      5.3313086421e-01 time_gap
+                      5.3413510153e+00 strength_neighbor
+                      6.1215651341e-02 range_neighbor
+                      3.1976973391e+00 strength_geometry
+                      7.7679697918e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 9:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -6.2190400000e+00 least_sq_term_1
+                     -3.4914600000e+00 least_sq_term_2
+                      6.0347000000e-01 least_sq_term_3
+                     -5.0554400000e+00 least_sq_term_4
+                     -4.1668700000e+00 least_sq_term_5
+                      2.8122600000e+00 least_sq_term_6
+                     -7.0207800000e+00 least_sq_term_7
+                     -6.2252400000e+00 least_sq_term_8
+                      2.9076900000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      1.0772600000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -5.0841000000e-01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                     -2.0101000000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.0090260000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      5.9444400000e+00 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      1.4591010000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      3.7948570000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   10
+---------------------
+Parameters for evaluation 10:
+                      1.2830815343e-01 radius
+                      1.1449820619e+00 time_gap
+                      5.0346948006e+00 strength_neighbor
+                      1.8269777076e-01 range_neighbor
+                      2.2693083590e+00 strength_geometry
+                      1.2265576433e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 10:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -7.4516400000e+00 least_sq_term_1
+                     -5.1394200000e+00 least_sq_term_2
+                      3.0921000000e+00 least_sq_term_3
+                     -7.2988900000e+00 least_sq_term_4
+                     -4.7523900000e+00 least_sq_term_5
+                      1.1880400000e+00 least_sq_term_6
+                     -8.2077000000e+00 least_sq_term_7
+                     -4.4926200000e+00 least_sq_term_8
+                     -5.2054000000e-01 least_sq_term_9
+                      3.8943000000e-01 least_sq_term_10
+                     -4.2085700000e+00 least_sq_term_11
+                      1.1858590000e+01 least_sq_term_12
+                      2.9040000000e-02 least_sq_term_13
+                     -7.4673200000e+00 least_sq_term_14
+                      2.6838470000e+01 least_sq_term_15
+                      2.3353600000e+00 least_sq_term_16
+                     -4.3378600000e+00 least_sq_term_17
+                      1.0304810000e+01 least_sq_term_18
+                      6.3550000000e-01 least_sq_term_19
+                      1.5398000000e+00 least_sq_term_20
+                      1.0205290000e+01 least_sq_term_21
+                      1.9369900000e+00 least_sq_term_22
+                     -2.2589900000e+00 least_sq_term_23
+                      1.0079200000e+01 least_sq_term_24
+                     -3.3450600000e+00 least_sq_term_25
+                     -2.5146000000e-01 least_sq_term_26
+                      1.5533480000e+01 least_sq_term_27
+                     -1.9004500000e+00 least_sq_term_28
+                      3.6756000000e-01 least_sq_term_29
+                      1.4838750000e+01 least_sq_term_30
+                      1.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   11
+---------------------
+Parameters for evaluation 11:
+                      1.9591840803e-01 radius
+                      2.5794757044e-01 time_gap
+                      4.1813917022e+00 strength_neighbor
+                      2.3474799041e-01 range_neighbor
+                      3.6671440432e+00 strength_geometry
+                      1.4878658007e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 11:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -5.6241800000e+00 least_sq_term_1
+                     -7.4180400000e+00 least_sq_term_2
+                      2.1782170000e+01 least_sq_term_3
+                     -4.8747600000e+00 least_sq_term_4
+                     -6.6138900000e+00 least_sq_term_5
+                      1.7583990000e+01 least_sq_term_6
+                     -5.1930900000e+00 least_sq_term_7
+                     -6.2469700000e+00 least_sq_term_8
+                      1.2098050000e+01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      9.7979500000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      5.3878000000e-01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      6.5258300000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      3.2020140000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.7717070000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      5.0372940000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      5.0447860000e+01 least_sq_term_30
+                      8.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   12
+---------------------
+Parameters for evaluation 12:
+                      1.0721241157e-01 radius
+                      7.7530974916e-01 time_gap
+                      5.9708626453e+00 strength_neighbor
+                      2.0950309435e-02 range_neighbor
+                      4.7072542882e+00 strength_geometry
+                      1.6897787816e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 12:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -8.9467500000e+00 least_sq_term_1
+                      7.8163500000e+00 least_sq_term_2
+                     -6.9156200000e+00 least_sq_term_3
+                     -8.8062000000e+00 least_sq_term_4
+                     -2.2866800000e+00 least_sq_term_5
+                     -3.7141100000e+00 least_sq_term_6
+                     -1.0926870000e+01 least_sq_term_7
+                     -9.3527000000e+00 least_sq_term_8
+                     -6.8067100000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      6.8339300000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      6.7576800000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      3.9621600000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      3.0692640000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.8074470000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      3.1517360000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      5.2027710000e+01 least_sq_term_30
+                      7.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   13
+---------------------
+Parameters for evaluation 13:
+                      1.7403558738e-01 radius
+                      8.5444322560e-01 time_gap
+                      8.7347563541e+00 strength_neighbor
+                      4.0037578722e-02 range_neighbor
+                      4.2093783561e+00 strength_geometry
+                      1.8926950186e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 13:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.2574570000e+01 least_sq_term_1
+                     -1.7548500000e+00 least_sq_term_2
+                     -5.6721900000e+00 least_sq_term_3
+                     -9.6372400000e+00 least_sq_term_4
+                     -2.4990800000e+00 least_sq_term_5
+                     -3.0019900000e+00 least_sq_term_6
+                     -1.1093900000e+01 least_sq_term_7
+                     -7.0666600000e+00 least_sq_term_8
+                     -2.8871000000e-01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                     -2.4408500000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -2.9404100000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                     -6.5515000000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      9.7360100000e+00 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      2.3119900000e+00 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.4631500000e+00 least_sq_term_26
+                      8.5559900000e+00 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      2.7993670000e+01 least_sq_term_30
+                      8.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   14
+---------------------
+Parameters for evaluation 14:
+                      1.3251848269e-01 radius
+                      1.6823285126e-01 time_gap
+                      9.0495368506e+00 strength_neighbor
+                      3.7371061771e-01 range_neighbor
+                      9.8159075335e+00 strength_geometry
+                      1.0018527403e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 14:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.0892080000e+01 least_sq_term_1
+                     -8.8914100000e+00 least_sq_term_2
+                      3.3028850000e+01 least_sq_term_3
+                     -1.0639440000e+01 least_sq_term_4
+                     -8.5948300000e+00 least_sq_term_5
+                      2.1224240000e+01 least_sq_term_6
+                     -1.3685580000e+01 least_sq_term_7
+                     -9.1100300000e+00 least_sq_term_8
+                      1.6005200000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      3.3967740000e+01 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      4.0482260000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.0732590000e+01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      5.6304830000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      5.8275370000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      8.9032420000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      7.9449060000e+01 least_sq_term_30
+                      1.0000000000e+02 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   15
+---------------------
+Parameters for evaluation 15:
+                      1.1308828685e-01 radius
+                      8.1966709576e-01 time_gap
+                      7.2630867626e+00 strength_neighbor
+                      1.2753796229e-01 range_neighbor
+                      8.8607514705e+00 strength_geometry
+                      9.4560452004e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 15:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -6.2064800000e+00 least_sq_term_1
+                     -3.2038700000e+00 least_sq_term_2
+                      2.4001900000e+00 least_sq_term_3
+                     -4.4571200000e+00 least_sq_term_4
+                     -2.4711100000e+00 least_sq_term_5
+                      1.4397900000e+00 least_sq_term_6
+                     -5.0269700000e+00 least_sq_term_7
+                     -2.7051500000e+00 least_sq_term_8
+                      4.1069000000e-01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      6.8859600000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      5.2288100000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      5.5057900000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.0903450000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.8576050000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      3.1206030000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      4.4139000000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   16
+---------------------
+Parameters for evaluation 16:
+                      1.9852737804e-01 radius
+                      9.5894302363e-01 time_gap
+                      6.8943745161e+00 strength_neighbor
+                      2.5140209102e-01 range_neighbor
+                      6.2022280180e+00 strength_geometry
+                      1.0550894210e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 16:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.2003090000e+01 least_sq_term_1
+                     -7.8438400000e+00 least_sq_term_2
+                      1.0922660000e+01 least_sq_term_3
+                     -1.0634160000e+01 least_sq_term_4
+                     -7.6440500000e+00 least_sq_term_5
+                      9.5069600000e+00 least_sq_term_6
+                     -1.0976280000e+01 least_sq_term_7
+                     -7.4035500000e+00 least_sq_term_8
+                      5.3708400000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                     -2.7908800000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -5.9022800000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      8.8192000000e-01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      1.9349750000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.4253700000e+00 least_sq_term_23
+                     -6.5013000000e-01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      2.0555410000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      2.2733050000e+01 least_sq_term_30
+                      8.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   17
+---------------------
+Parameters for evaluation 17:
+                      1.8890680060e-01 radius
+                      9.6758387369e-01 time_gap
+                      8.5208593474e+00 strength_neighbor
+                      1.6800186140e-01 range_neighbor
+                      5.3716128686e+00 strength_geometry
+                      5.2983185332e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 17:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -9.9987000000e+00 least_sq_term_1
+                     -7.0141300000e+00 least_sq_term_2
+                      6.9919400000e+00 least_sq_term_3
+                     -9.7496100000e+00 least_sq_term_4
+                     -6.7062600000e+00 least_sq_term_5
+                      4.2931800000e+00 least_sq_term_6
+                     -1.0144910000e+01 least_sq_term_7
+                     -6.3471300000e+00 least_sq_term_8
+                      1.4328400000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      1.3367000000e-01 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -1.2731100000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      6.4494000000e-01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      1.6212420000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      2.1239200000e+00 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.4631500000e+00 least_sq_term_26
+                      2.0770620000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      2.2071340000e+01 least_sq_term_30
+                      7.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   18
+---------------------
+Parameters for evaluation 18:
+                      1.5652207626e-01 radius
+                      1.0648554566e-01 time_gap
+                      9.7416317786e+00 strength_neighbor
+                      8.7938567135e-02 range_neighbor
+                      1.9589122889e+00 strength_geometry
+                      6.8436074224e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 18:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                      1.1250590000e+01 least_sq_term_1
+                     -3.4231100000e+00 least_sq_term_2
+                      2.2064060000e+01 least_sq_term_3
+                      1.4178000000e+01 least_sq_term_4
+                     -2.8150900000e+00 least_sq_term_5
+                      1.9403280000e+01 least_sq_term_6
+                      1.1946720000e+01 least_sq_term_7
+                     -1.4923400000e+00 least_sq_term_8
+                      1.2461760000e+01 least_sq_term_9
+                      1.1138870000e+01 least_sq_term_10
+                     -2.8348200000e+00 least_sq_term_11
+                      1.7812110000e+01 least_sq_term_12
+                      9.5507600000e+00 least_sq_term_13
+                     -5.6953800000e+00 least_sq_term_14
+                      2.6571410000e+01 least_sq_term_15
+                      1.4020150000e+01 least_sq_term_16
+                     -2.8570900000e+00 least_sq_term_17
+                      1.6733170000e+01 least_sq_term_18
+                      1.0611680000e+01 least_sq_term_19
+                      4.3489000000e-01 least_sq_term_20
+                      2.6587070000e+01 least_sq_term_21
+                     -1.0127990000e+01 least_sq_term_22
+                      3.9107000000e-01 least_sq_term_23
+                      1.3520340000e+01 least_sq_term_24
+                      1.1941040000e+01 least_sq_term_25
+                      9.6909000000e-01 least_sq_term_26
+                      4.2943610000e+01 least_sq_term_27
+                      1.7871150000e+01 least_sq_term_28
+                      1.1107400000e+00 least_sq_term_29
+                      3.9477660000e+01 least_sq_term_30
+                      1.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   19
+---------------------
+Parameters for evaluation 19:
+                      1.0064382034e-01 radius
+                      8.9010097681e-01 time_gap
+                      7.8872989161e+00 strength_neighbor
+                      3.6831733747e-01 range_neighbor
+                      5.0703440487e-01 strength_geometry
+                      1.6351208792e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 19:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.6666670000e+01 least_sq_term_1
+                     -1.0000000000e+01 least_sq_term_2
+                     -1.0000000000e+01 least_sq_term_3
+                     -1.6666670000e+01 least_sq_term_4
+                     -1.0000000000e+01 least_sq_term_5
+                     -1.0000000000e+01 least_sq_term_6
+                     -1.6666670000e+01 least_sq_term_7
+                     -1.0000000000e+01 least_sq_term_8
+                     -1.0000000000e+01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                     -1.0000000000e+01 least_sq_term_11
+                     -1.0000000000e+01 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -1.0000000000e+01 least_sq_term_14
+                     -1.0000000000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                     -1.0000000000e+01 least_sq_term_17
+                     -1.0000000000e+01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                     -1.0000000000e+01 least_sq_term_20
+                     -1.0000000000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                     -1.0000000000e+01 least_sq_term_23
+                     -1.0000000000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                     -1.0000000000e+01 least_sq_term_26
+                     -1.0000000000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                     -1.0000000000e+01 least_sq_term_29
+                     -1.0000000000e+01 least_sq_term_30
+                      1.0000000000e+02 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   20
+---------------------
+Parameters for evaluation 20:
+                      1.5174061287e-01 radius
+                      1.0708570903e+00 time_gap
+                      6.6825058493e+00 strength_neighbor
+                      1.0536786401e-01 range_neighbor
+                      5.7154716144e+00 strength_geometry
+                      3.5302502111e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 20:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -8.7713700000e+00 least_sq_term_1
+                     -3.6718200000e+00 least_sq_term_2
+                     -1.4582200000e+00 least_sq_term_3
+                     -8.0700000000e+00 least_sq_term_4
+                     -3.6490800000e+00 least_sq_term_5
+                     -1.5667900000e+00 least_sq_term_6
+                     -8.8039900000e+00 least_sq_term_7
+                     -3.7519100000e+00 least_sq_term_8
+                     -2.4927800000e+00 least_sq_term_9
+                     -1.1510700000e+00 least_sq_term_10
+                     -3.8960100000e+00 least_sq_term_11
+                      8.0302300000e+00 least_sq_term_12
+                     -1.9506700000e+00 least_sq_term_13
+                     -6.8783000000e+00 least_sq_term_14
+                      1.6057220000e+01 least_sq_term_15
+                     -2.1826000000e-01 least_sq_term_16
+                     -4.5775000000e+00 least_sq_term_17
+                      7.7758000000e+00 least_sq_term_18
+                     -7.2233000000e-01 least_sq_term_19
+                      2.3729700000e+00 least_sq_term_20
+                      4.2503900000e+00 least_sq_term_21
+                      3.9949000000e-01 least_sq_term_22
+                     -9.3302000000e-01 least_sq_term_23
+                      2.4990000000e+00 least_sq_term_24
+                     -2.8948000000e-01 least_sq_term_25
+                      6.7816000000e-01 least_sq_term_26
+                      5.0701100000e+00 least_sq_term_27
+                      3.5629700000e+00 least_sq_term_28
+                      7.5843000000e-01 least_sq_term_29
+                      5.4034600000e+00 least_sq_term_30
+                      0.0000000000e+00 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   21
+---------------------
+Parameters for evaluation 21:
+                      1.2401762116e-01 radius
+                      2.4427718808e-01 time_gap
+                      4.5579226868e+00 strength_neighbor
+                      2.1762468242e-01 range_neighbor
+                      2.7736093070e+00 strength_geometry
+                      8.5250753758e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 21:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                      3.0651000000e-01 least_sq_term_1
+                     -5.7859400000e+00 least_sq_term_2
+                      2.5293810000e+01 least_sq_term_3
+                      3.0185400000e+00 least_sq_term_4
+                     -5.2876400000e+00 least_sq_term_5
+                      2.0391700000e+01 least_sq_term_6
+                      1.2817500000e+00 least_sq_term_7
+                     -4.6340100000e+00 least_sq_term_8
+                      1.2584350000e+01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      2.6378500000e+01 least_sq_term_12
+                     -1.6611150000e+01 least_sq_term_13
+                     -2.2205300000e+00 least_sq_term_14
+                      2.5851310000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      1.6012170000e+01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      4.9164980000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      4.5348300000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      6.8795420000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      5.8537110000e+01 least_sq_term_30
+                      7.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   22
+---------------------
+Parameters for evaluation 22:
+                      1.6732426816e-01 radius
+                      4.2671442997e-01 time_gap
+                      1.7970776982e+00 strength_neighbor
+                      2.6919156231e-01 range_neighbor
+                      5.1551918777e+00 strength_geometry
+                      1.1253569508e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 22:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -4.3064600000e+00 least_sq_term_1
+                     -5.5372600000e+00 least_sq_term_2
+                      1.1141400000e+01 least_sq_term_3
+                     -3.1676500000e+00 least_sq_term_4
+                     -4.9044500000e+00 least_sq_term_5
+                      9.7344300000e+00 least_sq_term_6
+                     -3.8486800000e+00 least_sq_term_7
+                     -4.7669100000e+00 least_sq_term_8
+                      6.7882200000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      4.8808900000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      3.9786500000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.0780000000e-02 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      3.3118090000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.4794770000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.4631500000e+00 least_sq_term_26
+                      3.8665450000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      5.1443710000e+01 least_sq_term_30
+                      8.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   23
+---------------------
+Parameters for evaluation 23:
+                      1.6104575889e-01 radius
+                      1.0096664060e+00 time_gap
+                      4.4078063034e+00 strength_neighbor
+                      3.0857250346e-01 range_neighbor
+                      6.3216575945e+00 strength_geometry
+                      1.5514163926e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 23:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.1954470000e+01 least_sq_term_1
+                     -7.6115900000e+00 least_sq_term_2
+                      9.7045800000e+00 least_sq_term_3
+                     -1.0418920000e+01 least_sq_term_4
+                     -7.2936500000e+00 least_sq_term_5
+                      8.6253000000e+00 least_sq_term_6
+                     -1.0586820000e+01 least_sq_term_7
+                     -6.8938000000e+00 least_sq_term_8
+                      4.3305900000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                     -1.6513100000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                     -3.2944000000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.2219000000e-01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.1387290000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      5.6030500000e+00 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      3.0465200000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      2.8863990000e+01 least_sq_term_30
+                      9.5000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   24
+---------------------
+Parameters for evaluation 24:
+                      1.7103467211e-01 radius
+                      6.0124562667e-01 time_gap
+                      6.4600021409e+00 strength_neighbor
+                      2.8795300825e-01 range_neighbor
+                      1.7855593294e+00 strength_geometry
+                      2.8580999915e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 24:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -7.4020000000e+00 least_sq_term_1
+                     -8.1305000000e+00 least_sq_term_2
+                      2.8786960000e+01 least_sq_term_3
+                     -7.7519700000e+00 least_sq_term_4
+                     -7.7346800000e+00 least_sq_term_5
+                      1.9400520000e+01 least_sq_term_6
+                     -8.0658400000e+00 least_sq_term_7
+                     -7.2787200000e+00 least_sq_term_8
+                      1.1716560000e+01 least_sq_term_9
+                     -1.6550120000e+01 least_sq_term_10
+                     -8.3060000000e-02 least_sq_term_11
+                      1.0213700000e+00 least_sq_term_12
+                     -1.6555630000e+01 least_sq_term_13
+                     -3.0394300000e+00 least_sq_term_14
+                      2.9083000000e-01 least_sq_term_15
+                     -3.4306000000e-01 least_sq_term_16
+                     -7.1228300000e+00 least_sq_term_17
+                      2.5255600000e+01 least_sq_term_18
+                     -4.3069700000e+00 least_sq_term_19
+                     -1.7357000000e+00 least_sq_term_20
+                      2.2176200000e+01 least_sq_term_21
+                     -1.1151850000e+01 least_sq_term_22
+                     -6.4153700000e+00 least_sq_term_23
+                      3.3217190000e+01 least_sq_term_24
+                     -1.1014530000e+01 least_sq_term_25
+                     -4.9454100000e+00 least_sq_term_26
+                      4.2933790000e+01 least_sq_term_27
+                     -5.9270800000e+00 least_sq_term_28
+                     -3.9638800000e+00 least_sq_term_29
+                      4.1147440000e+01 least_sq_term_30
+                      6.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   25
+---------------------
+Parameters for evaluation 25:
+                      1.8399249475e-01 radius
+                      3.4030039244e-01 time_gap
+                      8.3274257771e+00 strength_neighbor
+                      2.9371966335e-01 range_neighbor
+                      1.4400073783e+00 strength_geometry
+                      1.4307642385e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 25:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.6666670000e+01 least_sq_term_1
+                     -1.0000000000e+01 least_sq_term_2
+                     -1.0000000000e+01 least_sq_term_3
+                     -1.6666670000e+01 least_sq_term_4
+                     -1.0000000000e+01 least_sq_term_5
+                     -1.0000000000e+01 least_sq_term_6
+                     -1.6666670000e+01 least_sq_term_7
+                     -1.0000000000e+01 least_sq_term_8
+                     -1.0000000000e+01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                     -1.0000000000e+01 least_sq_term_11
+                     -1.0000000000e+01 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -1.0000000000e+01 least_sq_term_14
+                     -1.0000000000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                     -1.0000000000e+01 least_sq_term_17
+                     -1.0000000000e+01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                     -1.0000000000e+01 least_sq_term_20
+                     -1.0000000000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                     -1.0000000000e+01 least_sq_term_23
+                     -1.0000000000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                     -1.0000000000e+01 least_sq_term_26
+                     -1.0000000000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                     -1.0000000000e+01 least_sq_term_29
+                     -1.0000000000e+01 least_sq_term_30
+                      1.0000000000e+02 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   26
+---------------------
+Parameters for evaluation 26:
+                      1.1594006618e-01 radius
+                      6.4690737882e-01 time_gap
+                      3.2011361076e+00 strength_neighbor
+                      3.2449184117e-01 range_neighbor
+                      6.8665237668e+00 strength_geometry
+                      1.9589934742e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 26:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -9.7240600000e+00 least_sq_term_1
+                     -7.0681700000e+00 least_sq_term_2
+                      1.4185790000e+01 least_sq_term_3
+                     -6.6356600000e+00 least_sq_term_4
+                     -6.2740400000e+00 least_sq_term_5
+                      1.2117380000e+01 least_sq_term_6
+                     -6.8693200000e+00 least_sq_term_7
+                     -5.7559100000e+00 least_sq_term_8
+                      6.9231700000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      9.4641000000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      1.1112790000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      9.0580100000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.0407430000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      2.3619040000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      5.4272510000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      4.4077600000e+01 least_sq_term_30
+                      8.0000000000e+01 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   27
+---------------------
+Parameters for evaluation 27:
+                      1.4009183115e-01 radius
+                      7.0542869674e-01 time_gap
+                      7.5056740036e+00 strength_neighbor
+                      3.9991723883e-01 range_neighbor
+                      7.5071371440e+00 strength_geometry
+                      5.8152537229e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 27:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -1.0808930000e+01 least_sq_term_1
+                     -8.8911100000e+00 least_sq_term_2
+                      3.5232890000e+01 least_sq_term_3
+                     -1.0470870000e+01 least_sq_term_4
+                     -8.6453000000e+00 least_sq_term_5
+                      2.0043000000e+01 least_sq_term_6
+                     -1.1047090000e+01 least_sq_term_7
+                     -8.3067600000e+00 least_sq_term_8
+                      1.3078140000e+01 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      9.4413400000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      1.2635720000e+01 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      1.0213770000e+01 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      3.7070410000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      2.3750590000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      4.6152130000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      4.9615990000e+01 least_sq_term_30
+                      1.0000000000e+02 least_sq_term_31
+
+
+
+---------------------
+Begin Evaluation   28
+---------------------
+Parameters for evaluation 28:
+                      1.3744795393e-01 radius
+                      4.8413976854e-01 time_gap
+                      1.0178951105e+00 strength_neighbor
+                      7.5240906704e-02 range_neighbor
+                      9.4789202361e-01 strength_geometry
+                      1.1870268711e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 28:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -4.9119900000e+00 least_sq_term_1
+                     -2.2602600000e+00 least_sq_term_2
+                     -7.1944000000e-01 least_sq_term_3
+                     -7.6555000000e+00 least_sq_term_4
+                     -6.2923500000e+00 least_sq_term_5
+                      2.5989400000e+00 least_sq_term_6
+                     -9.9059000000e+00 least_sq_term_7
+                     -9.3464900000e+00 least_sq_term_8
+                     -5.7587800000e+00 least_sq_term_9
+                      4.2721500000e+00 least_sq_term_10
+                     -4.4002100000e+00 least_sq_term_11
+                      1.8674760000e+01 least_sq_term_12
+                     -1.5556300000e+01 least_sq_term_13
+                     -4.3435900000e+00 least_sq_term_14
+                      1.2214500000e+00 least_sq_term_15
+                     -1.4710780000e+01 least_sq_term_16
+                     -3.5386800000e+00 least_sq_term_17
+                      8.1088200000e+00 least_sq_term_18
+                     -1.5207400000e+01 least_sq_term_19
+                      1.0670750000e+01 least_sq_term_20
+                     -4.6718800000e+00 least_sq_term_21
+                     -1.4371970000e+01 least_sq_term_22
+                      9.6433000000e+00 least_sq_term_23
+                     -8.1667500000e+00 least_sq_term_24
+                     -1.2962470000e+01 least_sq_term_25
+                      8.7822700000e+00 least_sq_term_26
+                     -7.2798500000e+00 least_sq_term_27
+                     -1.4856170000e+01 least_sq_term_28
+                      1.2073680000e+01 least_sq_term_29
+                     -5.2552200000e+00 least_sq_term_30
+                      6.5000000000e+01 least_sq_term_31
+
+
+
+>>>>> Appending 28 points to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+Constructing global approximations with no anchor, 28 DACE samples, and 0 reused points.
+
+<<<<< global_kriging approximation builds completed.
+
+>>>>> Initiating global iteration 1 (acquisition batch 1)
+Beginning Approximate Fn Evaluations...
+NCSU DIRECT succeeded with code 4
+(volume of best hyperrectangle is less than the prescribed percentage of the original)
+
+Results of EGO iteration:
+Final point =
+                      1.5178326475e-01 radius
+                      9.5631001372e-01 time_gap
+                      6.3641975309e+00 strength_neighbor
+                      9.0109739369e-02 range_neighbor
+                      6.8268175583e+00 strength_geometry
+                      3.1241426612e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+Expected Improvement    =
+                      2.3535627262e+02
+
+---------------------
+Begin Evaluation   29
+---------------------
+Parameters for evaluation 29:
+                      1.5178326475e-01 radius
+                      9.5631001372e-01 time_gap
+                      6.3641975309e+00 strength_neighbor
+                      9.0109739369e-02 range_neighbor
+                      6.8268175583e+00 strength_geometry
+                      3.1241426612e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 29:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -7.9093800000e+00 least_sq_term_1
+                     -2.8469800000e+00 least_sq_term_2
+                     -1.7601100000e+00 least_sq_term_3
+                     -7.2290900000e+00 least_sq_term_4
+                     -2.8655600000e+00 least_sq_term_5
+                     -1.9280700000e+00 least_sq_term_6
+                     -8.1675200000e+00 least_sq_term_7
+                     -3.9009400000e+00 least_sq_term_8
+                     -1.8833300000e+00 least_sq_term_9
+                     -4.1770000000e-02 least_sq_term_10
+                     -2.6117200000e+00 least_sq_term_11
+                      5.4088600000e+00 least_sq_term_12
+                     -1.2367000000e+00 least_sq_term_13
+                     -6.6469700000e+00 least_sq_term_14
+                      1.5494260000e+01 least_sq_term_15
+                      7.5426000000e-01 least_sq_term_16
+                     -3.5014500000e+00 least_sq_term_17
+                      5.6014600000e+00 least_sq_term_18
+                     -3.5682000000e-01 least_sq_term_19
+                      2.1651200000e+00 least_sq_term_20
+                      3.0720300000e+00 least_sq_term_21
+                      1.3708600000e+00 least_sq_term_22
+                      8.3240000000e-02 least_sq_term_23
+                      8.5357000000e-01 least_sq_term_24
+                      6.9402000000e-01 least_sq_term_25
+                      1.0269800000e+00 least_sq_term_26
+                      3.8292800000e+00 least_sq_term_27
+                      4.3291300000e+00 least_sq_term_28
+                      1.1858700000e+00 least_sq_term_29
+                      2.8096200000e+00 least_sq_term_30
+                      1.0000000000e+01 least_sq_term_31
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 2 (acquisition batch 1)
+NCSU DIRECT succeeded with code 4
+(volume of best hyperrectangle is less than the prescribed percentage of the original)
+
+Results of EGO iteration:
+Final point =
+                      1.5068587106e-01 radius
+                      1.0151577503e+00 time_gap
+                      2.8827160494e+00 strength_neighbor
+                      1.2347050754e-01 range_neighbor
+                      5.7712620027e+00 strength_geometry
+                      3.5672153635e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+Expected Improvement    =
+                      1.0090176585e+02
+
+---------------------
+Begin Evaluation   30
+---------------------
+Parameters for evaluation 30:
+                      1.5068587106e-01 radius
+                      1.0151577503e+00 time_gap
+                      2.8827160494e+00 strength_neighbor
+                      1.2347050754e-01 range_neighbor
+                      5.7712620027e+00 strength_geometry
+                      3.5672153635e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 30:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -8.1624300000e+00 least_sq_term_1
+                     -2.2292100000e+00 least_sq_term_2
+                     -2.8696900000e+00 least_sq_term_3
+                     -7.6501000000e+00 least_sq_term_4
+                     -2.2556200000e+00 least_sq_term_5
+                     -2.8380400000e+00 least_sq_term_6
+                     -8.1700700000e+00 least_sq_term_7
+                     -4.3297500000e+00 least_sq_term_8
+                     -1.4852000000e+00 least_sq_term_9
+                     -4.0940000000e-01 least_sq_term_10
+                     -2.8667300000e+00 least_sq_term_11
+                      5.8070900000e+00 least_sq_term_12
+                     -1.5006700000e+00 least_sq_term_13
+                     -6.7135700000e+00 least_sq_term_14
+                      1.5770060000e+01 least_sq_term_15
+                      4.3566000000e-01 least_sq_term_16
+                     -3.2649400000e+00 least_sq_term_17
+                      5.2394500000e+00 least_sq_term_18
+                     -7.1900000000e-02 least_sq_term_19
+                      2.2390700000e+00 least_sq_term_20
+                      2.1156100000e+00 least_sq_term_21
+                      9.9169000000e-01 least_sq_term_22
+                      5.2524000000e-01 least_sq_term_23
+                     -3.3979000000e-01 least_sq_term_24
+                      4.9081000000e-01 least_sq_term_25
+                      1.1714200000e+00 least_sq_term_26
+                      1.9260200000e+00 least_sq_term_27
+                      3.7483200000e+00 least_sq_term_28
+                      1.3206800000e+00 least_sq_term_29
+                      1.7690200000e+00 least_sq_term_30
+                      0.0000000000e+00 least_sq_term_31
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 3 (acquisition batch 1)
+NCSU DIRECT succeeded with code 4
+(volume of best hyperrectangle is less than the prescribed percentage of the original)
+
+Results of EGO iteration:
+Final point =
+                      1.5274348422e-01 radius
+                      1.0770233196e+00 time_gap
+                      2.3518518519e+00 strength_neighbor
+                      1.2868312757e-01 range_neighbor
+                      6.8268175583e+00 strength_geometry
+                      3.4629629630e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+Expected Improvement    =
+                      9.2658476808e+01
+
+---------------------
+Begin Evaluation   31
+---------------------
+Parameters for evaluation 31:
+                      1.5274348422e-01 radius
+                      1.0770233196e+00 time_gap
+                      2.3518518519e+00 strength_neighbor
+                      1.2868312757e-01 range_neighbor
+                      6.8268175583e+00 strength_geometry
+                      3.4629629630e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 31:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -8.6660500000e+00 least_sq_term_1
+                     -1.9593200000e+00 least_sq_term_2
+                     -3.5950200000e+00 least_sq_term_3
+                     -8.0101400000e+00 least_sq_term_4
+                     -2.6713100000e+00 least_sq_term_5
+                     -2.8847700000e+00 least_sq_term_6
+                     -9.0596400000e+00 least_sq_term_7
+                     -4.9755900000e+00 least_sq_term_8
+                     -1.8631400000e+00 least_sq_term_9
+                     -1.0059000000e+00 least_sq_term_10
+                     -3.5254800000e+00 least_sq_term_11
+                      6.8376800000e+00 least_sq_term_12
+                     -1.7700800000e+00 least_sq_term_13
+                     -6.4799200000e+00 least_sq_term_14
+                      1.3143010000e+01 least_sq_term_15
+                     -1.8400000000e-02 least_sq_term_16
+                     -2.9728100000e+00 least_sq_term_17
+                      3.9319300000e+00 least_sq_term_18
+                     -4.0389000000e-01 least_sq_term_19
+                      2.7576100000e+00 least_sq_term_20
+                      8.4078000000e-01 least_sq_term_21
+                      7.6077000000e-01 least_sq_term_22
+                      5.3105000000e-01 least_sq_term_23
+                     -1.1367000000e+00 least_sq_term_24
+                      1.9704000000e-01 least_sq_term_25
+                      1.2768000000e+00 least_sq_term_26
+                      4.5670000000e-01 least_sq_term_27
+                      3.6486000000e+00 least_sq_term_28
+                      1.3407000000e+00 least_sq_term_29
+                      3.3762000000e-01 least_sq_term_30
+                      0.0000000000e+00 least_sq_term_31
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 4 (acquisition batch 1)
+NCSU DIRECT succeeded with code 4
+(volume of best hyperrectangle is less than the prescribed percentage of the original)
+
+Results of EGO iteration:
+Final point =
+                      1.4451303155e-01 radius
+                      8.3257887517e-01 time_gap
+                      4.0061728395e+00 strength_neighbor
+                      1.0418381344e-01 range_neighbor
+                      8.5860768176e+00 strength_geometry
+                      1.7167352538e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+Expected Improvement    =
+                      2.2171831309e+02
+
+---------------------
+Begin Evaluation   32
+---------------------
+Parameters for evaluation 32:
+                      1.4451303155e-01 radius
+                      8.3257887517e-01 time_gap
+                      4.0061728395e+00 strength_neighbor
+                      1.0418381344e-01 range_neighbor
+                      8.5860768176e+00 strength_geometry
+                      1.7167352538e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 32:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -5.8921300000e+00 least_sq_term_1
+                     -1.8841600000e+00 least_sq_term_2
+                     -1.4710100000e+00 least_sq_term_3
+                     -5.1692200000e+00 least_sq_term_4
+                     -1.8957500000e+00 least_sq_term_5
+                     -1.6105000000e+00 least_sq_term_6
+                     -6.0628700000e+00 least_sq_term_7
+                     -3.0037300000e+00 least_sq_term_8
+                     -1.4078000000e+00 least_sq_term_9
+                      1.6633200000e+00 least_sq_term_10
+                     -1.3279000000e+00 least_sq_term_11
+                      4.2533900000e+00 least_sq_term_12
+                      7.6917000000e-01 least_sq_term_13
+                     -5.3244500000e+00 least_sq_term_14
+                      1.0861060000e+01 least_sq_term_15
+                      3.0802500000e+00 least_sq_term_16
+                     -1.8034000000e+00 least_sq_term_17
+                      3.5207300000e+00 least_sq_term_18
+                      1.8122100000e+00 least_sq_term_19
+                      2.1394500000e+00 least_sq_term_20
+                      3.3998300000e+00 least_sq_term_21
+                      3.1996500000e+00 least_sq_term_22
+                      5.1517000000e-01 least_sq_term_23
+                      1.5123800000e+00 least_sq_term_24
+                      2.4939400000e+00 least_sq_term_25
+                      1.3879600000e+00 least_sq_term_26
+                      3.6358100000e+00 least_sq_term_27
+                      6.4214000000e+00 least_sq_term_28
+                      1.2829700000e+00 least_sq_term_29
+                      3.2195800000e+00 least_sq_term_30
+                      5.0000000000e+00 least_sq_term_31
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 5 (acquisition batch 1)
+NCSU DIRECT succeeded with code 1
+(maximum function evaluations exceeded)
+
+Results of EGO iteration:
+Final point =
+                      1.5000000000e-01 radius
+                      6.5000000000e-01 time_gap
+                      5.5000000000e+00 strength_neighbor
+                      2.1000000000e-01 range_neighbor
+                      5.2500000000e+00 strength_geometry
+                      1.0500000000e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+Expected Improvement    =
+                      0.0000000000e+00
+
+---------------------
+Begin Evaluation   33
+---------------------
+Parameters for evaluation 33:
+                      1.5000000000e-01 radius
+                      6.5000000000e-01 time_gap
+                      5.5000000000e+00 strength_neighbor
+                      2.1000000000e-01 range_neighbor
+                      5.2500000000e+00 strength_geometry
+                      1.0500000000e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+blocking fork: /Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py params.in results.out
+
+Active response data for evaluation 33:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -6.9786400000e+00 least_sq_term_1
+                     -6.4603500000e+00 least_sq_term_2
+                      1.3701300000e+01 least_sq_term_3
+                     -5.8885600000e+00 least_sq_term_4
+                     -6.0523200000e+00 least_sq_term_5
+                      1.1007440000e+01 least_sq_term_6
+                     -6.7493200000e+00 least_sq_term_7
+                     -5.5163500000e+00 least_sq_term_8
+                      5.9593700000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      4.7714700000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      4.6119700000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.3044900000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.3801250000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.5700780000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      4.1009610000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      3.6813740000e+01 least_sq_term_30
+                      7.0000000000e+01 least_sq_term_31
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+>>>>> Initiating global iteration 6 (acquisition batch 1)
+NCSU DIRECT succeeded with code 1
+(maximum function evaluations exceeded)
+
+Results of EGO iteration:
+Final point =
+                      1.5000000000e-01 radius
+                      6.5000000000e-01 time_gap
+                      5.5000000000e+00 strength_neighbor
+                      2.1000000000e-01 range_neighbor
+                      5.2500000000e+00 strength_geometry
+                      1.0500000000e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+Expected Improvement    =
+                      0.0000000000e+00
+
+---------------------
+Begin Evaluation   34
+---------------------
+Parameters for evaluation 34:
+                      1.5000000000e-01 radius
+                      6.5000000000e-01 time_gap
+                      5.5000000000e+00 strength_neighbor
+                      2.1000000000e-01 range_neighbor
+                      5.2500000000e+00 strength_geometry
+                      1.0500000000e-01 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+
+Duplication detected: analysis_drivers not invoked.
+
+Active response data retrieved from database:
+Active set vector = { 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 }
+                     -6.9786400000e+00 least_sq_term_1
+                     -6.4603500000e+00 least_sq_term_2
+                      1.3701300000e+01 least_sq_term_3
+                     -5.8885600000e+00 least_sq_term_4
+                     -6.0523200000e+00 least_sq_term_5
+                      1.1007440000e+01 least_sq_term_6
+                     -6.7493200000e+00 least_sq_term_7
+                     -5.5163500000e+00 least_sq_term_8
+                      5.9593700000e+00 least_sq_term_9
+                     -1.6666670000e+01 least_sq_term_10
+                      4.8754200000e+00 least_sq_term_11
+                      4.7714700000e+00 least_sq_term_12
+                     -1.6666670000e+01 least_sq_term_13
+                     -9.9220000000e-01 least_sq_term_14
+                      4.6119700000e+00 least_sq_term_15
+                     -1.6666670000e+01 least_sq_term_16
+                      3.3235300000e+00 least_sq_term_17
+                      2.3044900000e+00 least_sq_term_18
+                     -1.6666670000e+01 least_sq_term_19
+                      7.7804000000e+00 least_sq_term_20
+                      2.3801250000e+01 least_sq_term_21
+                     -1.6666670000e+01 least_sq_term_22
+                      1.6850400000e+00 least_sq_term_23
+                      1.5700780000e+01 least_sq_term_24
+                     -1.6666670000e+01 least_sq_term_25
+                      1.2468700000e+00 least_sq_term_26
+                      4.1009610000e+01 least_sq_term_27
+                     -1.6666670000e+01 least_sq_term_28
+                      1.0549400000e+00 least_sq_term_29
+                      3.6813740000e+01 least_sq_term_30
+                      7.0000000000e+01 least_sq_term_31
+
+
+
+>>>>> Appending to global_kriging approximations.
+
+<<<<< global_kriging approximation updates completed.
+
+Stopping criteria met:     distConvergenceCntr (1) >= distConvergenceLimit (1)
+Stopping criteria met:     eifConvergenceCntr (2) >= eifConvergenceLimit (2)
+Stopping criteria not met: globalIterCount (6) < maxIterations (40)
+<<<<< Function evaluation summary: 34 total (33 new, 1 duplicate)
+<<<<< Best parameters          =
+                      1.4451303155e-01 radius
+                      8.3257887517e-01 time_gap
+                      4.0061728395e+00 strength_neighbor
+                      1.0418381344e-01 range_neighbor
+                      8.5860768176e+00 strength_geometry
+                      1.7167352538e-02 range_geometry
+                      1.5500000000e+00 desired_speed
+                      1.0000000000e+00 neighbor_repulsion_anisotropy
+<<<<< Best residual terms =
+                     -5.8921300000e+00
+                     -1.8841600000e+00
+                     -1.4710100000e+00
+                     -5.1692200000e+00
+                     -1.8957500000e+00
+                     -1.6105000000e+00
+                     -6.0628700000e+00
+                     -3.0037300000e+00
+                     -1.4078000000e+00
+                      1.6633200000e+00
+                     -1.3279000000e+00
+                      4.2533900000e+00
+                      7.6917000000e-01
+                     -5.3244500000e+00
+                      1.0861060000e+01
+                      3.0802500000e+00
+                     -1.8034000000e+00
+                      3.5207300000e+00
+                      1.8122100000e+00
+                      2.1394500000e+00
+                      3.3998300000e+00
+                      3.1996500000e+00
+                      5.1517000000e-01
+                      1.5123800000e+00
+                      2.4939400000e+00
+                      1.3879600000e+00
+                      3.6358100000e+00
+                      6.4214000000e+00
+                      1.2829700000e+00
+                      3.2195800000e+00
+                      5.0000000000e+00
+<<<<< Best residual norm =  2.1156211121e+01; 0.5 * norm^2 =  2.2379263450e+02
+<<<<< Best evaluation ID: 32
+
+
+<<<<< Iterator efficient_global completed.
+<<<<< Environment execution completed.
+DAKOTA execution time in seconds:
+  Total CPU        =    15.1769 [parent =    15.1769, child =     -6e-06]
+  Total wall clock =    10557.1

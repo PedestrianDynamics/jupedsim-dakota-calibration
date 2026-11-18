@@ -16,13 +16,14 @@ import shapely
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import space_state
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import models
+import jps2
 
 GAP_CENTER = 0.9
 N_AGENTS = 350
 HOLDING_RADIUS = 8.618  # semicircle in front of the bottleneck, 3 /m2 with 350 people
 DT = 0.01
 MAX_ITER = 30_000
+STALL_TIME = 20.0  # stop a run in which nobody has left for this long [s]
 
 
 def geometry(gap_width):
@@ -55,19 +56,24 @@ def waiting_positions(seed, radius):
     return [tuple(p) for p in pts]
 
 
-def simulate(gap_width, seed, out_file, model, make_agent, radius, on_step=None):
-    # the writer buffers 100 frames and only writes them on close()
-    writer = jps.SqliteTrajectoryWriter(output_file=pathlib.Path(out_file), every_nth_frame=6)
-    sim = jps.Simulation(model=model, geometry=geometry(gap_width), dt=DT, trajectory_writer=writer)
-    exit_id = sim.add_exit_stage(shapely.box(-6, -8, 6, -7))
+def simulate(gap_width, seed, out_file, state, radius, on_step=None):
+    sim, region, writer = jps2.build_simulation(geometry(gap_width), DT, out_file, every_nth_frame=6)
+    exit_id = sim.add_exit_stage([(shapely.box(-6, -8, 6, -7), region)])
     journey_id = sim.add_journey(jps.JourneyDescription([exit_id]))
     for pos in waiting_positions(seed, radius):
-        sim.add_agent(make_agent(journey_id, exit_id, pos))
+        sim.add_agent(journey_id=journey_id, stage_id=exit_id, position=pos, state=state(), region_id=region)
+    last_count, last_change = sim.agent_count(), 0.0
     try:
         while sim.agent_count() > 0 and sim.iteration_count() < MAX_ITER:
+            if sim.agent_count() != last_count:
+                last_count, last_change = sim.agent_count(), sim.elapsed_time()
+            elif sim.elapsed_time() - last_change > STALL_TIME:
+                break
             if on_step:
                 on_step(sim)
-            sim.iterate()
+                sim.iterate()
+            else:
+                sim.iterate(min(100, MAX_ITER - sim.iteration_count()))
     finally:
         writer.close()
     return sim.elapsed_time()
@@ -75,22 +81,19 @@ def simulate(gap_width, seed, out_file, model, make_agent, radius, on_step=None)
 
 def run(gap_width, seed, out_file, desired_speed=1.2, radius=0.2, time_gap=1.0,
         strength_neighbor=8.0, range_neighbor=0.1, strength_geometry=5.0, range_geometry=0.02,
-        state_rule=None):
+        neighbor_repulsion_anisotropy=0.0, state_rule=None):
     # distance-based blend of per-agent parameters towards the gap line (space_state.py)
     on_step = space_state.make(state_rule, (GAP_CENTER - gap_width / 2, GAP_CENTER + gap_width / 2, 0.0), locals())
 
-    def make_agent(journey_id, stage_id, pos):
-        return jps.CollisionFreeSpeedModelV2AgentParameters(
-            journey_id=journey_id, stage_id=stage_id, position=pos,
-            desired_speed=desired_speed, radius=radius, time_gap=time_gap,
-            strength_neighbor_repulsion=strength_neighbor, range_neighbor_repulsion=range_neighbor,
-            strength_geometry_repulsion=strength_geometry, range_geometry_repulsion=range_geometry)
+    def state():
+        return jps2.cfsm_state(desired_speed, radius, time_gap, strength_neighbor, range_neighbor,
+                               strength_geometry, range_geometry, neighbor_repulsion_anisotropy)
 
-    # V2: per-agent parameters; identical to V1 when they are uniform
-    return simulate(gap_width, seed, out_file, jps.CollisionFreeSpeedModelV2(), make_agent, radius, on_step)
+    return simulate(gap_width, seed, out_file, state, radius, on_step)
 
 
 def run_model(gap_width, seed, out_file, model_name, params):
     """Same scenario with one of the models in models.py; params use JuPedSim field names."""
+    import models  # 1.4.2 model table, not ported to JuPedSim 2.0
     model, make_agent, radius = models.build(model_name, params, seed)
     return simulate(gap_width, seed, out_file, model, make_agent, radius)

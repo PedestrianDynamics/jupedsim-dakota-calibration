@@ -1,0 +1,172 @@
+{
+ "model": "cfsm_v2",
+ "parameters": {
+  "desired_speed": 1.55,
+  "radius": 0.1113168724,
+  "time_gap": 1.126817558,
+  "strength_neighbor": 5.154320988,
+  "range_neighbor": 0.1417146776,
+  "strength_geometry": 2.487311385,
+  "range_geometry": 0.03124142661,
+  "neighbor_repulsion_anisotropy": 0.5
+ },
+ "widths": [
+  2.4,
+  3.6,
+  5.0
+ ],
+ "simulation_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  1,
+  2,
+  3,
+  4,
+  5,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "records": [
+  {
+   "width": 2.4,
+   "seed": 1,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 80.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 2.4,
+   "seed": 2,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 80.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 2.4,
+   "seed": 3,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 77.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 2.4,
+   "seed": 4,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 81.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 2.4,
+   "seed": 5,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 80.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.6,
+   "seed": 1,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 57.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.6,
+   "seed": 2,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 59.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.6,
+   "seed": 3,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 55.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.6,
+   "seed": 4,
+   "status": "incomplete",
+   "n_crossed": 349,
+   "elapsed_time": 55.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.6,
+   "seed": 5,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 56.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 5.0,
+   "seed": 1,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 43.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 5.0,
+   "seed": 2,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 44.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 5.0,
+   "seed": 3,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 44.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 5.0,
+   "seed": 4,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 43.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 5.0,
+   "seed": 5,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 43.0,
+   "error_type": null,
+   "error": null
+  }
+ ]
+}

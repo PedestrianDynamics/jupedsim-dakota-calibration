@@ -1,0 +1,37 @@
+# Joint calibration on JuPedSim 2.0 (build in ../../jps-stage, commit in JUPEDSIM_COMMIT):
+# Hermes (b = 2.4, 3.6, 5.0 m) + CrowdQueue baseline runs, 30 sigma-normalised residuals
+# plus a stall term; desired_speed 1.55 m/s, neighbor_repulsion_anisotropy fixed at 0.5.
+
+environment
+  tabular_data
+    tabular_data_file = 'joint_history.dat'
+
+method
+  efficient_global
+    seed = 11
+    max_iterations = 40
+    convergence_tolerance = 1.e-4
+
+variables
+  continuous_design = 6
+    descriptors    'radius' 'time_gap' 'strength_neighbor' 'range_neighbor' 'strength_geometry' 'range_geometry'
+    initial_point   0.13  0.80   2.0   0.25   5.0   0.02
+    lower_bounds    0.10  0.10   1.0   0.02   0.5   0.01
+    upper_bounds    0.20  1.20  10.0   0.40  10.0   0.20
+  continuous_state = 2
+    descriptors    'desired_speed' 'neighbor_repulsion_anisotropy'
+    initial_state   1.55 0.5
+
+interface
+  fork
+    analysis_drivers = '/Users/chraibi/workspace/PedestrianDynamics/jupedsim-dakota-calibration/py2 driver_joint.py'
+    parameters_file  = 'params.in'
+    results_file     = 'results.out'
+    work_directory named 'runs/run' directory_tag directory_save
+    link_files = '../../joint/driver_joint.py' '../../hermes/driver.py' '../../hermes/observables.py' '../../hermes/scenario.py' '../../hermes/exp_observables.json' '../../crowdqueue/driver_cq.py' '../../crowdqueue/observables_cq.py' '../../crowdqueue/scenario_cq.py' '../../crowdqueue/exp_observables_cq.json'
+  asynchronous evaluation_concurrency = 1
+
+responses
+  calibration_terms = 31
+  no_gradients
+  no_hessians

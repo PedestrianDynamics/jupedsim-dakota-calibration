@@ -3,9 +3,13 @@
 Coordinates: gap centred at x = 0.9, walls occupy |y| < 0.5, flow in -y.
 """
 import pathlib
+import sys
 
 import numpy as np
 import pedpy
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import jps2
 
 GAP_CENTER = 0.9
 FLOW_LINE_Y = 0.0
@@ -17,8 +21,8 @@ def load_experiment(h5_file):
     return pedpy.load_trajectory_from_ped_data_archive_hdf5(pathlib.Path(h5_file))
 
 
-def load_simulation(sqlite_file):
-    return pedpy.load_trajectory_from_jupedsim_sqlite(pathlib.Path(sqlite_file))
+def load_simulation(h5_file):
+    return jps2.load_h5(h5_file)
 
 
 def compute(traj, gap_width):
@@ -40,5 +44,5 @@ def compute(traj, gap_width):
     # jam window: same steady-state frames as the flow
     f_lo, f_hi = nt.index[lo], nt.index[hi]
     rho = density.loc[f_lo:f_hi, "density"].mean()
-    v = speed.loc[f_lo:f_hi].mean()
+    v = speed.loc[f_lo:f_hi, "speed"].mean()
     return {"flow": flow, "density": rho, "speed": v, "t": t, "n": n, "n_total": int(n_tot), "window": (float(t[lo]), float(t[hi]))}

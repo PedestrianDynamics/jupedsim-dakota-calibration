@@ -20,13 +20,12 @@ from concurrent.futures import ProcessPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import models
 import observables as obs
 import scenario
 import space_state
 
 PARAMS = ["desired_speed", "radius", "time_gap", "strength_neighbor",
-          "range_neighbor", "strength_geometry", "range_geometry"]
+          "range_neighbor", "strength_geometry", "range_geometry", "neighbor_repulsion_anisotropy"]
 OBS = ["flow", "density", "speed"]
 REL_SIGMA = {"flow": 0.06, "density": 0.10, "speed": 0.10}
 
@@ -65,6 +64,8 @@ def main():
     params_file, results_file = sys.argv[1], sys.argv[2]
     p = read_params(params_file)
     model = os.environ.get("HERMES_MODEL")
+    if model:
+        import models  # 1.4.2 model table, not ported to JuPedSim 2.0
     names = models.param_names(model) if model else PARAMS
     kwargs = {k: float(p[k]) for k in names if k in p}
     if not model and space_state.from_params(p):  # space-awareness rule, only when all four parameters are present
@@ -72,7 +73,7 @@ def main():
     widths = [float(w) for w in os.environ.get("HERMES_WIDTHS", "2.4,3.6,5.0").split(",")]
     n_seeds = int(os.environ.get("JPS_N_SEEDS", "1"))
     out_dir = pathlib.Path(params_file).resolve().parent
-    jobs = [(w, s, str(out_dir / f"b{w}_s{s}.sqlite"), kwargs, model) for w in widths for s in range(1, n_seeds + 1)]
+    jobs = [(w, s, str(out_dir / f"b{w}_s{s}.h5"), kwargs, model) for w in widths for s in range(1, n_seeds + 1)]
     with ProcessPoolExecutor(int(os.environ.get("JPS_WORKERS", "9"))) as ex:
         results = list(ex.map(one, *zip(*jobs)))
     status_file = out_dir / os.environ.get("HERMES_STATUS_FILE", "evaluation_status.json")

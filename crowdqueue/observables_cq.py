@@ -6,10 +6,14 @@ directly in front of the gate, x within the corridor, y in [0.5, 2.5].
 """
 import pathlib
 import re
+import sys
 
 import h5py
 import numpy as np
 import pedpy
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import jps2
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "crowdqueue"
 EXCLUDE = {"010", "080", "200"}  # "trajectories are not corrected"
@@ -53,8 +57,8 @@ def load_experiment(h5_file):
     return pedpy.load_trajectory_from_ped_data_archive_hdf5(pathlib.Path(h5_file))
 
 
-def load_simulation(sqlite_file):
-    return pedpy.load_trajectory_from_jupedsim_sqlite(pathlib.Path(sqlite_file))
+def load_simulation(h5_file):
+    return jps2.load_h5(h5_file)
 
 
 def area(width):
@@ -102,7 +106,7 @@ def compute(traj, width):
     speed = pedpy.compute_mean_speed_per_frame(traj_data=traj, individual_speed=speed_ind, measurement_area=ma)
     f_lo, f_hi = nt.index[lo], nt.index[hi]
     density_window = density.loc[f_lo:f_hi, "density"]
-    speed_window = speed.loc[f_lo:f_hi]
+    speed_window = speed.loc[f_lo:f_hi, "speed"]
     # PedPy reports zero mean speed when nobody is in the area. Those frames
     # belong in time-averaged density, but not in speed conditional on occupancy.
     occupied = density_window > 0

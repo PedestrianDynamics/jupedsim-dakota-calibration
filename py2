@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Python with a JuPedSim 2.0 build. jps-stage/ holds the built package (python_modules
+# of the jupedsim build tree); the calibration used the commit in joint2/JUPEDSIM_COMMIT.
+# JPS_PYTHON selects the interpreter (default: python3).
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$ROOT/jps-stage${PYTHONPATH:+:$PYTHONPATH}"
+exec "${JPS_PYTHON:-python3}" "$@"

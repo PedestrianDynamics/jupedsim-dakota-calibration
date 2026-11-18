@@ -23,7 +23,7 @@ import scenario_cq
 import space_state
 
 PARAMS = ["desired_speed", "radius", "time_gap", "strength_neighbor",
-          "range_neighbor", "strength_geometry", "range_geometry"]
+          "range_neighbor", "strength_geometry", "range_geometry", "neighbor_repulsion_anisotropy"]
 OBS = ["flow", "density", "speed"]
 REL_SIGMA = {"flow": 0.06, "density": 0.10, "speed": 0.10}
 
@@ -77,7 +77,7 @@ def main():
     run_names = os.environ["CQ_RUNS"].split(",")
     n_seeds = int(os.environ.get("JPS_N_SEEDS", "1"))
     out_dir = pathlib.Path(params_file).resolve().parent
-    jobs = [(rn, s, str(out_dir / f"{rn}_s{s}.sqlite"), kwargs) for rn in run_names for s in range(1, n_seeds + 1)]
+    jobs = [(rn, s, str(out_dir / f"{rn}_s{s}.h5"), kwargs) for rn in run_names for s in range(1, n_seeds + 1)]
     with ProcessPoolExecutor(int(os.environ.get("JPS_WORKERS", "10"))) as ex:
         results = list(ex.map(one, *zip(*jobs)))
     status_file = out_dir / os.environ.get("CQ_STATUS_FILE", "evaluation_status.json")
