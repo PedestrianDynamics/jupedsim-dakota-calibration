@@ -8,6 +8,7 @@ import os
 import pathlib
 import subprocess
 import sys
+
 HERE = pathlib.Path.cwd()  # Dakota work directory, where all drivers are linked
 params, results = sys.argv[1], sys.argv[2]
 env = dict(os.environ, HERMES_RESIDUALS="1", HERMES_NORMALIZE="1", HERMES_WIDTHS="2.4,3.6,5.0",

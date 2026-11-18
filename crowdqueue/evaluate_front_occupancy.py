@@ -11,11 +11,9 @@ import pathlib
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-
 import observables_cq as obs
-from parameter_io import best_parameters
 import scenario_cq
-
+from parameter_io import best_parameters
 
 RUNS = ["090_c_12_h0", "100_c_12_h-", "110_c_12_h0", "120_c_12_h-"]
 PARAMETERS = ["radius", "time_gap", "strength_neighbor", "range_neighbor",

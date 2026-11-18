@@ -1,13 +1,21 @@
-"""Heatmap of total Sobol indices: parameter x observable, parsed from sobol/dakota.out."""
-import pathlib, re
+"""Figure 4: main and total Sobol indices, parameter x observable, parsed from
+<SRC>/dakota.out. Usage: python3 plot_sobol.py [sobol_N160_s3] [out.png]"""
+import pathlib
+import re
+import sys
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+import figstyle as fs
+
 HERE = pathlib.Path(__file__).parent
-import sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else "sobol"
+
+# --- Data ---
 txt = (HERE / SRC / "dakota.out").read_text()
 resp, params, main, total = [], [], [], []
 for line in txt.splitlines():
@@ -22,14 +30,26 @@ for line in txt.splitlines():
         except ValueError:
             pass
 main, total = np.array(main).T, np.array(total).T
-fig, axes = plt.subplots(1, 2, figsize=(13, 4.2), sharey=True, gridspec_kw={"wspace": 0.08})
-for ax, m, t in zip(axes, (main, total), ("main (first order)", "total")):
+
+# --- Plot ---
+fs.apply()
+fig, axes = plt.subplots(1, 2, figsize=(13, 0.5 * len(params) + 1.8), dpi=150, sharey=True, gridspec_kw={"wspace": 0.06})
+for i, (ax, m, t) in enumerate(zip(axes, (main, total), ("main (first order)", "total"))):
     im = ax.imshow(np.clip(m, 0, 1), cmap="Blues", vmin=0, vmax=1, aspect="auto")
-    ax.set_xticks(range(len(resp)), resp, rotation=45, ha="right")
-    for i in range(len(params)):
-        for j in range(len(resp)):
-            ax.text(j, i, f"{m[i, j]:.2f}", ha="center", va="center", fontsize=8, color="w" if m[i, j] > 0.5 else "k")
-    ax.set_title(f"Sobol {t} indices")
-axes[0].set_yticks(range(len(params)), params)
-fig.colorbar(im, ax=axes, shrink=0.8)
-fig.savefig(HERE / "sobol.png", dpi=150, bbox_inches="tight"); print("ok")
+    ax.set_xticks(range(len(resp)), [r.replace("_", " ") + " m" for r in resp], rotation=45, ha="right")
+    for r in range(len(params)):
+        for c in range(len(resp)):
+            ax.text(c, r, f"{m[r, c]:.2f}", ha="center", va="center", fontsize=8, color="white" if m[r, c] > 0.5 else fs.GREY)
+    ax.set_title(fs.letter(i) + f"Sobol {t} indices")
+    fs.panel(ax, frame=False)
+axes[0].set_yticks(range(len(params)), [p.replace("_", " ") for p in params])
+cb = fig.colorbar(im, ax=axes, shrink=0.8, pad=0.02)
+cb.outline.set_visible(False); cb.ax.tick_params(length=0, labelcolor=fs.GREY)
+lead = {r: params[int(np.argmax(total[:, j]))].replace("_", " ") for j, r in enumerate(resp)}
+fs.note(fig, f"{lead['flow_3.6']} dominates flow and speed, {lead['density_3.6']} dominates density", y=1.02)
+
+# --- Save ---
+fs.save(fig, HERE / "sobol.png")
+if len(sys.argv) > 2:
+    fig.savefig(sys.argv[2], dpi=150, bbox_inches="tight")
+print("ok")

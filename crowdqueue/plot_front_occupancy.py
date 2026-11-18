@@ -3,7 +3,6 @@ import json
 
 import matplotlib.pyplot as plt
 
-
 PAIRS = [
     ("24 people", "090_c_12_h0", "100_c_12_h-"),
     ("63 people", "110_c_12_h0", "120_c_12_h-"),

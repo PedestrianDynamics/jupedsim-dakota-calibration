@@ -1,8 +1,12 @@
 """Explicit time-gap sweep for the high-motivation run 020 (3 seeds per point),
 all other parameters as given on the command line: python3 sweep_hplus.py radius strength_n range_n strength_g range_g"""
-import json, pathlib, sys
+import json
+import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import driver_cq
+
 T = [0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.5, 2.0]
 if __name__ == "__main__":
     r, sn, rn, sg, rg = map(float, sys.argv[1:6])

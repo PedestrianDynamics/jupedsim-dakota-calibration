@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Joint Dakota driver: Hermes (3 widths) + CrowdQueue baseline runs, sigma-normalised
 residuals concatenated (9 + 21 = 30). Usage: python3 driver_joint.py params.in results.out"""
-import os, pathlib, subprocess, sys
+import os
+import pathlib
+import subprocess
+import sys
+
 HERE = pathlib.Path.cwd()  # Dakota work directory, where all drivers are linked
 params, results = sys.argv[1], sys.argv[2]
 env = dict(os.environ, HERMES_RESIDUALS="1", HERMES_NORMALIZE="1", HERMES_WIDTHS="2.4,3.6,5.0",

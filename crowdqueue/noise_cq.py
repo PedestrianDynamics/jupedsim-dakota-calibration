@@ -1,8 +1,9 @@
 """Seed noise of CrowdQueue observables (5 seeds x 3 runs) at given parameters."""
 import pathlib
 from concurrent.futures import ProcessPoolExecutor
-import numpy as np
+
 import driver_cq
+import numpy as np
 
 kw = dict(desired_speed=1.55, radius=0.1275, time_gap=0.8112, strength_neighbor=2.087, range_neighbor=0.2482)
 runs, seeds = ["270_c_34_h0", "030_c_56_h0", "230_q_23_h0"], range(1, 6)

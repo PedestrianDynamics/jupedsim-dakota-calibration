@@ -19,11 +19,10 @@ import numpy as np
 from PIL import Image
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Circle, Rectangle  # noqa: E402
-
-import observables as obs  # noqa: E402
-import scenario  # noqa: E402
+import matplotlib.pyplot as plt
+import observables as obs
+import scenario
+from matplotlib.patches import Circle, Rectangle
 
 HERE = pathlib.Path(__file__).parent
 SET_A = dict(desired_speed=1.55, radius=0.127, time_gap=0.811, strength_neighbor=2.09, range_neighbor=0.248)

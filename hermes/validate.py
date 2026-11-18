@@ -2,14 +2,19 @@
 the experiments. Calibrated widths: 2.4, 3.6, 5.0; held out: 3.0, 4.4.
 Usage: python3 validate.py desired_speed radius time_gap strength_neighbor range_neighbor
 """
-import json, pathlib, sys
+import json
+import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import driver, observables as obs
+import driver
 
 HERE = pathlib.Path(__file__).parent
 WIDTHS, SEEDS, CAL = [2.4, 3.0, 3.6, 4.4, 5.0], [1, 2, 3, 4, 5, 6], {2.4, 3.6, 5.0}

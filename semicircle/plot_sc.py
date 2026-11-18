@@ -1,11 +1,16 @@
 """Figure 7: time-averaged density maps (20–110 s), experiment vs simulations.
 Simulation seeds are shown individually so that flowing and clogged runs stay distinct.
 Usage: python3 plot_sc.py results/hermes.json results/joint.json"""
-import json, pathlib, sys
+import json
+import pathlib
+import sys
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import scenario_sc
 from evaluate_sc import GRID

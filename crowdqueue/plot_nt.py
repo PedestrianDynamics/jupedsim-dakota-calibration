@@ -1,12 +1,16 @@
 """Figure 10: N(t) at the gate for three CrowdQueue runs, experiment vs simulation seeds,
 to show the difference between active passage, slow discharge and a stall.
 Usage: python3 plot_nt.py results/calib_h0_s9.json"""
-import json, pathlib, sys
+import json
+import sys
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import observables_cq as o
+
 d = json.load(open(sys.argv[1]))["runs"]
 RUNS = ["090_c_12_h0", "110_c_12_h0", "030_c_56_h0"]
 fig, axes = plt.subplots(1, 3, figsize=(14, 4))

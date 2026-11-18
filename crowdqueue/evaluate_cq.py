@@ -2,11 +2,16 @@
 tabulate against the experiment.  Usage:
   python3 evaluate_cq.py <label> v0 radius time_gap strength_n range_n [strength_g range_g] [--seeds N]
 Writes results/<label>.json and prints the table."""
-import json, pathlib, sys
+import json
+import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import driver_cq, observables_cq as obs
+import driver_cq
+import observables_cq as obs
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]

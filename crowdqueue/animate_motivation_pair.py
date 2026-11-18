@@ -18,12 +18,12 @@ import shapely
 from PIL import Image
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Circle, Polygon as MplPolygon  # noqa: E402
-
-import observables_cq as obs  # noqa: E402
-import scenario_cq  # noqa: E402
-from evaluate_front_occupancy import condition_parameters  # noqa: E402
+import matplotlib.pyplot as plt
+import observables_cq as obs
+import scenario_cq
+from evaluate_front_occupancy import condition_parameters
+from matplotlib.patches import Circle
+from matplotlib.patches import Polygon as MplPolygon
 
 PAIR = [("110_c_12_h0", "h0"), ("120_c_12_h-", "h−")]
 STEP = 0.4          # seconds between animation frames
@@ -87,7 +87,7 @@ def main(out_path):
     for _ in range(3):
         fig.tight_layout(rect=(0, 0, 1, 0.96))
     for time in times:
-        for row, (label, run, exp, sim, _) in enumerate(panels):  # noqa: B007
+        for row, (label, run, exp, sim, _) in enumerate(panels):
             poly = corridor_polygon(run)
             for col, (traj, kind, colour) in enumerate(((exp, "experiment", "#0072b2"), (sim, "simulation", "#009e73"))):
                 ax = axes[2 * row + col]

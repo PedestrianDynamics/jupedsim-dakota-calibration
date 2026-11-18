@@ -1,9 +1,14 @@
 """Simulate the semicircle run with a parameter set (N seeds); compare entrance flow
 and time-averaged density map with the experiment.
 Usage: python3 evaluate_sc.py <label> v0 radius time_gap strength_n range_n strength_g range_g [--seeds N]"""
-import json, pathlib, sys
+import json
+import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
-import h5py, numpy as np, pedpy
+
+import numpy as np
+import pedpy
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import scenario_sc
 

@@ -2,6 +2,7 @@
 archive WKT; agents are injected at the time and position where they first appear
 in the experiment (boundary-condition replay), so the inflow matches the run."""
 import pathlib
+
 import h5py
 import jupedsim as jps
 import numpy as np

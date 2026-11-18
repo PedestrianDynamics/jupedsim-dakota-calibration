@@ -1,8 +1,10 @@
 """Are the zero-flow seeds genuine deadlocks? Run 270_c_34_h0 with 5 seeds and report
 crossings, elapsed simulated time and agents left."""
-import pathlib, sys
-import jupedsim as jps, shapely, numpy as np
-import scenario_cq, observables_cq as obs
+import pathlib
+
+import observables_cq as obs
+import scenario_cq
+
 kw = dict(desired_speed=1.55, radius=0.1275, time_gap=0.8112, strength_neighbor=2.087, range_neighbor=0.2482)
 pathlib.Path("noise").mkdir(exist_ok=True)
 for seed in range(1, 6):

@@ -1,10 +1,16 @@
 """Does losing the last 100 written frames (6 s) change the Hermes observables?
 For each width and two parameter sets: simulate with the closed writer, then make a
 copy of the trajectory with the last 100 frames deleted and compute both."""
-import pathlib, shutil, sqlite3, sys, json
+import json
+import pathlib
+import shutil
+import sqlite3
+import sys
 from concurrent.futures import ProcessPoolExecutor
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import scenario, observables as obs
+import observables as obs
+import scenario
 
 SETS = {"defaults": dict(), "set A": dict(desired_speed=1.55, radius=0.12749, time_gap=0.81118, strength_neighbor=2.0872, range_neighbor=0.24816)}
 W = [2.4, 3.6, 5.0]

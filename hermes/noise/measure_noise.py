@@ -1,7 +1,10 @@
 """Seed-to-seed noise of the observables at default parameters (5 seeds x 3 widths)."""
-import pathlib, sys
+import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
+
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import driver

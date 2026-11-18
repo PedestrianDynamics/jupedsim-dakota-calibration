@@ -1,7 +1,11 @@
 """Joint-calibration parameters (from joint/best_params.json) on all five Hermes widths, 3 seeds."""
-import sys, json, pathlib
+import json
+import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import driver
 

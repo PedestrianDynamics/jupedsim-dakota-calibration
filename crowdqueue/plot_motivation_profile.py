@@ -4,7 +4,6 @@ import pathlib
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 from parameter_io import best_parameters
 
 

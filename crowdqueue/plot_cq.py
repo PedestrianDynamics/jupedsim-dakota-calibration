@@ -2,12 +2,16 @@
 Marker: filled = run emptied within 120 s; open = clogged (not everyone passed,
 flow = passed / run time); x = JuPedSim aborted (agent pushed through a wall).
 Usage: python3 plot_cq.py results/transfer_hermes_B.json results/calib_h0_s9.json results/joint.json"""
-import json, pathlib, sys
+import json
+import pathlib
+import sys
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 import numpy as np
+from matplotlib.lines import Line2D
 
 files = sys.argv[1:]
 labels = {"transfer_hermes": "Hermes set A (transfer, no fit)", "transfer_hermes_B": "Hermes set B (transfer, no fit)", "calib_h0_s9": "calibrated on CrowdQueue h0 (set C)", "calib_h0": "CrowdQueue set D", "joint": "joint calibration"}

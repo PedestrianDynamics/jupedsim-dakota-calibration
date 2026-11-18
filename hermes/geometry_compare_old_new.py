@@ -2,12 +2,15 @@
 positions with the archive boards (grey) and the nominal b_Exit edges (red dashed)."""
 import pathlib
 import sys
+
 import h5py
 import matplotlib
 import numpy as np
 import shapely
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
 # usage: python3 geometry_compare_old_new.py <dir with the 2026-09-06 files> <dir with the 2026-09-08 files>
 OLD, NEW = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 SP = pathlib.Path(__file__).resolve().parent.parent / "figures"

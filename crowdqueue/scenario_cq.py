@@ -6,13 +6,12 @@ import sys
 
 import jupedsim as jps
 import numpy as np
+import observables_cq as obs
 import shapely
 import shapely.ops
 
-import observables_cq as obs
-
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import space_state  # noqa: E402
+import space_state
 
 DT = 0.01
 MAX_ITER = 12_000  # 120 s: the longest experiment run is 67 s; a run that has not emptied by then is deadlocked

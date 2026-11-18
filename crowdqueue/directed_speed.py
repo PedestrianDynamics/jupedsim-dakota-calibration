@@ -10,21 +10,19 @@ import pathlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+import matplotlib
 import numpy as np
 
-import matplotlib
-
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import pedpy  # noqa: E402
-import shapely  # noqa: E402
+import matplotlib.pyplot as plt
+import pedpy
+import shapely
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-import driver_cq  # noqa: E402
-import observables_cq as obs  # noqa: E402
-from parameter_io import best_parameters  # noqa: E402
-
+import driver_cq
+import observables_cq as obs
+from parameter_io import best_parameters
 
 FRAME_STEP = 5
 SPEED_SIGMA = 0.10

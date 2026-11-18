@@ -12,9 +12,8 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import driver_cq  # noqa: E402
-import observables_cq as obs  # noqa: E402
-
+import driver_cq
+import observables_cq as obs
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]

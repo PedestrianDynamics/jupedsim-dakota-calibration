@@ -10,7 +10,6 @@ import re
 import h5py
 import numpy as np
 import pedpy
-import shapely
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "crowdqueue"
 EXCLUDE = {"010", "080", "200"}  # "trajectories are not corrected"

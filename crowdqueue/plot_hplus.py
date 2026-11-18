@@ -1,9 +1,12 @@
 """Figure 8: high-motivation run 020: observables vs time gap, three seeds per point (explicit sweep)."""
 import json
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+
 d = json.load(open("results/hplus_sweep.json")); exp = json.load(open("exp_observables_cq.json"))["020_c_12_h+"]
 REL = {"flow": 0.06, "density": 0.10, "speed": 0.10}
 fig, axes = plt.subplots(1, 3, figsize=(13, 3.9))

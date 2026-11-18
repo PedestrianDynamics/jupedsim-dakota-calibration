@@ -4,7 +4,6 @@ import pathlib
 
 import observables_cq as obs
 
-
 if __name__ == "__main__":
     result = {}
     for name, run in obs.runs().items():

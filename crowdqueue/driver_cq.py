@@ -18,9 +18,9 @@ from concurrent.futures import ProcessPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import observables_cq as obs  # noqa: E402
-import scenario_cq  # noqa: E402
-import space_state  # noqa: E402  (found through scenario_cq's path insert)
+import observables_cq as obs
+import scenario_cq
+import space_state
 
 PARAMS = ["desired_speed", "radius", "time_gap", "strength_neighbor",
           "range_neighbor", "strength_geometry", "range_geometry"]

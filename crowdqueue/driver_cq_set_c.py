@@ -6,7 +6,6 @@ import os
 import driver_cq
 from parameter_io import best_parameters
 
-
 PARAMETER_NAMES = (
     "radius", "strength_neighbor", "range_neighbor",
     "strength_geometry", "range_geometry",

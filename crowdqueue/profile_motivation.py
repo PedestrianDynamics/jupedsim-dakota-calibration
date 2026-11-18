@@ -15,10 +15,9 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import driver_cq  # noqa: E402
-import observables_cq as obs  # noqa: E402
-from parameter_io import best_parameters  # noqa: E402
-
+import driver_cq
+import observables_cq as obs
+from parameter_io import best_parameters
 
 ROOT = pathlib.Path(__file__).resolve().parent
 STATIC_NAMES = (
