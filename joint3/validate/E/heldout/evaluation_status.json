@@ -1,0 +1,121 @@
+{
+ "model": "cfsm_v2",
+ "parameters": {
+  "desired_speed": 1.55,
+  "radius": 0.1185871056,
+  "time_gap": 1.010631001,
+  "strength_neighbor": 3.339506173,
+  "range_neighbor": 0.1292043896,
+  "strength_geometry": 5.771262003,
+  "range_geometry": 0.05157064472,
+  "neighbor_repulsion_anisotropy": 0.5
+ },
+ "widths": [
+  3.0,
+  4.4
+ ],
+ "simulation_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "records": [
+  {
+   "width": 3.0,
+   "seed": 1,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 57.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.0,
+   "seed": 2,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 58.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.0,
+   "seed": 3,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 53.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.0,
+   "seed": 4,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 61.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 3.0,
+   "seed": 5,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 59.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 4.4,
+   "seed": 1,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 44.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 4.4,
+   "seed": 2,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 44.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 4.4,
+   "seed": 3,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 46.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 4.4,
+   "seed": 4,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 44.0,
+   "error_type": null,
+   "error": null
+  },
+  {
+   "width": 4.4,
+   "seed": 5,
+   "status": "completed",
+   "n_crossed": 350,
+   "elapsed_time": 45.0,
+   "error_type": null,
+   "error": null
+  }
+ ]
+}

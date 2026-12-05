@@ -1,0 +1,517 @@
+diff --git a/jupedsim.org/docs/pedestrian_models/index.rst b/jupedsim.org/docs/pedestrian_models/index.rst
+index ed81e4ad0..6611195a9 100644
+--- a/jupedsim.org/docs/pedestrian_models/index.rst
++++ b/jupedsim.org/docs/pedestrian_models/index.rst
+@@ -50,7 +50,7 @@ The collision-free speed model is available in three variants in JuPedSim:
+   relaxation) and is also kept unchanged.
+ 
+ :class:`~jupedsim.CollisionFreeSpeedModel` differs from the published model in
+-two ways. First, ``neighbor_repulsion_anisotropy`` :math:`\lambda` adds a
++three ways. First, ``neighbor_repulsion_anisotropy`` :math:`\lambda` adds a
+ vision factor like that of the Generalized Centrifugal Force Model: the
+ repulsion of a neighbor is weighted by
+ :math:`1 - \lambda + \lambda \max(0, \cos\theta)`, where :math:`\theta` is
+@@ -63,6 +63,20 @@ experiments, described in `this note
+ <https://pedestriandynamics.org/notes/dakota-defaults/>`__. The desired speed
+ keeps its default of 1.2 m/s.
+ 
++Third, agents cannot stay stuck forever. In the published model the speed is
++the free spacing ahead divided by the time gap, so two agents in contact, each
++in the other's way, both get speed 0 and never move again; walls pressing them
++together at a narrow entrance make this likely. An agent slower than 0.03 m/s
++first tries its route direction and walks along it if it is not stuck there
++too. Otherwise it may yield: it steps back against its route for 0.5 s, at most
++0.1 m/s and never closer than its radius to a wall behind. Of two agents that
++block each other, the one heading more directly into the other yields; a
++neighbor heading away is waited for instead. If the neighbor in front has been
++yielding for 0.3 s and the agent is still stuck, the agent yields too, so a
++yield passes back through a jam until someone has room. These moves keep the
++spacing check along the direction moved and take at most half of the gap to
++any neighbor, so they do not push agents into each other.
++
+ The per-agent parameters are set when adding an agent (via
+ :class:`~jupedsim.CollisionFreeSpeedModelTordeux2016State`,
+ :class:`~jupedsim.CollisionFreeSpeedModelState` or
+diff --git a/libsimulator/CMakeLists.txt b/libsimulator/CMakeLists.txt
+index f0c5fa28e..bcaa96036 100644
+--- a/libsimulator/CMakeLists.txt
++++ b/libsimulator/CMakeLists.txt
+@@ -116,6 +116,7 @@ if (BUILD_TESTS)
+         test/test_basic_primitive_tests.cpp
+         test/test_boundary_index.cpp
+         test/test_clearance_field.cpp
++        test/test_collision_free_speed_model.cpp
+         test/test_common.hpp
+         test/test_custom_model.cpp
+         test/test_floorfield.cpp
+diff --git a/libsimulator/src/agent_view.hpp b/libsimulator/src/agent_view.hpp
+index 97ec201cc..863c80ac4 100644
+--- a/libsimulator/src/agent_view.hpp
++++ b/libsimulator/src/agent_view.hpp
+@@ -202,6 +202,20 @@ public:
+         return walls;
+     }
+ 
++    /// Whether moving by 'displacement' would bring the agent closer than 'radius' to a wall it
++    /// is not that close to yet, e.g. a wall behind an agent that backs up.
++    bool hits_wall(Vector displacement, double radius) const
++    {
++        if(displacement == Vector{}) {
++            return false;
++        }
++        const auto look = displacement.normalized() * (radius + displacement.norm());
++        return std::ranges::any_of(walls_ahead(look, radius), [&](const WallView& wall) {
++            const auto dist = wall.segment.dist_to(at_offset(displacement));
++            return dist <= radius && dist < wall.distance;
++        });
++    }
++
+     /// The same view, but with neighbors seen through 'states'. 'states' has to outlive the
+     /// returned view. AgentStep shadows this function. AgentStep has an
+     /// additional member (dt) that needs to be passed to the returned AgentStep.
+diff --git a/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.cpp b/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.cpp
+index 196e231a9..322f7d4ae 100644
+--- a/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.cpp
++++ b/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.cpp
+@@ -13,6 +13,7 @@
+ #include <cmath>
+ #include <cstdlib>
+ #include <limits>
++#include <vector>
+ 
+ namespace
+ {
+@@ -22,6 +23,14 @@ constexpr double wall_search_radius = 4.0;
+ /// How far beyond the body the side lines run, in units of `range_geometry_repulsion`. A wall
+ /// just outside them pushes with at most exp(-5) of the strength at contact.
+ constexpr double wall_margin_in_ranges = 5.0;
++/// Below this speed [m/s] an agent counts as stuck.
++constexpr double stuck_speed = 0.03;
++/// Speed [m/s] at which an agent that yields steps back.
++constexpr double yield_speed = 0.1;
++/// How long [s] an agent that yields keeps stepping back.
++constexpr double yield_duration = 0.5;
++/// How long [s] an agent waits for a yielding neighbor to make room before it yields itself.
++constexpr double yield_patience = 0.3;
+ } // namespace
+ 
+ OperationalModelType CollisionFreeSpeedModel::type() const
+@@ -60,19 +69,156 @@ Vector CollisionFreeSpeedModel::compute_next_state(
+         boundary_repulsion += this->boundary_repulsion(current_state, wall);
+     }
+ 
+-    const Vector direction =
+-        orientation_along(desired_direction + neighbor_repulsion + boundary_repulsion);
+-    auto spacing = std::numeric_limits<double>::max();
+-    for(const auto& neighbor : neighborhood) {
+-        spacing = std::min(spacing, get_spacing(current_state, neighbor, direction));
++    auto direction = orientation_along(desired_direction + neighbor_repulsion + boundary_repulsion);
++    const auto speed_along = [&](Vector towards) {
++        auto spacing = std::numeric_limits<double>::max();
++        for(const auto& neighbor : neighborhood) {
++            spacing = std::min(spacing, get_spacing(current_state, neighbor, towards));
++        }
++        return this->optimal_speed(current_state, spacing, current_state.time_gap);
++    };
++
++    auto& next_state = std::get<State>(next);
++    next_state.yield_time = std::max(current_state.yield_time - step.dt(), 0.0);
++    if(current_state.yield_time > 0.0) {
++        return yield_step(
++            current_state,
++            next_state,
++            neighborhood,
++            view_direction,
++            speed_along(-view_direction),
++            step);
+     }
+ 
+-    const auto optimal_speed = this->optimal_speed(current_state, spacing, current_state.time_gap);
++    auto optimal_speed = speed_along(direction);
++    if(optimal_speed < stuck_speed && view_direction != Vector{}) {
++        // Stuck along the heading, e.g. two agents in contact, each in the other's way. The
++        // speed would stay zero forever. Take the route direction if the agent is not stuck along
++        // it; otherwise one of the two yields. The spacing is always measured along the direction
++        // of motion, so the agent still cannot run into anyone.
++        const auto route_speed = speed_along(view_direction);
++        if(route_speed >= stuck_speed) {
++            next_state.orientation = view_direction;
++            return within_clearance(
++                current_state, neighborhood, view_direction * route_speed * step.dt());
++        }
++        if(yields(current_state, neighborhood, view_direction)) {
++            next_state.yield_time = yield_duration;
++            return yield_step(
++                current_state,
++                next_state,
++                neighborhood,
++                view_direction,
++                speed_along(-view_direction),
++                step);
++        }
++    }
+     const auto velocity = direction * optimal_speed;
+-    std::get<State>(next).orientation = direction;
++    next_state.orientation = direction;
+     return velocity * step.dt();
+ }
+ 
++bool CollisionFreeSpeedModel::yields(
++    const State& current_state,
++    const std::vector<NeighborView>& neighborhood,
++    const Vector& route_direction) const
++{
++    // The neighbor that blocks the route direction most closely.
++    const NeighborView* blocker = nullptr;
++    auto closest = std::numeric_limits<double>::max();
++    for(const auto& neighbor : neighborhood) {
++        const auto spacing = get_spacing(current_state, neighbor, route_direction);
++        if(spacing < closest) {
++            closest = spacing;
++            blocker = &neighbor;
++        }
++    }
++    if(blocker == nullptr) {
++        return false;
++    }
++    // The blocker has been yielding for a while and this agent is still stuck: something,
++    // e.g. a wall or this agent, keeps the blocker from stepping back. This agent yields too,
++    // so a yield passes back through a jam until someone has room.
++    const auto& other = std::get<State>(*blocker->state);
++    if(other.yield_time > 0.0 && other.yield_time <= yield_duration - yield_patience) {
++        return true;
++    }
++    // Otherwise only a mutual blockage needs a yield: a blocker heading away will make room.
++    const auto towards = blocker->relative_position.normalized();
++    const auto theirs = other.orientation.scalar_product(-towards);
++    if(theirs <= 0.0) {
++        return false;
++    }
++    // Of the two, the one heading more directly into the other yields. Both compare the
++    // headings stored in the last step, so exactly one of them yields; a tie goes by their
++    // relative position.
++    const auto mine = current_state.orientation.scalar_product(towards);
++    if(mine != theirs) {
++        return mine > theirs;
++    }
++    return towards.x() > 0.0 || (towards.x() == 0.0 && towards.y() > 0.0);
++}
++
++Vector CollisionFreeSpeedModel::yield_step(
++    const State& current_state,
++    State& next_state,
++    const std::vector<NeighborView>& neighborhood,
++    const Vector& route_direction,
++    double speed_behind,
++    const AgentStep& step) const
++{
++    if(route_direction == Vector{}) {
++        return Vector{};
++    }
++    next_state.orientation = route_direction;
++    // Step back against the route, never faster than the gap behind allows and never closer
++    // than the radius to a wall behind.
++    const auto step_back = route_direction * (-std::min(yield_speed, speed_behind) * step.dt());
++    if(step.hits_wall(step_back, current_state.radius)) {
++        return Vector{};
++    }
++    return within_clearance(current_state, neighborhood, step_back);
++}
++
++Vector CollisionFreeSpeedModel::within_clearance(
++    const State& current_state,
++    const std::vector<NeighborView>& neighborhood,
++    const Vector& displacement) const
++{
++    // The spacing checks only see neighbors in a corridor along the motion. A move out of a
++    // blockage goes close past others, so it is shortened until no neighbor in any direction
++    // loses more than half of its gap. Even if that neighbor moves towards the agent in the
++    // same step, they do not overlap.
++    auto fraction = 1.0;
++    for(const auto& neighbor : neighborhood) {
++        const auto contact = current_state.radius + std::get<State>(*neighbor.state).radius;
++        fraction = std::min(
++            fraction, clearance_fraction(neighbor.relative_position, contact, displacement));
++    }
++    return displacement * fraction;
++}
++
++double CollisionFreeSpeedModel::clearance_fraction(
++    const Vector& relative_position,
++    double contact,
++    const Vector& displacement)
++{
++    const auto& r = relative_position;
++    const auto approach = r.scalar_product(displacement);
++    if(approach <= 0.0) {
++        return 1.0; // moving away from or past this neighbor
++    }
++    const auto keep = contact + 0.5 * std::max(r.norm() - contact, 0.0);
++    // Smallest t >= 0 with |r - t * displacement| = keep.
++    const auto length_sq = displacement.scalar_product(displacement);
++    const auto discriminant = approach * approach - length_sq * (r.scalar_product(r) - keep * keep);
++    if(discriminant < 0.0) {
++        return 1.0; // never comes that close
++    }
++    const auto t = (approach - std::sqrt(discriminant)) / length_sq;
++    return std::clamp(t, 0.0, 1.0);
++}
++
+ void CollisionFreeSpeedModel::check_model_constraint(
+     const GenericAgent& agent,
+     const AgentView& view) const
+diff --git a/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.hpp b/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.hpp
+index 317a3f2d0..52911e87c 100644
+--- a/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.hpp
++++ b/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model.hpp
+@@ -9,6 +9,8 @@
+ 
+ #include <fmt/core.h>
+ 
++#include <vector>
++
+ struct NeighborView;
+ struct WallView;
+ 
+@@ -29,9 +31,33 @@ public:
+         OperationalModelState& next,
+         const AgentStep& step) const override;
+     void check_model_constraint(const GenericAgent& agent, const AgentView& view) const override;
++    /// The largest fraction in [0, 1] of 'displacement' after which a neighbor at
++    /// 'relative_position' still has at least half of its gap beyond the contact distance
++    /// 'contact'.
++    static double
++    clearance_fraction(const Vector& relative_position, double contact, const Vector& displacement);
+ 
+ private:
+     double optimal_speed(const State& current_state, double spacing, double time_gap) const;
++    /// Whether the agent, stuck along its heading and 'route_direction', yields to the
++    /// neighbor that blocks it.
++    bool yields(
++        const State& current_state,
++        const std::vector<NeighborView>& neighborhood,
++        const Vector& route_direction) const;
++    /// The displacement of an agent that yields: a step back against 'route_direction'.
++    Vector yield_step(
++        const State& current_state,
++        State& next_state,
++        const std::vector<NeighborView>& neighborhood,
++        const Vector& route_direction,
++        double speed_behind,
++        const AgentStep& step) const;
++    /// 'displacement', shortened so that no neighbor loses more than half of its gap.
++    Vector within_clearance(
++        const State& current_state,
++        const std::vector<NeighborView>& neighborhood,
++        const Vector& displacement) const;
+     double get_spacing(
+         const State& current_state,
+         const NeighborView& neighbor,
+diff --git a/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model_state.hpp b/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model_state.hpp
+index bd8902357..8a386f2ff 100644
+--- a/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model_state.hpp
++++ b/libsimulator/src/operational_models/collision_free_speed_model/collision_free_speed_model_state.hpp
+@@ -19,6 +19,8 @@ struct CollisionFreeSpeedModelState {
+     double time_gap{0.956};
+     double v0{1.2};
+     double radius{0.155};
++    /// Time [s] the agent keeps stepping back to let a neighbor it blocked pass.
++    double yield_time{0.0};
+ };
+ 
+ template <>
+diff --git a/libsimulator/src/operational_models/motivation_collision_free_speed_model/motivation_collision_free_speed_model.cpp b/libsimulator/src/operational_models/motivation_collision_free_speed_model/motivation_collision_free_speed_model.cpp
+index 16044bad7..3eefde238 100644
+--- a/libsimulator/src/operational_models/motivation_collision_free_speed_model/motivation_collision_free_speed_model.cpp
++++ b/libsimulator/src/operational_models/motivation_collision_free_speed_model/motivation_collision_free_speed_model.cpp
+@@ -124,17 +124,10 @@ Vector MotivationCollisionFreeSpeedModel::compute_next_state(
+         spacing_move * (1.0 - spacing_blend_weight) + spacing_goal * spacing_blend_weight;
+ 
+     auto optimal_speed = this->optimal_speed(current_state, spacing, current_state.time_gap);
+-    if(optimal_speed < 0.0) {
+-        // Backing up must not move the agent closer than its radius to a wall behind it.
+-        const auto step_back = direction * (optimal_speed * step.dt());
+-        const auto look_back = step_back.normalized() * (current_state.radius + step_back.norm());
+-        for(const auto& wall : step.walls_ahead(look_back, current_state.radius)) {
+-            const auto dist = wall.segment.dist_to(at_offset(step_back));
+-            if(dist <= current_state.radius && dist < wall.distance) {
+-                optimal_speed = 0.0;
+-                break;
+-            }
+-        }
++    // Backing up must not move the agent closer than its radius to a wall behind it.
++    if(optimal_speed < 0.0 &&
++       step.hits_wall(direction * (optimal_speed * step.dt()), current_state.radius)) {
++        optimal_speed = 0.0;
+     }
+     const auto velocity = direction * optimal_speed;
+     auto& next_model = std::get<State>(next);
+diff --git a/python_bindings_jupedsim/collision_free_speed_model.cpp b/python_bindings_jupedsim/collision_free_speed_model.cpp
+index 159d25c5e..49bd06846 100644
+--- a/python_bindings_jupedsim/collision_free_speed_model.cpp
++++ b/python_bindings_jupedsim/collision_free_speed_model.cpp
+@@ -74,6 +74,10 @@ void init_collision_free_speed_model(py::module_& m)
+                 [s].
+             desired_speed: Maximum (free) walking speed of the agent [m/s].
+             radius: Radius of the agent [m].
++
++        Attributes:
++            yield_time: Read-only. Time [s] the agent keeps stepping back to make
++                room for a neighbor it blocks; 0 when it is not yielding.
+     )");
+     state
+         .def(
+@@ -123,5 +127,6 @@ void init_collision_free_speed_model(py::module_& m)
+             &CollisionFreeSpeedModel::State::neighbor_repulsion_anisotropy)
+         .def_readwrite("time_gap", &CollisionFreeSpeedModel::State::time_gap)
+         .def_readwrite("desired_speed", &CollisionFreeSpeedModel::State::v0)
+-        .def_readwrite("radius", &CollisionFreeSpeedModel::State::radius);
++        .def_readwrite("radius", &CollisionFreeSpeedModel::State::radius)
++        .def_readonly("yield_time", &CollisionFreeSpeedModel::State::yield_time);
+ }
+diff --git a/python_modules/jupedsim/tests/test_collision_free_speed_model.py b/python_modules/jupedsim/tests/test_collision_free_speed_model.py
+index 2c387e53b..a188bc8f0 100644
+--- a/python_modules/jupedsim/tests/test_collision_free_speed_model.py
++++ b/python_modules/jupedsim/tests/test_collision_free_speed_model.py
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: LGPL-3.0-or-later
+ import jupedsim as jps
++import shapely
+ 
+ _CORRIDOR = [(0, 0), (20, 0), (20, 2), (0, 2)]
+ 
+@@ -66,3 +67,58 @@ def test_agent_without_route_direction_still_feels_neighbors():
+     )
+     sim.iterate()
+     assert standing.location.xy[0] < 5.0
++
++
++def test_agent_behind_a_neighbor_heading_away_does_not_yield():
++    """Stuck right behind a neighbor that heads the same way is a queue, not a
++    mutual blockage: the agent waits instead of stepping back. The weak
++    repulsion keeps it pressed against the neighbor, i.e. stuck."""
++    sim, (_, behind) = _simulation_with_agents(
++        [
++            ((5.0, 1.0), jps.CollisionFreeSpeedModelState(desired_speed=0.0)),
++            (
++                (4.689, 1.0),
++                jps.CollisionFreeSpeedModelState(
++                    strength_neighbor_repulsion=0.5
++                ),
++            ),
++        ]
++    )
++    for _ in range(200):
++        sim.iterate()
++        assert behind.state.yield_time == 0.0
++    assert behind.location.xy[0] > 4.68
++
++
++def test_pair_wedged_in_bottleneck_entrance_gets_free():
++    """Two agents in contact in a funnelled 0.5 m bottleneck, each in the
++    other's way: the walls press them together and their speed would stay zero.
++    One of them has to yield so that both get through."""
++    geometry = shapely.Polygon(
++        [(3.5, -2), (3.5, 8), (-3.5, 8), (-3.5, -2)],
++        holes=[
++            [(-0.7, -1.1), (-0.25, -1.1), (-0.25, -0.15), (-0.4, 0.0)]
++            + [(-2.8, 0.0), (-2.8, 6.7), (-3.05, 6.7), (-3.05, -0.3)]
++            + [(-0.7, -0.3)],
++            [(0.25, -1.1), (0.7, -1.1), (0.7, -0.3), (3.05, -0.3)]
++            + [(3.05, 6.7), (2.8, 6.7), (2.8, 0.0), (0.4, 0.0), (0.25, -0.15)],
++        ],
++    )
++    builder = jps.GeometryBuilder()
++    region = builder.add_region(polygon=geometry, height=0.0)
++    sim = jps.Simulation(
++        model=jps.CollisionFreeSpeedModel(), geometry=builder.build()
++    )
++    exit_ = sim.add_target(
++        jps.Exit([(shapely.box(-0.2, -1.9, 0.2, -1.7), region)])
++    )
++    route = sim.add_route([jps.FixedTransition(jps.AGENT_LOCATION, exit_)])
++    for position in ((-0.1332, -0.059), (0.1062, -0.0868)):
++        sim.add_agent(
++            region.at(*position),
++            route=route,
++            state=jps.CollisionFreeSpeedModelState(radius=0.12),
++        )
++    while sim.agent_count() > 0 and sim.elapsed_time() < 20.0:
++        sim.iterate()
++    assert sim.agent_count() == 0
+diff --git a/libsimulator/test/test_collision_free_speed_model.cpp b/libsimulator/test/test_collision_free_speed_model.cpp
+new file mode 100644
+index 000000000..64a4f1331
+--- /dev/null
++++ b/libsimulator/test/test_collision_free_speed_model.cpp
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: LGPL-3.0-or-later
++#include "collision_free_speed_model.hpp"
++#include "kernel.hpp"
++
++#include <gtest/gtest.h>
++
++namespace
++{
++/// Distance to the neighbor after moving by 'fraction' of 'displacement'.
++double distance_after(const Vector& relative_position, const Vector& displacement, double fraction)
++{
++    return (relative_position - displacement * fraction).norm();
++}
++} // namespace
++
++TEST(ClearanceFraction, MovingAwayIsNotLimited)
++{
++    EXPECT_EQ(CollisionFreeSpeedModel::clearance_fraction({1, 0}, 0.4, {-1, 0}), 1.0);
++    EXPECT_EQ(CollisionFreeSpeedModel::clearance_fraction({1, 0}, 0.4, {0, 1}), 1.0);
++}
++
++TEST(ClearanceFraction, PassingWideIsNotLimited)
++{
++    // Closest approach 1.0 stays above contact + half the gap, 0.4 + 0.5 * 1.0.
++    EXPECT_EQ(CollisionFreeSpeedModel::clearance_fraction({1, 1}, 0.4, {2, 0}), 1.0);
++}
++
++TEST(ClearanceFraction, ShortStepIsNotLimited)
++{
++    EXPECT_EQ(CollisionFreeSpeedModel::clearance_fraction({1, 0}, 0.4, {0.1, 0}), 1.0);
++}
++
++TEST(ClearanceFraction, HeadOnStopsAtHalfTheGap)
++{
++    // Gap 0.6: the agent may close 0.3 of it.
++    const auto fraction = CollisionFreeSpeedModel::clearance_fraction({1, 0}, 0.4, {1, 0});
++    EXPECT_NEAR(fraction, 0.3, 1e-12);
++}
++
++TEST(ClearanceFraction, PassingCloseStopsAtHalfTheGap)
++{
++    // The neighbor is beside the path, outside a corridor of width 2 * contact.
++    const Vector neighbor{0.5, 0.35};
++    const auto contact = 0.3;
++    const Vector displacement{1, 0};
++    const auto fraction =
++        CollisionFreeSpeedModel::clearance_fraction(neighbor, contact, displacement);
++    ASSERT_GT(fraction, 0.0);
++    ASSERT_LT(fraction, 1.0);
++    const auto keep = contact + 0.5 * (neighbor.norm() - contact);
++    EXPECT_NEAR(distance_after(neighbor, displacement, fraction), keep, 1e-12);
++}
++
++TEST(ClearanceFraction, InContactNoStepTowards)
++{
++    EXPECT_NEAR(
++        CollisionFreeSpeedModel::clearance_fraction({0.4, 0}, 0.4, {0.1, 0.05}), 0.0, 1e-12);
++}
++
++TEST(ClearanceFraction, TwoAgentsMovingTowardsEachOtherDoNotOverlap)
++{
++    const Vector a_to_b{0.5, 0.1};
++    const auto contact = 0.4;
++    const Vector move_a{0.2, 0.05};
++    const Vector move_b{-0.15, -0.1};
++    const auto fa = CollisionFreeSpeedModel::clearance_fraction(a_to_b, contact, move_a);
++    const auto fb = CollisionFreeSpeedModel::clearance_fraction(-a_to_b, contact, move_b);
++    const auto after = (a_to_b + move_b * fb - move_a * fa).norm();
++    EXPECT_GE(after, contact);
++}
